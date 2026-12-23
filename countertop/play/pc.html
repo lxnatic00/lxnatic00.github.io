@@ -8,6 +8,7 @@
 --mb:#1f4e79;--mb-pale:#eef3f8;--mb-line:#c8d5e2;--bp:#1b4f8f;--bp-line:#dbe9ff;--note:#ffe98a;--note-ink:#3b3215;--good:#2f7a3c;--low:#c0392b;
 --f-ui:Tahoma,Verdana,"Segoe UI",sans-serif;--f-brand:"Archivo","Arial Narrow",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--f-hand:"Patrick Hand","Comic Sans MS",cursive}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--desk);color:var(--desk-ink)}
 body{font-family:var(--f-ui);padding:20px 16px 40px}
 .back{display:inline-block;margin:0 0 12px;background:#e9dfcf;color:#1d1916;font:600 16px Archivo,Arial,sans-serif;padding:10px 14px;border-radius:6px;text-decoration:none}
@@ -15,6 +16,10 @@ body{font-family:var(--f-ui);padding:20px 16px 40px}
 .intro h1{font-family:var(--f-brand);font-weight:800;font-size:1.6rem;margin:0}
 .intro p{margin:.3rem 0 0;color:var(--desk-dim);max-width:70ch;line-height:1.5}
 .wrap{position:relative;width:100%;overflow:hidden;border-radius:6px;box-shadow:0 0 0 10px #111,0 0 0 12px #2b2622,0 20px 50px #000a}
+.pan{padding:12px;margin:0 auto;width:100%;max-width:max(860px,calc((100vh - 110px)*16/9))}
+.swipe{display:none}
+.intro{order:2}
+@media(max-width:899px){body{padding:12px 8px 32px}.pan{overflow-x:auto;padding:12px 12px 16px}.pan .wrap{width:900px}.swipe{display:block;margin:0 0 -8px;color:var(--desk-dim);font-size:15px;line-height:1.4}}
 .stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;font-size:13px;color:var(--os-ink);user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 .wall{position:absolute;inset:0;background:linear-gradient(#2d6fc6 0%,#5d9be0 45%,#a8d4f5 70%)}
@@ -144,7 +149,8 @@ tr.total td{font-weight:bold;border-bottom:0}
     <h1>The office PC</h1>
     <p>Tap around as if you were at the PC in the shop office: order stock, read emails, check bills. This is an early version, so the game has moved on a bit, and the numbers are just examples. Nothing is saved.</p>
   </div>
-  <div class="wrap" id="wrap">
+  <p class="swipe">Swipe the picture sideways to see the rest. You see more if you turn your phone.</p>
+  <div class="pan"><div class="wrap" id="wrap">
     <div class="stage" id="stage">
       <div class="wall" aria-hidden="true">
         <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
@@ -212,7 +218,7 @@ tr.total td{font-weight:bold;border-bottom:0}
       </div>
       <div class="boot" id="boot"><div class="box"><div class="mark">PC</div><div class="bar"><div class="fill" id="bootFill"></div></div><small>Starting up... tap to skip</small></div></div>
     </div>
-  </div>
+  </div></div>
 </div>
 <script>
 (() => {
@@ -220,6 +226,7 @@ tr.total td{font-weight:bold;border-bottom:0}
   const stage = $('#stage'), wrap = $('#wrap');
   let scale = 1;
   function fit(){ scale = Math.min(1, wrap.clientWidth / 1280); stage.style.transform = `scale(${scale})`; wrap.style.height = (720*scale) + 'px'; }
+  { const pan = wrap.parentNode; requestAnimationFrame(() => { pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; }); } // phones: start in the middle
   addEventListener('resize', fit); fit();
   const gbp = p => '£' + (p/100).toFixed(2);
   const S = {
@@ -282,10 +289,10 @@ tr.total td{font-weight:bold;border-bottom:0}
   function runBoot(){
     const b = $('#boot'), f = $('#bootFill'); b.hidden = false; f.style.width = '0';
     const t0 = performance.now(); cancelAnimationFrame(bootT);
-    const step = now => { const p = Math.min(1, (now-t0)/2000); f.style.width = p*100 + '%'; if (p < 1) bootT = requestAnimationFrame(step); else b.hidden = true; };
+    const step = now => { const p = Math.min(1, (now-t0)/2000); f.style.width = p*100 + '%'; if (p < 1) bootT = requestAnimationFrame(step); else { b.hidden = true; wrap.parentNode.scrollLeft = 0; } };
     bootT = requestAnimationFrame(step);
   }
-  $('#boot').addEventListener('click', () => { cancelAnimationFrame(bootT); $('#boot').hidden = true; });
+  $('#boot').addEventListener('click', () => { cancelAnimationFrame(bootT); $('#boot').hidden = true; wrap.parentNode.scrollLeft = 0; });
   runBoot();
   let mins = 8*60+12;
   setInterval(() => { mins++; const h = Math.floor(mins/60), m = mins%60; $('#clock').textContent = `${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'am':'pm'}`; }, 1000);

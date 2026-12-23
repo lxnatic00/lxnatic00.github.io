@@ -53,7 +53,20 @@ td:first-child{white-space:nowrap;color:var(--dim)}
 .cork h4{margin:0 0 6px;font:20px "Lilita One",sans-serif;color:#2b2016}
 .cork p{margin:4px 0;background:var(--paper);color:#2b2622;font:18px "Patrick Hand",cursive;padding:4px 8px;border-radius:2px}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:22px 0 50px}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.shot{max-width:640px}
+.more .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000)}
+#pictures .two{display:block;columns:2;column-gap:18px}#pictures figure{break-inside:avoid;padding-bottom:18px}
+@media(min-width:1000px){.tabs .wrap{gap:4px;justify-content:space-between}.tabs button{padding:9px 11px;font-size:16px}}
+@media(max-width:700px){
+.two{grid-template-columns:minmax(0,1fr)}#pictures .two{columns:1}
+header{padding:18px 0 14px}.page{padding-top:18px}
+.note{font-size:19px;padding:14px 16px}
+.links,.facts,.cork{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{padding:9px}.card b{font-size:19px;line-height:1.15;margin-bottom:4px}.card span{display:block;line-height:1.4}
+.card img{aspect-ratio:4/3;object-fit:cover}
+.card::after{content:"Try it \25B6";right:14px;top:14px;font-size:14px;padding:6px 10px}
+.packs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -81,7 +94,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 <section class="page" id="start">
   <div class="note"><b>Hello!</b> Countertop (a working title) is a computer game I'm making. You take over a run-down shop that sells plumbing and building supplies, clean it up, open it, serve customers and slowly grow it into a proper business.<br><br>
   <b>How to use this page:</b> the pictures below you can play with: tap one, then tap "&larr; Back" in the top left to come back. The buttons along the top (swipe them sideways on a phone) each tell you about one part of the game.</div>
-  <p><a class="btn" href="https://tally.so/r/rDErP5" target="_blank" rel="noopener">Tell me what you think &#9654;</a> <span style="color:var(--dim);font-size:14px">&nbsp;1 minute, no sign-up</span></p>
+  <p><a class="btn" href="https://tally.so/r/rDErP5" target="_blank" rel="noopener">Tell me what you think &#9654;</a> <span style="color:var(--dim);font-size:14px;display:inline-block;margin:6px 0 0 6px">1 minute, no sign-up</span></p>
 
   <h2 id="try" style="margin-top:28px">Have a go</h2>
   <p class="lead">Things from the game you can tap and play with.</p>
@@ -110,7 +123,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 <section class="page" id="shop">
   <h2>The shop</h2>
   <p class="lead">Unit 4, Mudford Trade Park. It used to be Dean's Merchants, until Dean gave up on it.</p>
-  <figure style="margin-bottom:18px"><img src="img/c1-target-counter.jpg" alt="Concept art of the counter"><figcaption><span class="tag concept">Concept</span>The look the game is going for.</figcaption></figure>
+  <figure class="shot" style="margin-bottom:18px"><img src="img/c1-target-counter.jpg" alt="Concept art of the counter"><figcaption><span class="tag concept">Concept</span>The look the game is going for.</figcaption></figure>
   <h3>Day 0: getting it ready</h3>
   <p>The game starts with a phone call from Dean. The front doors are locked, so you go in the fire exit (a pigeon flies out), switch the power on, sweep up, bag the rubbish, pull the planks off the windows and mop a puddle. Then you order your first stock on the office PC, put it on the shelves, name your shop, paint the front and flip the sign to OPEN. It takes about 5 minutes.</p>
   <h3>Inside</h3>
@@ -342,9 +355,14 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
     if(!el||!el.classList.contains('page'))t='start';
     document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===t));
     btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
-    if(scroll)window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'});
+    const row=btns[0].parentNode,on=btns.find(b=>b.dataset.t===t);
+    row.scrollTo({left:on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2,behavior:'smooth'});
+    // The tab bar is sticky, so measure from the header: go to the top of the new page
+    if(scroll)window.scrollTo({top:document.querySelector('header').offsetHeight,behavior:'instant'});
   }
   btns.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.t);show(b.dataset.t,true)}));
+  const row=btns[0].parentNode,fade=()=>row.parentNode.classList.toggle('more',row.scrollLeft+row.clientWidth<row.scrollWidth-4);
+  row.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);document.fonts?.ready.then(fade);fade();
   const h=location.hash.slice(1);
   if(h==='try'||h==='contact'){show('start');document.getElementById(h).scrollIntoView()}else show(h||'start');
 }

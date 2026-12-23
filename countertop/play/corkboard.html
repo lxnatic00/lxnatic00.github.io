@@ -56,6 +56,9 @@ button:focus-visible{outline:3px solid #f0b23a;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.just{animation:none}}
 .locked .card{opacity:.45}
 .note{position:relative;margin:-4px auto 0;max-width:720px;background:var(--card);padding:16px 22px 18px;transform:rotate(-.7deg);box-shadow:0 2px 3px rgba(0,0,0,.4),4px 12px 18px -6px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,86% 94%,74% 100%,62% 95%,50% 100%,37% 94%,24% 100%,12% 95%,0 100%);min-height:96px}
+.note{position:sticky;bottom:10px;z-index:5}
+@media(max-width:700px){.note{padding:10px 16px 14px;transform:none}.note p{font-size:21px}.board{padding:12px}.cols{min-width:860px}}
+.swipe{display:none;font-size:20px;color:#e8dccb;margin:0 0 8px}@media(max-width:940px){.swipe{display:block}}
 .note h2{font:400 21px "Special Elite",monospace;margin:0 0 2px}
 .note p{margin:0;color:var(--biro);font-size:25px}
 .foot{font-size:20px;color:light-dark(#e8dccb,#a79a88);text-align:center;margin:16px 0 0}
@@ -71,6 +74,7 @@ button:focus-visible{outline:3px solid #f0b23a;outline-offset:3px}
     <button id="undo" disabled>Undo last pin</button>
     <button id="reset">Start again</button>
   </div>
+  <p class="swipe">Swipe the board sideways to see all five columns.</p>
   <div class="board"><div class="cols" id="cols"></div></div>
   <div class="note" id="note"><h2>Tap a card</h2><p>Pencil sketches are what you could pin. Tap a dark one to pin it.</p></div>
   <p class="foot">An early version: the card names in the game have changed since. Staff is locked (it opens at level 8).</p>

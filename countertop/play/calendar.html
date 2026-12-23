@@ -39,6 +39,8 @@ button:focus-visible{outline:.25cqw solid #ffd84d;outline-offset:.15cqw}
 .hint{left:0;width:100%;top:52.6cqw;text-align:center;font-size:1.35cqw;color:#efe6d2;text-shadow:0 .1cqw .2cqw #000}
 .cap{max-width:1240px;margin:0 auto;padding:12px 16px 24px}
 .cap p{margin:0 0 8px}.hud{display:inline-flex;gap:22px;background:#26231d;border:2px solid #4a4236;border-radius:6px;padding:7px 16px;font-size:20px;color:#ccdfe7}.hud b{font-weight:400;color:#ffca75}
+.m{display:none}
+@media(max-width:900px){.game{min-width:760px}.game .note{visibility:hidden!important}.game .hint{display:none}.m{display:block}#read{background:#dedbd2;color:#3a3f63;padding:12px 14px;font-size:18px;min-height:88px;margin:0 0 12px}#read b{color:#26231d;font:400 19px "Lilita One"}#read i{font-style:normal;color:#26231d}}
 </style></head><body><a href="../" style="position:fixed;left:12px;top:12px;z-index:999;background:#f4efe4;color:#2b2622;font:600 16px sans-serif;padding:10px 14px;border-radius:6px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.5)">&larr; Back</a>
 <div class="scroll"><div class="game"><canvas id="wall" width="480" height="270"></canvas>
 <div class="a sign">CALENDAR</div><div class="a back"></div><div class="a sheet" id="sheet"></div><div class="a rings"></div>
@@ -48,8 +50,8 @@ button:focus-visible{outline:.25cqw solid #ffd84d;outline-offset:.15cqw}
 <button class="a lab" id="next" style="left:73%;top:9.5cqw;width:11%;height:2.7cqw;transform:rotate(1deg)"></button>
 <div class="a heads"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
 <div class="a weeks" id="weeks"></div><div class="a note" id="note" aria-live="polite"></div>
-<div class="a light"></div><div class="a hint">Hover a day with something on to read it. Click the tabs to flip the page. &nbsp; Esc: step back</div></div></div>
-<div class="cap"><p>While you play, the bar at the top left of the screen says the day, week and season:</p>
+<div class="a light"></div><div class="a hint">Point at or tap a day with something on to read it. Click the tabs to flip the page.</div></div></div>
+<div class="cap"><p class="m">Swipe the calendar sideways, and tap a day to read about it.</p><div class="m" id="read" aria-live="polite"></div><p>While you play, the bar at the top left of the screen says the day, week and season:</p>
 <p class="hud"><b>Wed, week 3, Autumn</b><span>Open</span><span>Drizzle</span></p>
 <p>Concept picture, not the real game. Sick days, internet outages and price changes are surprises, so they never show here.</p></div>
 <script>{
@@ -62,6 +64,7 @@ const cloud='<path d="M5 15h15a4 4 0 0 0 0-8 6 6 0 0 0-11-1 5 5 0 0 0-4 9z" fill
 function note(){const E=S[K[s]],f=+Object.keys(E).find(n=>w>=+n&&w<+n+(E[n][3]||1)),e=E[f],j=(w-1)%7,W='week '+Math.ceil(w/7);
 $('note').style.visibility=e||j==4?'visible':'hidden';
 if(e||j==4)$('note').innerHTML=`<b>${e?e[0]:'Bills'}</b> <i>(${e&&e[3]?D[(f-1)%7]+' to '+D[(f+e[3]-2)%7]:D[j]}, ${W})</i><br>${e?e[2]:'Rent and electricity come out when you lock up.'}`;
+$('read').innerHTML=e||j==4?$('note').innerHTML:'Nothing on that day.';
 document.querySelectorAll('.d').forEach((b,i)=>b.setAttribute('aria-pressed',i+1==w))}
 function draw(){const t=s?0:17,E=S[K[s]];$('name').innerHTML=`<span>${K[s]} <span style="font-size:.62em;color:#3a3f63">year 1</span></span>`;$('now').textContent=s?'coming up':'today: Wednesday, week 3';$('prev').textContent='< '+K[(s+3)%4];$('next').textContent=K[(s+1)%4]+' >';$('prev').style.visibility=s?'visible':'hidden';$('next').style.visibility=s<3?'visible':'hidden';
 $('weeks').innerHTML=at(28,i=>{const n=i+1,j=i%7,e=E[n]&&E[n][3]?0:E[n];return `<button class="d ${j>4?'shut':''} ${n==t?'today':''}" id="d${n}" aria-label="${D[j]} ${n}${e?': '+e[0]:''}"><b style="font-weight:400">${n}</b>${j>4?'<em>shut</em>':n<t?'<svg viewBox="0 0 26 22"><path d="M3 3l20 16M22 2L4 20" stroke="#a5281e" stroke-width="2.4" fill="none"/></svg>':n==t&&t?`<svg viewBox="0 0 26 24">${rain}</svg>`:n==t+1&&t?`<svg viewBox="0 0 26 24">${cloud}</svg>`:j==4?'<small>bills</small>':''}${e?`<span class="ev" style="background:${e[1]};transform:rotate(${n%2?-1.6:1.4}deg)">${e[0]}</span>`:''}</button>`})+Object.keys(E).filter(n=>E[n][3]).map(n=>`<span class="tape" style="background:${E[n][1]};left:calc(${(n-1)%7*100/7}% + .35cqw);top:${Math.floor((n-1)/7)*6.85+2.7}cqw;width:calc(${E[n][3]*100/7}% - .7cqw)">${E[n][0]}<i>${E[n][4]}</i></span>`).join('');note()}
@@ -74,4 +77,4 @@ for(let y=0;y<15;y++)for(let x=-1;x<9;x++){const k=R()*16;g.fillStyle=`rgb(${128
 for(let i=0;i<5000;i++){g.fillStyle=R()>.5?'#0000001a':'#ffb0800f';g.fillRect(R()*480,R()*270,3,2)}
 const p=document.createElement('canvas');p.width=240;p.height=140;const q=p.getContext('2d');q.fillStyle='#d8d1be';q.fillRect(0,0,240,140);
 for(let i=0;i<2600;i++){q.fillStyle=R()>.5?'#7a6a4014':'#ffffff1f';q.fillRect(R()*240,R()*140,4,2)}
-$('sheet').style.backgroundImage=`url(${p.toDataURL()})`;draw()}</script></body></html>
+$('sheet').style.backgroundImage=`url(${p.toDataURL()})`;draw();{const c=document.querySelector('.scroll');c.scrollLeft=c.scrollWidth*.12}}</script></body></html>
