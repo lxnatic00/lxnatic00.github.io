@@ -1,0 +1,367 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office PC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#1d1916;--desk-ink:#e9dfcf;--desk-dim:#a8998a;--desk-line:#3a322b;
+--os-face:#d9d3c7;--os-hi:#fbf8f2;--os-lo:#7d766b;--os-ink:#1f1c18;--os-title:#2f5d62;--os-title2:#4c8a87;--os-title-off:#8f978f;--task:#cfc8ba;
+--bw:#c4471b;--bw-dark:#8c2f10;--bw-cream:#fff7ee;--bw-line:#ecd9c6;--tm:#3b6fb6;--tm-pale:#e8f0fb;--tm-line:#c9d6ea;
+--mb:#1f4e79;--mb-pale:#eef3f8;--mb-line:#c8d5e2;--bp:#1b4f8f;--bp-line:#dbe9ff;--note:#ffe98a;--note-ink:#3b3215;--good:#2f7a3c;--low:#c0392b;
+--f-ui:Tahoma,Verdana,"Segoe UI",sans-serif;--f-brand:"Archivo","Arial Narrow",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--f-hand:"Patrick Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--desk);color:var(--desk-ink)}
+body{font-family:var(--f-ui);padding:20px 16px 40px}
+.back{display:inline-block;margin:0 0 12px;background:#e9dfcf;color:#1d1916;font:600 16px Archivo,Arial,sans-serif;padding:10px 14px;border-radius:6px;text-decoration:none}
+.page{max-width:1280px;margin:0 auto;display:grid;gap:18px}
+.intro h1{font-family:var(--f-brand);font-weight:800;font-size:1.6rem;margin:0}
+.intro p{margin:.3rem 0 0;color:var(--desk-dim);max-width:70ch;line-height:1.5}
+.wrap{position:relative;width:100%;overflow:hidden;border-radius:6px;box-shadow:0 0 0 10px #111,0 0 0 12px #2b2622,0 20px 50px #000a}
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;font-size:13px;color:var(--os-ink);user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wall{position:absolute;inset:0;background:linear-gradient(#2d6fc6 0%,#5d9be0 45%,#a8d4f5 70%)}
+.wall svg{position:absolute;inset:0;width:100%;height:100%}
+.boot{position:absolute;inset:0;background:#0d1b1e;color:#cfe3df;display:grid;place-items:center;z-index:50;cursor:pointer}
+.boot .box{display:grid;gap:14px;justify-items:center}
+.boot .mark{font-family:var(--f-brand);font-weight:800;font-size:56px;letter-spacing:.06em}
+.boot .bar{width:260px;height:14px;border:2px solid #cfe3df;padding:2px}
+.boot .fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#4c8a87 0 14px,transparent 14px 18px)}
+.boot small{font-family:var(--f-mono);color:#7fa29d}
+.stickies{position:absolute;right:26px;top:22px;display:grid;gap:14px;z-index:2}
+.sticky{width:190px;padding:12px 14px 14px;background:var(--note);color:var(--note-ink);font-family:var(--f-hand);font-size:19px;line-height:1.15;box-shadow:2px 4px 8px #0004}
+.sticky:nth-child(1){transform:rotate(1.5deg)}.sticky:nth-child(2){transform:rotate(-1.2deg)}.sticky:nth-child(3){transform:rotate(.8deg)}
+.sticky b{display:block;font-size:15px;opacity:.7;font-weight:400}
+.meter{height:8px;background:#0002;margin-top:6px}.meter i{display:block;height:100%;background:var(--note-ink)}
+.icons{position:absolute;left:18px;top:18px;display:grid;gap:16px;z-index:1}
+.icon{width:84px;display:grid;justify-items:center;gap:5px;color:#fff;text-shadow:0 1px 2px #000;background:none;border:0;padding:4px}
+.icon span{font-size:12px;text-align:center}
+.raised{background:var(--os-face);box-shadow:inset 1px 1px 0 var(--os-hi),inset -1px -1px 0 var(--os-lo)}
+.sunk{box-shadow:inset 1px 1px 0 var(--os-lo),inset -1px -1px 0 var(--os-hi)}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:6px;padding:0 6px;background:var(--task);box-shadow:inset 0 1px 0 var(--os-hi);z-index:40}
+.start{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:0;font-weight:bold}
+.tbtn{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;min-width:150px;border:0;position:relative}
+.tbtn.on{background:#e9e4da;box-shadow:inset 1px 1px 0 var(--os-lo),inset -1px -1px 0 var(--os-hi)}
+.badge{position:absolute;right:6px;top:4px;min-width:18px;height:18px;border-radius:9px;background:#c0392b;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.tray{margin-left:auto;height:30px;display:flex;align-items:center;gap:14px;padding:0 12px;font-variant-numeric:tabular-nums}
+.startmenu{position:absolute;left:6px;bottom:42px;width:230px;z-index:45;padding:4px;display:grid}
+.startmenu .side{position:absolute;left:4px;top:4px;bottom:4px;width:26px;background:linear-gradient(var(--os-title),var(--os-title2));color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:bold;padding:8px 4px;font-size:14px}
+.startmenu button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:8px 10px 8px 40px}
+.startmenu button:hover{background:var(--os-title);color:#fff}
+.startmenu hr{border:0;border-top:1px solid var(--os-lo);border-bottom:1px solid var(--os-hi);margin:3px 0 3px 34px}
+.win{position:absolute;display:flex;flex-direction:column;padding:3px;z-index:10}
+.win[hidden]{display:none!important}
+.tbar{height:26px;display:flex;align-items:center;gap:8px;padding:0 4px 0 8px;color:#fff;font-weight:bold;background:linear-gradient(90deg,var(--os-title),var(--os-title2));cursor:move}
+.win.blur .tbar{background:linear-gradient(90deg,var(--os-title-off),#b4b9b2)}
+.tbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbtn{width:20px;height:18px;border:0;display:grid;place-items:center;font-size:11px;line-height:1;color:var(--os-ink);padding:0}
+.addr{display:flex;align-items:center;gap:8px;padding:4px 6px;font-size:12px}
+.addr .url{flex:1;background:#fff;padding:3px 6px;font-family:var(--f-mono);font-size:11px}
+.wbody{flex:1;background:#fff;overflow:auto;position:relative;min-height:0}
+.bw{font-family:var(--f-brand);color:#2a1d14;background:var(--bw-cream);min-height:100%;display:flex;flex-direction:column}
+.bw-head{background:var(--bw);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 18px}
+.bw-logo{font-weight:800;font-size:26px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.bw-logo i{width:28px;height:28px;background:#fff;color:var(--bw);display:grid;place-items:center;font-style:normal;transform:skew(-10deg)}
+.bw-strap{font-size:12px;opacity:.9;line-height:1.3}
+.bw-acct{margin-left:auto;text-align:right;font-size:12px;line-height:1.35}
+.bw-nav{display:flex;gap:2px;background:var(--bw-dark);padding:0 12px}
+.bw-nav button{background:none;border:0;color:#ffd9c6;padding:9px 14px;font-weight:600;font-family:var(--f-brand)}
+.bw-nav button.on{background:var(--bw-cream);color:var(--bw-dark)}
+.bw-main{flex:1;padding:14px 18px;display:grid;gap:12px;align-content:start}
+.bw-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--bw-line);background:#fff;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:600}
+.chip.on{background:#2a1d14;color:#fff;border-color:#2a1d14}
+.bw-btn{background:var(--bw);color:#fff;border:0;padding:8px 14px;font-weight:700;font-family:var(--f-brand)}
+.bw-btn.alt{background:#fff;color:var(--bw-dark);border:2px solid var(--bw)}
+.bw-btn:disabled{background:#cbbfb3;color:#fff;border-color:#cbbfb3;cursor:not-allowed}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fff;border:1px solid var(--bw-line);padding:10px;display:grid;grid-template-columns:64px 1fr;gap:4px 10px;align-items:center}
+.card svg{grid-row:span 3;width:64px;height:64px;background:#f6ece2}
+.card .n{font-weight:700;font-size:13px;line-height:1.2}
+.card .s{font-size:12px;color:#7a6656}.card .s.low{color:var(--low);font-weight:700}
+.qty{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.qty .p{font-weight:800}
+.qty span.q{display:flex;align-items:center;gap:6px}
+.qty button{width:24px;height:24px;border:1px solid var(--bw-line);background:#fff;font-weight:800}
+.qty b{min-width:14px;text-align:center}
+.basket{position:sticky;bottom:0;background:#2a1d14;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;font-family:var(--f-brand)}
+.basket .tot{font-weight:800;font-size:18px}
+.basket .sp{margin-left:auto;display:flex;gap:8px}
+.ranges{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rcard{background:#fff;border:1px solid var(--bw-line);padding:12px;display:grid;gap:6px;align-content:start}
+.rcard h4{margin:0;font-size:15px}
+.rcard .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rcard.owned .tag{color:var(--good)}.rcard.locked{opacity:.6}
+.rcard p{margin:0;font-size:12px;color:#7a6656;line-height:1.35}
+.done{background:#e6f2e7;border:1px solid #b9dabd;color:#1f5a2a;padding:8px 12px;font-size:13px}
+.tm{display:grid;grid-template-columns:150px 300px 1fr;height:100%;font-family:Verdana,Arial,sans-serif;font-size:12px;color:#1c2535}
+.tm-side{background:var(--tm-pale);border-right:1px solid var(--tm-line);padding:10px;display:grid;align-content:start;gap:4px}
+.tm-logo{font-family:var(--f-brand);font-weight:800;font-size:22px;color:var(--tm);margin-bottom:8px}
+.tm-logo span{color:#e8a33d}
+.tm-side button{text-align:left;border:0;background:none;padding:5px 6px}
+.tm-side button.on{background:#fff;font-weight:bold}
+.tm-list{border-right:1px solid var(--tm-line);overflow:auto}
+.mrow{display:grid;gap:2px;padding:9px 10px;border-bottom:1px solid #e3e9f3;cursor:pointer;border-left:3px solid transparent}
+.mrow.unread{font-weight:bold;border-left-color:var(--tm)}
+.mrow.sel{background:#dce8f8}
+.mrow .from{display:flex;justify-content:space-between}
+.mrow .from small{font-weight:normal;color:#6b7891}
+.mrow .subj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-read{padding:16px 20px;overflow:auto;display:grid;align-content:start;gap:10px}
+.tm-read h3{margin:0;font-size:16px}
+.tm-read .meta{color:#6b7891}
+.tm-read .body{white-space:pre-line;line-height:1.55;max-width:60ch}
+.tm-btn{justify-self:start;border:1px solid var(--tm-line);background:#fff;padding:5px 12px}
+.tm-empty{color:#6b7891;padding:20px}
+.mb{font-family:"Segoe UI",Arial,sans-serif;color:#1d2a36;background:var(--mb-pale);min-height:100%}
+.mb-head{background:var(--mb);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.mb-crest{width:34px;height:34px;border:2px solid #fff;border-radius:50% 50% 6px 6px;display:grid;place-items:center;font-weight:bold;font-family:Georgia,serif}
+.mb-head h2{margin:0;font-size:18px;font-weight:600}
+.mb-head p{margin:0;font-size:12px;opacity:.85}
+.mb-nav{display:flex;background:#fff;border-bottom:1px solid var(--mb-line);padding:0 12px}
+.mb-nav button{border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;color:#38506a}
+.mb-nav button.on{border-bottom-color:var(--mb);color:var(--mb);font-weight:600}
+.mb-main{padding:14px 18px;display:grid;gap:12px}
+.panel{background:#fff;border:1px solid var(--mb-line);padding:12px 14px}
+.panel h4{margin:0 0 8px;font-size:14px;color:var(--mb)}
+table{border-collapse:collapse;width:100%}
+td{padding:6px 4px;border-bottom:1px solid #e6edf4}
+td:last-child{text-align:right}
+tr.total td{font-weight:bold;border-bottom:0}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.bp{background:var(--bp);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:20px 20px;border:1px solid #0d2f5a}
+.bp svg{display:block;width:100%;height:auto}
+.bp text{font-family:var(--f-mono);fill:var(--bp-line)}
+.bayslot{cursor:pointer}
+.bayslot:hover rect{fill:#ffffff30}
+.mb-btn{background:var(--mb);color:#fff;border:0;padding:8px 14px}
+.mb-btn:disabled{background:#9fb0c2;cursor:not-allowed}
+.toast{position:absolute;right:12px;bottom:50px;width:300px;z-index:44;padding:3px;transition:transform .35s,opacity .25s;cursor:pointer}
+.toast.off{transform:translateX(330px);opacity:0;pointer-events:none}
+.toast .in{background:#fff;padding:10px 12px;display:grid;gap:3px}
+.toast small{color:#6b7891}
+</style></head><body>
+<div class="page">
+  <div><a class="back" href="../">&larr; Back</a></div>
+  <div class="intro">
+    <h1>The office PC</h1>
+    <p>Tap around as if you were at the PC in the shop office: order stock, read emails, check bills. This is an early version, so the game has moved on a bit, and the numbers are just examples. Nothing is saved.</p>
+  </div>
+  <div class="wrap" id="wrap">
+    <div class="stage" id="stage">
+      <div class="wall" aria-hidden="true">
+        <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbf3f"/><stop offset="1" stop-color="#2f7d1f"/></linearGradient>
+            <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a832"/><stop offset="1" stop-color="#25661a"/></linearGradient>
+            <radialGradient id="cl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="300" cy="140" rx="170" ry="40" fill="url(#cl)"/><ellipse cx="380" cy="120" rx="110" ry="34" fill="url(#cl)"/>
+          <ellipse cx="900" cy="90" rx="200" ry="38" fill="url(#cl)"/><ellipse cx="760" cy="230" rx="140" ry="26" fill="url(#cl)"/>
+          <path d="M0 520 C 300 380, 620 420, 900 470 C 1080 500, 1200 470, 1280 450 L1280 720 L0 720 Z" fill="url(#hill2)"/>
+          <path d="M0 600 C 240 440, 560 430, 820 520 C 1000 580, 1160 560, 1280 540 L1280 720 L0 720 Z" fill="url(#hill)"/>
+        </svg>
+      </div>
+      <div class="icons">
+        <button class="icon" data-open="bw"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" fill="#c4471b"/><text x="20" y="28" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="20" fill="#fff">S</text></svg><span>ScrewU</span></button>
+        <button class="icon" data-open="tm"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="22" fill="#fff" stroke="#3b6fb6" stroke-width="2"/><path d="M5 10 L20 22 L35 10" fill="none" stroke="#3b6fb6" stroke-width="2"/></svg><span>Notmail</span></button>
+        <button class="icon" data-open="mb"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 18 L20 6 L36 18 Z" fill="#1f4e79"/><rect x="8" y="18" width="24" height="16" fill="#eef3f8" stroke="#1f4e79" stroke-width="2"/><rect x="17" y="24" width="6" height="10" fill="#1f4e79"/></svg><span>Mudford Trade Park</span></button>
+      </div>
+      <div class="stickies">
+        <div class="sticky"><b>Bills</b>£355 due Friday</div>
+        <div class="sticky"><b>Tomorrow's delivery</b><span id="stDelivery">Nothing ordered yet</span></div>
+        <div class="sticky"><b>Next level (4)</b>A perk point<div class="meter"><i style="width:40%"></i></div></div>
+      </div>
+      <div class="win raised" id="w-bw" hidden style="left:110px;top:30px;width:900px;height:560px">
+        <div class="tbar"><span class="t">ScrewU: trade account</span><button class="wbtn raised" data-min="bw">_</button><button class="wbtn raised" data-close="bw">x</button></div>
+        <div class="addr"><span>Address</span><span class="url sunk">www.screwu.co.uk/account/unit-4</span></div>
+        <div class="wbody sunk"><div class="bw">
+          <div class="bw-head"><div class="bw-logo"><i>S</i>ScrewU</div><div class="bw-strap">Trade supplies<br>Next-day delivery to Mudford</div><div class="bw-acct">Trade account: <b>Your shop</b><br>Unit 4, Mudford Trade Park</div></div>
+          <div class="bw-nav"><button class="on" data-bw="order">Order stock</button><button data-bw="ranges">Ranges</button></div>
+          <div class="bw-main" id="bwMain"></div>
+          <div class="basket" id="basket"></div>
+        </div></div>
+      </div>
+      <div class="win raised" id="w-tm" hidden style="left:170px;top:60px;width:860px;height:500px">
+        <div class="tbar"><span class="t">Notmail: inbox</span><button class="wbtn raised" data-min="tm">_</button><button class="wbtn raised" data-close="tm">x</button></div>
+        <div class="addr"><span>Address</span><span class="url sunk">www.notmail.com/inbox</span></div>
+        <div class="wbody sunk"><div class="tm">
+          <div class="tm-side"><div class="tm-logo">Not<span>mail</span></div><button class="on" data-folder="in" id="fIn">Inbox</button><button data-folder="bin">Deleted</button></div>
+          <div class="tm-list" id="tmList"></div>
+          <div class="tm-read" id="tmRead"></div>
+        </div></div>
+      </div>
+      <div class="win raised" id="w-mb" hidden style="left:140px;top:40px;width:920px;height:560px">
+        <div class="tbar"><span class="t">Mudford Trade Park: tenant portal</span><button class="wbtn raised" data-min="mb">_</button><button class="wbtn raised" data-close="mb">x</button></div>
+        <div class="addr"><span>Address</span><span class="url sunk">portal.mudfordtradepark.co.uk/unit-4</span></div>
+        <div class="wbody sunk"><div class="mb">
+          <div class="mb-head"><div class="mb-crest">M</div><div><h2>Mudford Trade Park</h2><p>Tenant portal · Unit 4 · Dilapidations &amp; Co.</p></div></div>
+          <div class="mb-nav"><button class="on" data-mb="bills">Your bills</button><button data-mb="plan">Site plan</button></div>
+          <div class="mb-main" id="mbMain"></div>
+        </div></div>
+      </div>
+      <div class="toast raised off" id="toast"><div class="in"><small>Notmail</small><b id="toastFrom"></b><span id="toastSubj"></span></div></div>
+      <div class="startmenu raised" id="startmenu" hidden>
+        <div class="side">PC</div>
+        <button data-open="bw">ScrewU</button><button data-open="tm">Notmail</button><button data-open="mb">Mudford Trade Park</button>
+        <hr><button id="shut">Leave the PC</button>
+      </div>
+      <div class="taskbar">
+        <button class="start raised" id="startBtn">PC</button>
+        <button class="tbtn raised" id="t-bw" data-task="bw">ScrewU</button>
+        <button class="tbtn raised" id="t-tm" data-task="tm">Notmail<span class="badge" id="tmBadge">2</span></button>
+        <button class="tbtn raised" id="t-mb" data-task="mb">Mudford</button>
+        <div class="tray sunk"><span id="money">£400.00</span><span>Wed</span><span id="clock">8:12am</span></div>
+      </div>
+      <div class="boot" id="boot"><div class="box"><div class="mark">PC</div><div class="bar"><div class="fill" id="bootFill"></div></div><small>Starting up... tap to skip</small></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const stage = $('#stage'), wrap = $('#wrap');
+  let scale = 1;
+  function fit(){ scale = Math.min(1, wrap.clientWidth / 1280); stage.style.transform = `scale(${scale})`; wrap.style.height = (720*scale) + 'px'; }
+  addEventListener('resize', fit); fit();
+  const gbp = p => '£' + (p/100).toFixed(2);
+  const S = {
+    money: 40000, level: 3,
+    ranges: [
+      {name:'Plumbing', price:0, level:1, owned:true, blurb:'Copper fittings, valves, wastes.'},
+      {name:'Heating', price:18000, level:3, owned:false, blurb:'Inhibitor, radiator valves, filters.'},
+      {name:'Fixings', price:27000, level:5, owned:false, blurb:'Screws, plugs, anchors.'},
+      {name:'Sealants', price:36000, level:6, owned:false, blurb:'Silicone, grab adhesive, caulk.'},
+      {name:'Hand Tools', price:45000, level:7, owned:false, blurb:'Hammers, saws, spanners.'}
+    ],
+    products: [
+      {n:'15mm Copper Elbows (bag of 10)', box:10, cost:479, have:1, icon:'elbow'},
+      {n:'15mm Copper Couplers (bag of 10)', box:10, cost:359, have:3, icon:'coupler'},
+      {n:'22mm Compression Elbows (bag of 5)', box:6, cost:899, have:0, icon:'comp'},
+      {n:'15mm Radiator Valves (pair)', box:8, cost:599, have:2, icon:'valve'},
+      {n:'Basin Waste (slotted)', box:12, cost:390, have:4, icon:'waste'},
+      {n:'PTFE Tape (pack of 5)', box:20, cost:239, have:1, icon:'tape'}
+    ],
+    qty:[0,0,0,0,0,0], ordered:null,
+    emails:[
+      {id:1, from:'ScrewU', subj:'Welcome back! Your free instant delivery', day:'Mon', body:'Hello,\n\nGood to have Unit 4 trading again. Your first order is on us: free instant delivery, applied at checkout.\n\nScrewU', read:false, del:false},
+      {id:2, from:'Mudford Trade Park', subj:'Welcome to Unit 4: your rent and bills', day:'Mon', body:'Dear tenant,\n\nRent and electricity are taken together when you lock up every Friday. You can see them any time on the tenant portal.\n\nIf you can\'t cover it all, the rest is owed, with a £25 late charge.\n\nDilapidations & Co., for Mudford Trade Park', read:false, del:false}
+    ],
+    sel:2, folder:'in', bwTab:'order', mbTab:'bills'
+  };
+  const icons = {
+    elbow:'<path d="M18 46 V24 a6 6 0 0 1 6 -6 H46" fill="none" stroke="#b8732e" stroke-width="9"/>',
+    coupler:'<rect x="14" y="26" width="36" height="12" fill="#b8732e"/><rect x="28" y="23" width="8" height="18" fill="#9a5f24"/>',
+    comp:'<path d="M18 46 V24 a6 6 0 0 1 6 -6 H46" fill="none" stroke="#c9c2b3" stroke-width="9"/><rect x="12" y="40" width="12" height="10" fill="#a39a88"/><rect x="40" y="13" width="10" height="12" fill="#a39a88"/>',
+    valve:'<rect x="14" y="30" width="36" height="9" fill="#d8d2c4"/><rect x="27" y="16" width="10" height="16" fill="#e6e1d6"/><circle cx="32" cy="16" r="7" fill="#fff" stroke="#999"/>',
+    waste:'<circle cx="32" cy="32" r="16" fill="#d9d9d9" stroke="#999" stroke-width="2"/><g stroke="#777" stroke-width="2"><line x1="24" y1="28" x2="40" y2="28"/><line x1="24" y1="32" x2="40" y2="32"/><line x1="24" y1="36" x2="40" y2="36"/></g>',
+    tape:'<circle cx="32" cy="32" r="16" fill="#f4f4f4" stroke="#ccc" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#f6ece2" stroke="#ccc"/>'
+  };
+  let z = 20;
+  const wins = {bw:$('#w-bw'), tm:$('#w-tm'), mb:$('#w-mb')};
+  function focus(k){ for (const [n,w] of Object.entries(wins)) w.classList.toggle('blur', n!==k); wins[k].style.zIndex = ++z; syncTasks(); }
+  function open(k){ wins[k].hidden = false; focus(k); $('#startmenu').hidden = true; if (k==='tm') renderTm(); }
+  function syncTasks(){ for (const [n,w] of Object.entries(wins)) $('#t-'+n).classList.toggle('on', !w.hidden && !w.classList.contains('blur')); }
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open)));
+  $$('[data-close]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); wins[b.dataset.close].hidden = true; syncTasks(); }));
+  $$('[data-min]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); wins[b.dataset.min].hidden = true; syncTasks(); }));
+  $$('[data-task]').forEach(b => b.addEventListener('click', () => { const w = wins[b.dataset.task]; if (!w.hidden && !w.classList.contains('blur')) { w.hidden = true; syncTasks(); } else open(b.dataset.task); }));
+  Object.entries(wins).forEach(([k,w]) => {
+    w.addEventListener('pointerdown', () => focus(k));
+    const bar = w.querySelector('.tbar');
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const sx = e.clientX, sy = e.clientY, ox = w.offsetLeft, oy = w.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const mv = ev => { w.style.left = Math.max(-w.offsetWidth+80, Math.min(1200, ox + (ev.clientX-sx)/scale)) + 'px'; w.style.top = Math.max(0, Math.min(650, oy + (ev.clientY-sy)/scale)) + 'px'; };
+      const up = () => { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); };
+      bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up);
+    });
+  });
+  $('#startBtn').addEventListener('click', e => { e.stopPropagation(); const m = $('#startmenu'); m.hidden = !m.hidden; m.style.zIndex = 46; });
+  stage.addEventListener('click', e => { if (!e.target.closest('#startmenu,#startBtn')) $('#startmenu').hidden = true; });
+  $('#shut').addEventListener('click', () => { Object.values(wins).forEach(w => w.hidden = true); syncTasks(); runBoot(); });
+  let bootT;
+  function runBoot(){
+    const b = $('#boot'), f = $('#bootFill'); b.hidden = false; f.style.width = '0';
+    const t0 = performance.now(); cancelAnimationFrame(bootT);
+    const step = now => { const p = Math.min(1, (now-t0)/2000); f.style.width = p*100 + '%'; if (p < 1) bootT = requestAnimationFrame(step); else b.hidden = true; };
+    bootT = requestAnimationFrame(step);
+  }
+  $('#boot').addEventListener('click', () => { cancelAnimationFrame(bootT); $('#boot').hidden = true; });
+  runBoot();
+  let mins = 8*60+12;
+  setInterval(() => { mins++; const h = Math.floor(mins/60), m = mins%60; $('#clock').textContent = `${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'am':'pm'}`; }, 1000);
+  function syncMoney(){ $('#money').textContent = gbp(S.money); }
+  let toastT;
+  function toast(from, subj){ $('#toastFrom').textContent = from; $('#toastSubj').textContent = subj; $('#toast').classList.remove('off'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.add('off'), 6000); }
+  $('#toast').addEventListener('click', () => { $('#toast').classList.add('off'); open('tm'); });
+  function mail(from, subj, body){ const id = Date.now(); S.emails.push({id, from, subj, day:'Wed', body, read:false, del:false}); S.sel = id; toast(from, subj); syncBadge(); if (!wins.tm.hidden) renderTm(); }
+  setTimeout(() => mail('Mudford Trade Park', 'Reminder: bills on Friday', 'Dear tenant,\n\nYour weekly bills are taken when you lock up on Friday:\n\nRent £285.00\nElectricity £70.00\nTotal £355.00\n\nDilapidations & Co., for Mudford Trade Park'), 12000);
+  $$('[data-bw]').forEach(b => b.addEventListener('click', () => { S.bwTab = b.dataset.bw; $$('[data-bw]').forEach(x => x.classList.toggle('on', x===b)); renderBw(); }));
+  function renderBw(){
+    const m = $('#bwMain'), basket = $('#basket');
+    if (S.bwTab === 'order'){
+      basket.hidden = false;
+      const owned = S.ranges.filter(r => r.owned);
+      m.innerHTML = `<div class="bw-row">${owned.map((r,i) => `<span class="chip ${i===0?'on':''}">${r.name}</span>`).join('')}<span style="margin-left:auto"></span><button class="bw-btn alt" id="reorder">Reorder what's low</button><button class="bw-btn alt" id="each">+ A box of each</button></div>
+      ${S.ordered ? `<div class="done">Ordered: ${S.ordered}. It'll be on the pallet at goods-in tomorrow morning.</div>` : ''}
+      <div class="grid6">${S.products.map((p,i) => `<div class="card"><svg viewBox="0 0 64 64">${icons[p.icon]}</svg><div class="n">${p.n}</div><div class="s ${p.have<=1?'low':''}">In stock: ${p.have} box${p.have===1?'':'es'}</div><div class="qty"><span class="p">${gbp(p.cost*p.box)}</span><span class="q"><button data-d="${i}">−</button><b>${S.qty[i]}</b><button data-u="${i}">+</button></span></div></div>`).join('')}</div>`;
+      m.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { S.qty[b.dataset.u]++; renderBw(); });
+      m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { S.qty[b.dataset.d] = Math.max(0, S.qty[b.dataset.d]-1); renderBw(); });
+      $('#reorder').onclick = () => { S.products.forEach((p,i) => { if (p.have <= 1 && S.qty[i] === 0) S.qty[i] = 1; }); renderBw(); };
+      $('#each').onclick = () => { S.qty = S.qty.map(q => q+1); renderBw(); };
+      const boxes = S.qty.reduce((a,b) => a+b, 0), total = S.qty.reduce((a,q,i) => a + q*S.products[i].cost*S.products[i].box, 0);
+      basket.innerHTML = `<span>Pallet: <b>${boxes}</b>/24</span><span class="tot">${gbp(total)}</span><span class="sp"><button class="bw-btn" id="tmr" ${boxes&&total<=S.money?'':'disabled'}>Order for tomorrow (free)</button><button class="bw-btn alt" id="now" ${boxes&&total+2500<=S.money?'':'disabled'}>Deliver now (+£25)</button></span>`;
+      const place = fee => {
+        S.money -= total + fee; syncMoney();
+        if (fee) { S.products.forEach((p,i) => p.have += S.qty[i]); S.ordered = null; mail('ScrewU', 'Your delivery has arrived', `${boxes} boxes are on the pallet at goods-in now.\n\nScrewU`); }
+        else { S.ordered = `${boxes} box${boxes===1?'':'es'} (${gbp(total)})`; $('#stDelivery').textContent = `${boxes} box${boxes===1?'':'es'} coming`; mail('ScrewU', 'Order confirmed: arriving tomorrow morning', `Thanks for your order of ${boxes} boxes (${gbp(total)}). It'll be on the pallet at goods-in first thing.\n\nScrewU`); }
+        S.qty = S.qty.map(() => 0); renderBw();
+      };
+      $('#tmr').onclick = () => place(0); $('#now').onclick = () => place(2500);
+    } else {
+      basket.hidden = true;
+      m.innerHTML = `<div class="bw-row"><b style="font-size:16px">New ranges for your counter</b><span style="color:#7a6656;font-size:12px">Each one needs shelf space.</span></div>
+      <div class="ranges">${S.ranges.map((r,i) => { const can = !r.owned && S.level >= r.level; return `<div class="rcard ${r.owned?'owned':(can?'':'locked')}"><span class="tag">${r.owned?'Stocked':(can?'Available':'Shop level '+r.level)}</span><h4>${r.name}</h4><p>${r.blurb}</p>${r.owned?'':`<button class="bw-btn" data-r="${i}" ${can&&r.price<=S.money?'':'disabled'}>Buy ${gbp(r.price)}</button>`}</div>`; }).join('')}</div>`;
+      m.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = S.ranges[b.dataset.r]; S.money -= r.price; r.owned = true; syncMoney(); renderBw(); mail('ScrewU', `New for you: our ${r.name} range`, `You can now order our ${r.name} range. Find it under Order stock.\n\nScrewU`); });
+    }
+  }
+  $$('[data-folder]').forEach(b => b.addEventListener('click', () => { S.folder = b.dataset.folder; $$('[data-folder]').forEach(x => x.classList.toggle('on', x===b)); S.sel = null; renderTm(); }));
+  function syncBadge(){ const n = S.emails.filter(e => !e.read && !e.del).length; const b = $('#tmBadge'); b.textContent = n; b.hidden = n===0; $('#fIn').textContent = n ? `Inbox (${n})` : 'Inbox'; }
+  function renderTm(){
+    const list = S.emails.filter(e => S.folder==='in' ? !e.del : e.del).slice().reverse();
+    $('#tmList').innerHTML = list.length ? list.map(e => `<div class="mrow ${e.read?'':'unread'} ${e.id===S.sel?'sel':''}" data-id="${e.id}"><div class="from"><span>${e.from}</span><small>${e.day}</small></div><div class="subj">${e.subj}</div></div>`).join('') : '<div class="tm-empty">Nothing here.</div>';
+    $$('#tmList .mrow').forEach(r => r.onclick = () => { S.sel = +r.dataset.id; renderTm(); });
+    const e = S.emails.find(x => x.id === S.sel && (S.folder==='in' ? !x.del : x.del));
+    if (e) { e.read = true; $('#tmRead').innerHTML = `<h3>${e.subj}</h3><div class="meta">From ${e.from} · ${e.day}</div><div class="body">${e.body}</div>${S.folder==='in'?'<button class="tm-btn" id="del">Delete this email</button>':''}`; const d = $('#del'); if (d) d.onclick = () => { e.del = true; S.sel = null; renderTm(); }; }
+    else $('#tmRead').innerHTML = '<div class="tm-empty">Pick an email to read it.</div>';
+    syncBadge();
+  }
+  $$('[data-mb]').forEach(b => b.addEventListener('click', () => { S.mbTab = b.dataset.mb; $$('[data-mb]').forEach(x => x.classList.toggle('on', x===b)); renderMb(); }));
+  function plan(){
+    const placed = ['A-1','A-2','A-3','A-4'], free = ['A-5','A-6'];
+    let bays = '';
+    [...placed, ...free].forEach((id,i) => { const x = 322 + i*44, f = free.includes(id); bays += `<g class="bayslot" data-bay="${id}" data-free="${f}"><rect x="${x}" y="70" width="40" height="22" fill="${f?'none':'#dbe9ff40'}" stroke="#dbe9ff" stroke-dasharray="${f?'4 3':'0'}"/><text x="${x+19}" y="85" font-size="9" text-anchor="middle">${id}</text></g>`; });
+    for (let i=0;i<6;i++){ const x = 322 + i*44; bays += `<g class="bayslot" data-bay="B-${i+1}" data-free="true"><rect x="${x}" y="122" width="38" height="22" fill="none" stroke="#dbe9ff" stroke-dasharray="4 3"/><text x="${x+19}" y="137" font-size="9" text-anchor="middle">B-${i+1}</text></g>`; }
+    for (let i=0;i<4;i++){ const x = 322 + i*44; bays += `<g class="bayslot" data-bay="C-${i+1}" data-free="true"><rect x="${x}" y="174" width="38" height="22" fill="none" stroke="#dbe9ff" stroke-dasharray="4 3"/><text x="${x+19}" y="189" font-size="9" text-anchor="middle">C-${i+1}</text></g>`; }
+    return `<svg viewBox="0 0 640 330"><g fill="none" stroke="#dbe9ff" stroke-width="2"><rect x="20" y="40" width="270" height="260" stroke-dasharray="8 5"/><rect x="310" y="40" width="310" height="260"/><line x1="310" y1="215" x2="620" y2="215"/><rect x="540" y="160" width="80" height="55"/><line x1="330" y1="245" x2="600" y2="245" stroke-width="5"/></g>
+      <g class="bayslot" data-unit3="1"><rect x="20" y="40" width="270" height="260" fill="#ffffff08"/></g>${bays}
+      <rect x="592" y="56" width="20" height="96" fill="#dbe9ff20" stroke="#dbe9ff"/>
+      <text x="155" y="30" font-size="12" text-anchor="middle">UNIT 3 · TO LET</text><text x="465" y="30" font-size="12" text-anchor="middle">UNIT 4 · YOURS</text>
+      <text x="155" y="175" font-size="11" text-anchor="middle" opacity=".8">Tap for details</text>
+      <text x="580" y="190" font-size="10" text-anchor="middle">OFFICE</text><text x="465" y="238" font-size="10" text-anchor="middle">COUNTER · TILL 1 · TILL 2</text>
+      <text x="465" y="282" font-size="10" text-anchor="middle">SHOP FLOOR</text><text x="345" y="60" font-size="9">WAREHOUSE</text></svg>`;
+  }
+  function renderMb(){
+    const m = $('#mbMain');
+    if (S.mbTab === 'bills'){
+      m.innerHTML = `<div class="two"><div class="panel"><h4>Next bills: Friday</h4><table><tr><td>Rent, Unit 4</td><td>£285.00</td></tr><tr><td>Electricity</td><td>£70.00</td></tr><tr><td>Owed from last time</td><td>£0.00</td></tr><tr class="total"><td>Total</td><td>£355.00</td></tr></table></div>
+      <div class="panel"><h4>How bills work</h4><p style="margin:0;line-height:1.5;font-size:13px">Taken when you lock up every Friday. If you're short, the rest is owed with a flat £25 late charge. Pay it off any time.</p></div></div>`;
+    } else {
+      m.innerHTML = `<div class="two"><div class="bp">${plan()}</div><div class="panel" id="planSide"><h4>Your unit and next door</h4><p style="margin:0;font-size:13px;line-height:1.5">Solid boxes are shelves you've put up. Dashed outlines are free spots for more. Tap a bay, or Unit 3 next door.</p></div></div>`;
+      m.querySelectorAll('[data-bay]').forEach(g => g.onclick = () => { $('#planSide').innerHTML = `<h4>Bay ${g.dataset.bay}</h4><p style="margin:0;font-size:13px;line-height:1.5">${g.dataset.free==='true' ? 'Free spot. Buy a shelf bay from ShelfLife Direct and it goes up here.' : 'In use: Plumbing, 8 box spots.'}</p>`; });
+      m.querySelector('[data-unit3]').onclick = () => { $('#planSide').innerHTML = `<h4>Unit 3: to let</h4><table><tr><td>To take it on</td><td>£5,000</td></tr><tr><td>Extra rent</td><td>+£180 / week</td></tr><tr><td>Extra electricity</td><td>+£35 / week</td></tr></table><p style="font-size:13px;line-height:1.5">Builders knock a doorway through overnight.</p><button class="mb-btn" disabled>Needs shop level 10</button>`; };
+    }
+  }
+  renderBw(); renderMb(); syncBadge(); syncMoney(); syncTasks();
+})();
+</script>
+</body></html>
