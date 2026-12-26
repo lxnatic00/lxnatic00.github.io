@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design ideas: Cheers, Dean</title><link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Patrick+Hand&family=Special+Elite&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1e1a17;--ink:#f3ece2;--dim:#b9ab9b;--paper:#fbf6e9;--pink:#2b2622;--red:#8e2a2a;--amber:#e6ab3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Archivo;margin:0 0 6px}
+.lead{color:var(--dim);margin:0 0 24px}
+section{border-top:1px solid #3a322b;padding:28px 0}
+h2{font:800 26px Archivo;margin:0 0 4px}
+.src{color:var(--dim);font-size:14px;margin:0 0 16px}
+.stage{display:grid;place-items:center;background:#2a2420;border-radius:10px;padding:22px 12px}
+/* clipboard */
+.clip{width:min(380px,100%);background:#7a2f2f;border-radius:10px;padding:38px 16px 16px;position:relative}
+.clip::before{content:"";position:absolute;left:50%;top:8px;width:110px;height:34px;margin-left:-55px;background:#b8b8b8;border-radius:6px;box-shadow:inset 0 -3px #888}
+.sheet{background:var(--paper);color:#2b2622;padding:16px 18px;font:20px/1.25 "Patrick Hand",cursive}
+.sheet h3{font:400 24px "Special Elite";margin:0 0 10px;color:#7a2f2f}
+.goal{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #c9bda6}
+.box{width:22px;height:22px;border:2px solid #2b2622}.done .box{background:#3a7d44}.done .t{text-decoration:line-through;opacity:.6}
+.bar{grid-column:2;height:6px;background:#e3d8c2}.bar i{display:block;height:100%;background:#27407a}
+.xp{color:#27407a}
+.prize{margin-top:12px;font-size:19px;color:#7a2f2f}
+/* email */
+.mail{width:min(620px,100%);background:#fff;color:#1c2535;font:14px Verdana,sans-serif;border:3px solid #d9d3c7}
+.mtop{background:linear-gradient(90deg,#2f5d62,#4c8a87);color:#fff;font-weight:bold;padding:5px 8px}
+.mbody{padding:14px 18px}.mbody h3{margin:0 0 4px;font-size:17px}.meta{color:#6b7891;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin:8px 0}td{padding:4px;border-bottom:1px solid #e3e9f3}td:last-child{text-align:right}
+.btns{display:flex;gap:8px;margin-top:12px}.btns span{padding:7px 14px;border:1px solid #c9d6ea}.btns .yes{background:#3b6fb6;color:#fff}
+.bag{display:flex;gap:12px;align-items:center;margin-top:14px;background:#fff4e6;padding:10px;font-size:13px}
+.bag b{display:inline-block;width:44px;height:52px;background:#e8761f;border-radius:4px}
+/* shop floor */
+.floor{width:min(700px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.cat{background:#fff;color:#2a1d14;font:14px Archivo}
+.cat .h{background:#2f6b5b;color:#fff;padding:10px;font-weight:800;font-size:18px}
+.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}.item b{color:#2f6b5b}
+.plan{background:#4a4540;position:relative;aspect-ratio:6/4.2;background-image:linear-gradient(#ffffff18 1px,transparent 1px),linear-gradient(90deg,#ffffff18 1px,transparent 1px);background-size:5% 7.14%}
+.plan div{position:absolute;font:12px Archivo;color:#fff;display:grid;place-items:center;text-align:center}
+.haz{background:repeating-linear-gradient(45deg,#e6c22a 0 8px,#222 8px 16px);opacity:.7}
+/* phone */
+.duo{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.phone{width:220px;background:#1f2a22;border-radius:22px;padding:18px 12px 60px;position:relative}
+.phone::after{content:"";position:absolute;left:30px;right:30px;bottom:14px;height:34px;background:repeating-linear-gradient(90deg,#3c4a40 0 30px,#1f2a22 30px 34px);border-radius:6px}
+.scr{background:#b9d3a3;color:#1d2a18;font:15px/1.35 "Special Elite",monospace;padding:10px;min-height:250px}
+.scr h4{margin:0 0 6px;font-size:15px;border-bottom:1px solid #1d2a18}.scr .sel{background:#1d2a18;color:#b9d3a3;padding:0 4px}
+.note{background:#3a2f22;color:#f6e1b7;padding:12px 14px;border-radius:8px;margin-top:14px;font-size:15px}
+</style></head><body><a href="../" style="position:fixed;left:12px;top:12px;z-index:99;background:#e6ab3a;color:#1e1a17;font:800 16px Archivo,sans-serif;padding:10px 14px;border-radius:6px;text-decoration:none">&larr; Back</a><div class="wrap" style="padding-top:70px">
+<h1>Design ideas</h1>
+<p class="lead">Ideas for how some screens could look. Not final.</p>
+
+<section><h2>Daily goals</h2><p class="src">From GAME-DESIGN "Daily goals": a clipboard right of the corkboard, 3 goals a day sized to your level, XP each, all three pay £40 + £5 a level. E to read it.</p>
+<div class="stage"><div class="clip"><div class="sheet"><h3>Today's goals</h3>
+<div class="goal done"><span class="box"></span><span class="t">Serve 12 customers</span><span class="xp">+40 XP</span></div>
+<div class="goal"><span class="box"></span><span class="t">5 happy in a row (3/5)</span><span class="xp">+50 XP</span><span class="bar"><i style="width:60%"></i></span></div>
+<div class="goal"><span class="box"></span><span class="t">Sell £150 of Plumbing (£92)</span><span class="xp">+40 XP</span><span class="bar"><i style="width:61%"></i></span></div>
+<div class="prize">All three: £70 bonus (level 6)</div></div></div></div></section>
+
+<section><h2>Big contracts</h2><p class="src">From GAME-DESIGN "Big contracts": level 6+, about every 4 days a firm emails a job sheet of 12 to 20 things you stock. Accept or No thanks. Fill the orange contract bag, leave it by the goods-in pallet, their van collects overnight; +20% if ready within 3 days.</p>
+<div class="stage"><div class="mail"><div class="mtop">Notmail: inbox</div><div class="mbody"><h3>Job sheet: bathroom refit, Elm Road</h3><div class="meta">From Hydro-Man Plumbing · Tue, week 2, Autumn</div>
+Alright, we've got a refit on. Can you put this lot together for our van?
+<table><tr><td>15mm Copper Elbows (bag of 10)</td><td>×4</td></tr><tr><td>PTFE Tape (pack of 5)</td><td>×3</td></tr><tr><td>Silicone Sealant White 310ml</td><td>×4</td></tr><tr><td>Toilet Fill Valve</td><td>×2</td></tr><tr><td>…and 3 more lines</td><td>16 things</td></tr><tr><td><b>They'll pay</b></td><td><b>£312.40</b> (+20% if ready in 3 days)</td></tr></table>
+<div class="btns"><span class="yes">Accept</span><span>No thanks</span></div>
+<div class="bag"><b></b><span>Accept and an orange contract bag appears at goods-in. Fill it at the shelves like a carrier bag, leave it by the pallet, and their van takes it overnight.</span></div></div></div></div></section>
+
+
+
+<section><h2>Business round</h2><p class="src">From BUSINESS-ROUND-DESIGN and GAME-DESIGN "Money": bills taken Friday, short = arrears with a £25 late charge, pay any time; Floyds Bank loans 7 days at 10% or 14 days at 20%, repaid daily at closing; commission stock if you're broke with no stock. All on the Bramble B40 phone.</p>
+<div class="stage"><div class="duo">
+<div class="phone"><div class="scr"><h4>BILLS</h4>Due Fri: £500.00<br>Rent £400.00<br>Electric £100.00<br><br>Owed: £120.00<br>Late charge £25<br><br><span class="sel">&gt; Pay all owed</span><br>&nbsp; Pay an amount</div></div>
+<div class="phone"><div class="scr"><h4>FLOYDS BANK</h4>Borrow £600<br><br><span class="sel">&gt; 7 days, fee £60</span><br>&nbsp; 14 days, fee £120<br><br>£94.29 a day<br>at closing<br><br>Limit £2,500</div></div>
+</div>
+</div></section>
+<p class="lead">Numbers and names are just examples.</p>
+</div></body></html>

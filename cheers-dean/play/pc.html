@@ -1,0 +1,595 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office PC: Cheers, Dean</title><link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Lilita+One&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#1d1916;--face:#d9d4c7;--hi:#faf7f2;--lo:#7d756b;--ink:#1f1c17;--title:#2e5c61;--titleoff:#8f968f;--head:"Lilita One","Arial Black",sans-serif;--hand:"Patrick Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--desk);color:#e9dfcf}
+body{font-family:Archivo,Arial,sans-serif;padding:12px 16px 32px}
+.back{display:inline-block;background:#e9dfcf;color:#1d1916;font:600 16px Archivo,Arial,sans-serif;padding:10px 14px;border-radius:6px;text-decoration:none}
+.about{max-width:1100px;margin:16px auto 0;color:#a8998a;line-height:1.5}.about h1{color:#e9dfcf;font-weight:800;font-size:1.5rem;margin:0 0 4px}.about p{margin:0;max-width:75ch}
+#bezel{position:relative;margin:10px auto 0;background:#211f1c;border-radius:5px;padding:18px 18px 30px;box-shadow:6px 8px 18px #0008}
+#bezel::after{content:"";position:absolute;left:50%;bottom:11px;width:8px;height:8px;margin-left:-4px;background:#73d966}
+#clip{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#000;color:var(--ink);font:18px/1.2 Arial,"Liberation Sans",Helvetica,sans-serif;user-select:none;-webkit-user-select:none;background-size:100% 100%}
+:where(#stage) button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:inherit;border-radius:0;text-align:center}
+#stage button:not(:disabled):hover{filter:brightness(1.07)}
+#stage button:disabled{color:#8c857b!important;background:#c7bfb5!important;box-shadow:none!important;border-color:#c7bfb5!important}
+.up{background:var(--face)!important;box-shadow:inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo)}
+.in{box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+.px{image-rendering:pixelated;display:block}
+/* Desktop */
+#icons{position:absolute;left:18px;top:22px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,120px);gap:12px 14px}
+.icon{position:relative;width:120px;height:120px;color:#fff!important;font-size:17px!important;text-shadow:1.5px 1.5px 0 #000c}
+.icon img{width:64px;height:64px;margin:6px auto 6px}
+.dot{position:absolute;display:grid;place-items:center;background:#ba1923;color:#fff;border-radius:50%;font-weight:700;text-shadow:none}
+.icon .dot{left:72px;top:0;width:44px;height:44px;font-size:26px}
+#notes{position:absolute;right:28px;top:26px;display:grid;gap:23px}
+.note{width:308px;height:174px;background:#ffe88a;color:#3b3314;font:28px/1.08 var(--hand);padding:12px 14px 10px 16px;box-shadow:3px 5px 0 #0004;position:relative}
+.note small{display:block;font-size:75%}.note i{position:absolute;left:16px;right:16px;bottom:14px;height:12px;background:linear-gradient(90deg,#3b3314 58%,#0002 58%)}
+.note:nth-child(1){transform:rotate(-1.5deg)}.note:nth-child(2){transform:rotate(1.2deg)}.note:nth-child(3){transform:rotate(-.8deg)}
+#bar{position:absolute;left:0;right:0;bottom:0;height:56px;background:#cfc7ba;border-top:2px solid var(--hi);display:flex;gap:9px;padding:6px 8px 8px;z-index:900}
+#start{width:82px;font-weight:700;font-size:22px!important;flex:none}
+.task{position:relative;flex:0 1 200px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 10px!important;text-align:left!important}
+.task img{width:28px;height:28px;flex:none}.task span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task .dot{position:static;margin-left:auto;flex:none;width:26px;height:26px;font-size:15px;background:#bf3829}
+.task.on{background:#ece7dc!important;box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+#tray{margin-left:auto;flex:none;background:#c7bfb3!important;padding:0 12px!important;font-size:18px!important;white-space:nowrap}
+#tray b{margin-right:18px}#tray span{margin-right:18px}
+#menu{position:absolute;left:6px;bottom:56px;width:340px;padding:10px 6px 10px 48px;z-index:950}
+#menu::before{content:"PC";position:absolute;left:5px;top:5px;bottom:5px;width:37px;background:var(--title);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+#menu button{display:block;width:100%;height:48px;margin-bottom:4px;text-align:left;padding-left:10px}#menu button:hover{background:#bfd9db}#menu button:last-child{border-top:2px solid var(--lo);margin:0}
+#toast{position:absolute;right:14px;bottom:176px;width:420px;min-height:110px;padding:5px!important;z-index:940;text-align:left!important}
+#toast>span{display:flex;align-items:center;gap:14px;background:#fff;min-height:100px;padding:8px 14px}#toast small{color:#6b7891}
+#boot{position:absolute;inset:0;z-index:999;background:#0d1c1f;color:#cfe3de;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;cursor:inherit}
+#boot b{font:400 110px/1 var(--head);letter-spacing:12px;padding-left:12px}#boot i{width:400px;max-width:70%;height:28px;border:3px solid #cfe3de;padding:3px}#boot i u{display:block;height:100%;width:0;background:#4d8a87}#boot span{color:#80a39e;font-size:20px}
+/* Windows */
+.win{position:absolute;display:flex;flex-direction:column;padding:5px 6px 6px}
+.tb{height:36px;flex:none;display:flex;align-items:center;gap:4px;background:var(--titleoff);color:#fff;font-weight:700;font-size:20px;padding:0 6px 0 12px;touch-action:none}
+.win.front .tb{background:var(--title)}
+.tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb button{width:32px;height:26px;font-weight:700!important;color:var(--ink)!important;position:relative}
+.tb .mx::before{content:"";position:absolute;left:9px;top:7px;width:14px;height:12px;border:2px solid var(--ink);border-top-width:3px}
+.ad{height:36px;flex:none;display:flex;align-items:center;gap:10px;font-size:16px;padding:3px 2px 3px 6px}.ad div{flex:1;background:#fff;height:28px;padding:5px 8px;font-size:15px;white-space:nowrap;overflow:hidden}
+.pg{flex:1;min-height:0;background:#fff;container-type:inline-size;position:relative;overflow:hidden}
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.sc{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#a39a8c #e8e2d6}
+.mast{display:flex;align-items:center;gap:12px;padding:0 20px 0 16px;color:#fff;flex:none}
+.mast img{width:48px;height:48px}.mast h2{font:400 38px/1 var(--head);margin:0;white-space:nowrap}.mast p{margin:0;font-size:16px;line-height:1.25}.mast .r{margin-left:auto;text-align:right}
+.nav{display:flex;gap:6px;padding:6px 14px 0;height:46px;flex:none}.nav button{width:184px;font-weight:700!important;font-size:19px!important}
+h3{font:400 24px/1.2 var(--head);margin:0 0 12px}h3 small{font-size:17px;margin-left:10px}
+.gr{color:#2e7a3d}.rd{color:#bf3a2b}
+/* ScrewU */
+.su{background:#fff7ed;color:#291c14}.su .mast{background:#622846;height:84px}.su .nav{background:#8c2e0f}.su .nav button{color:#ffd9c7}.su .nav .on{background:#fff7ed;color:#8c2e0f}
+.su .sc{padding:14px 20px}.su .soft{color:#7a6656}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{height:36px;padding:0 15px;border:2px solid #edd9c7;background:#fff;font-weight:700}.chips .on{background:#291c14;color:#fff;border-color:#291c14}.chips .ol{border-color:#c4471c;color:#8c2e0f}.chips .ol:first-of-type{margin-left:auto}
+.said{background:#e6f2e8;color:#2e7a3d;padding:10px 12px;margin-bottom:8px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{display:grid;grid-template-columns:120px 1fr;gap:0 14px;background:#fff;border:2px solid #edd9c7;padding:10px;min-height:150px}.card.has{background:#fce8db;border-color:#c4471c}
+.card .pic{grid-row:span 2;width:120px;height:120px;background:#f5ede3;display:grid;place-items:center;align-self:center}.card .pic img{max-width:110px;max-height:110px}.card .pic svg{width:112px;height:112px}
+.card .t b{display:block}.card .t{font-size:15.5px;line-height:1.25}.card .t>b:first-child{font-size:18px;margin-bottom:2px}
+.buy{display:flex;align-items:center;gap:4px;align-self:end}.buy .p{flex:1;font-size:20px;font-weight:700}.buy .p small{font-weight:400;font-size:15px;white-space:nowrap}.buy button{width:34px;height:34px;border:2px solid #edd9c7;background:#fff;font-weight:700!important;font-size:22px!important}.buy>b{min-width:30px;text-align:center;font-size:22px}
+.basket{flex:none;min-height:78px;background:#291c14;color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 22px;font-size:19px}.basket .s{flex:1}.basket .s big{font-size:26px;font-weight:700;margin:0 10px}.basket .s i{font-style:normal;color:#bfae9f}.basket .s .w{color:#ff9c8c}.basket .s .y{color:#ffc46b}
+.basket button{height:48px;padding:0 18px;font:400 18px var(--head)!important;background:#fff;color:#8c2e0f;white-space:nowrap}.basket .go{background:#c4471c;color:#fff}.basket .cl{background:none;color:#d9c7b8;padding:0 10px}
+.ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rc{background:#fff;border:2px solid #edd9c7;padding:14px 16px;min-height:412px;display:flex;flex-direction:column;font-size:16px;line-height:1.28}.rc.shut{background:#f5f0e8}.rc.shut h4{color:#8c7e72}.rc.can{border-color:#c4471c}.rc h4{font-size:24px;margin:2px 0 4px}.rc .tag{font-size:14px;font-weight:700}.rc ul{list-style:none;padding:0;margin:14px 0;font-size:15.5px;flex:1}.rc .cost{line-height:1.45}.rc button{height:46px;margin-top:10px;background:#c4471c;color:#fff;font:400 19px var(--head)!important}
+/* ShelfLife Direct */
+.sl{background:#f7f5eb;color:#1f2424}.sl .mast{background:#216166;height:84px}.sl .mast p{color:#d9f2f0}.sl .nav{background:#144247}.sl .nav button{color:#ccebe6}.sl .nav .on{background:#f7f5eb;color:#144247}.sl .sc{padding:14px 20px}.sl .soft{color:#6b7570}
+.fits{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.fit{background:#fff;border:2px solid #d6dbd1;padding:14px 18px;min-height:200px;display:flex;flex-direction:column}.fit h4{font-size:25px;margin:2px 0}.fit p{margin:0 0 4px;font-size:17px;flex:1}.fit .tag{font-size:14px;font-weight:700}.fit button{width:314px;max-width:100%;height:46px;background:#216166;color:#fff;font:400 19px var(--head)!important;margin-top:8px}
+/* Notmail */
+.nm{flex-direction:row;color:#1c2636}.fo{width:210px;background:#e8f0fa;border-right:2px solid #c9d6eb;padding:14px 10px;flex:none}.fo h2{font:400 40px/1 var(--head);color:#3b70b5;margin:4px 6px 20px}.fo h2 span{color:#b85412}.fo button{display:block;width:100%;height:44px;margin-bottom:6px;text-align:left;font-size:20px!important;padding-left:12px}.fo .on{background:#fff;font-weight:700}
+.li{flex:0 0 468px;border-right:2px solid #c9d6eb}.ml{display:block;width:100%;text-align:left!important;height:76px;padding:0 12px 0 16px!important;border-bottom:2px solid #e3e8f2!important;border-left:5px solid transparent!important}.ml.new{font-weight:700!important;border-left-color:#3b70b5!important}.ml.sel{background:#dbe8f7!important}
+.ml span{display:flex;gap:10px;margin-bottom:6px}.ml span b,.ml em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:inherit;font-style:normal;flex:1}.ml em{display:block;font-size:17px}.ml small{color:#6b7891;font-weight:400;font-size:15px}
+.rd2{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff}.rd2 .top{display:flex;gap:12px;padding:20px 26px 10px;flex:none}.rd2 .top img{width:50px;height:50px}.rd2 h4{font-size:25px;margin:0 0 6px}.rd2 .top small{color:#6b7891;font-size:17px}.rd2 .tx{padding:6px 26px;font-size:20px;line-height:1.35;white-space:pre-line}.rd2 .bt{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 26px 18px;flex:none}.rd2 .bt button{height:42px;padding:0 18px;border:2px solid #c9d6eb;background:#fff}.rd2 .bt .go{background:#3b70b5;color:#fff;font-weight:700;border-color:#3b70b5}.rd2 .bt .ok{background:#4d9959;color:#fff;border-color:#4d9959}.nm .no{color:#6b7891;text-align:center;padding:40px 24px;font-size:20px}
+/* Mudford */
+.mu{background:#edf2f7;color:#1c2936}.mu .mast{background:#1f4f78;height:74px}.mu .mast h2{font:700 26px Arial,sans-serif;margin-bottom:4px;white-space:normal}.mu .mast p{font-size:17px}.mu .nav{background:#fff;border-bottom:2px solid #c7d6e3;height:50px;padding-top:0}.mu .nav button{width:160px;font-weight:400!important;font-size:20px!important;color:#5c7085}.mu .nav .on{font-weight:700!important;color:#1f4f78;box-shadow:inset 0 -4px 0 #1f4f78}
+.mu .sc{padding:16px 20px}.mu h4{color:#1f4f78;font-size:21px;margin:0 0 8px}.bx{background:#fff;border:2px solid #c7d6e3;padding:14px 18px;display:flex;flex-direction:column}.bx p{margin:0 0 16px;font-size:18px;line-height:1.35}.bx .wide{width:100%;min-height:48px;background:#1f4f78;color:#fff;font-weight:700!important;margin-top:auto;padding:4px 8px}
+.bills{display:grid;grid-template-columns:56fr 44fr;gap:16px}.bills .bx:last-child{grid-column:1/-1}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:2px solid #e6edf5}.row:last-of-type{border:0}.row b{white-space:nowrap}.strip{display:flex;justify-content:space-between;gap:10px;padding:10px 8px}.strip:nth-child(odd){background:#edf2f7}
+.site{display:grid;grid-template-columns:64fr 36fr;gap:16px;min-height:100%}.blue{background:#1c4f8f;background-image:linear-gradient(#fffae313 1px,transparent 1px),linear-gradient(90deg,#fffae313 1px,transparent 1px);background-size:24px 24px;padding:10px;display:grid;align-items:center}.blue svg{width:100%;height:auto;max-height:560px;display:block}.blue text{font:15px Arial,sans-serif;fill:#dbe8ff;text-anchor:middle;pointer-events:none}.blue .b{cursor:inherit;fill:#fff;fill-opacity:.02;stroke:#dbe8ff;stroke-width:2}.blue .b.u{fill:#dbe8ff;fill-opacity:.28}.blue .b.s,.blue .b:hover{fill:#dbe8ff;fill-opacity:.42}
+.keyl{display:flex;flex-wrap:wrap;gap:6px 26px;color:#5c7085;font-size:17px;margin-top:8px}.keyl span::before{content:"";display:inline-block;width:26px;height:16px;border:2px solid #1c4f8f;margin-right:8px;vertical-align:-3px}.keyl span:nth-child(1)::before{background:#1c4f8f}.keyl span:nth-child(2)::before{border-style:dotted}.keyl span:nth-child(3)::before{border-style:dashed}
+/* LinkedOut */
+.lo{background:#edf7f0;color:#1f2e24}.lo .mast{background:#296b4d;height:64px;border-bottom:5px solid #d99e26}.lo .mast img{width:46px;height:46px}.lo .mast h2{font:700 28px Arial,sans-serif}.lo .mast p{font-size:17px}.lo h4{font-size:24px;margin:0 0 12px}.lo .soft{color:#667a6b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px 0}.two>div{padding:0 18px}.two>div:first-child{border-right:2px solid #d9e0d9}
+.post{width:100%;height:44px;background:#d99e26;font-size:19px!important;margin-bottom:12px;color:#fff!important}
+.pn{position:relative;background:#fff;border:2px solid #d9e0d9;border-left:6px solid #296b4d;padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;min-height:150px}.pn.ap{border-left-color:#d99e26;grid-template-columns:100px 1fr auto}.pn svg.f{width:100px;height:100px;border:3px solid #d9e0d9;background:#cfdcd6;grid-row:span 3}.pn .n{font-size:23px;font-weight:700}.pn .n small{font-size:17px;color:#6b7a6e;font-weight:400}.st{display:flex;align-items:center;gap:4px;font-size:17px;color:#667a6b}.st span{width:84px}.st i{width:26px;height:16px;background:#d9e0d9}.st i.y{background:#296b4d}
+.pn button{background:#e6d9bd;height:38px;font-size:16px!important;padding:0 10px}.pn button.g{background:#296b4d;color:#fff}.pn button.x{background:#b83329;color:#fff}.jobs{display:grid;grid-template-columns:134px 134px;gap:4px 6px;grid-column:2;grid-row:1/span 3;align-content:start}.jobs .x{margin-top:6px;grid-column:2}.pn .hi{width:214px;height:44px;font-size:18px!important;grid-column:3;grid-row:1/span 2}
+/* Patience */
+.pa{background:#296b42}.tbl{position:relative;width:760px;transform-origin:0 0}.cd{position:absolute!important;width:88px;height:120px}.fc{background:#fcf7eb!important;box-shadow:inset 0 0 0 2px #8c8070!important}.fc.r{color:#c22424!important}.fc.k{color:#1f1c1a!important}.fc b{position:absolute;left:7px;top:2px;font-size:22px}.fc i,.fc u{position:absolute;font-style:normal;text-decoration:none;font-family:Arial,"DejaVu Sans","Segoe UI Symbol",sans-serif}.fc i{right:6px;top:2px;font-size:22px}.fc u{left:0;right:0;top:42px;font-size:52px;line-height:1}.bk{background:#7a2126!important;box-shadow:inset 0 0 0 2px #fcf7eb,inset 0 0 0 8px #7a2126,inset 0 0 0 60px #8b3a3e!important}.sl0{background:#1c4f30!important;box-shadow:inset 0 0 0 2px #fff4!important;color:#fff7!important;display:grid;place-items:center;font-size:18px}.sl0.su0{font-size:52px!important;color:#fff4!important}
+.pf{flex:none;display:flex;align-items:center;gap:14px;color:#fff;padding:10px 20px;font-size:15px}.pf b{font-size:21px;font-weight:400;white-space:nowrap}.pf span{flex:1;text-align:center}.pf button{height:40px;padding:0 18px;background:#e6d9bd;color:#33291f;font-size:20px!important}.won{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);padding:22px 40px;text-align:center;font-size:32px;font-weight:700;z-index:9}.won small{display:block;font-weight:400;font-size:22px;margin-top:6px}
+/* Infonet 2000 */
+.bar7{display:flex;gap:4px;padding:7px 6px 7px 8px;background:var(--face);flex:none;align-items:center;overflow:hidden}.bar7 span{height:40px;flex:0 1 100px;min-width:0;display:grid;place-items:center;font-size:16px;color:var(--lo);overflow:hidden}.bar7 .l{color:var(--ink)}.bar7 img{width:44px;height:44px;margin-left:auto;flex:none}
+.tabs{display:flex;align-items:stretch;gap:6px;height:32px;background:var(--face);padding:0 6px;flex:none;font-size:14px}.tabs button{width:220px;font-size:14px!important;white-space:nowrap;overflow:hidden}.tabs button.on{background:#fff!important}.tabs button.p{width:32px;font-size:20px!important}.tabs span{align-self:center;white-space:nowrap;overflow:hidden}
+.ie{padding:16px 20px;color:#1a1a1f}.ban{background:#7a2126;color:#fff;text-align:center;padding:14px;margin-bottom:18px}.ban b{font-size:38px;display:block}.half{display:grid;grid-template-columns:1fr 1fr;gap:24px;line-height:1.4}.half p{margin:0 0 18px;white-space:pre-line}.half a,.err a{color:#0d33b3;text-decoration:underline}.revs{background:#ebf2fa;padding:14px;font-size:16px}.revs small,.half small{color:#5a5c66}
+.err{padding:26px 28px 8px;display:flex;gap:16px;color:#595c66;line-height:1.4}.err img{width:48px;height:48px;flex:none}.err h4{font-size:26px;color:#1a1a1f;margin:4px 0 14px}.err p{margin:0;white-space:pre-line}.bored{color:#0d33b3;font-style:italic;font-size:16px;margin:10px 24px 6px}#pig{display:block;width:calc(100% - 40px);margin:0 20px 16px;height:204px;background:#ebf2fa;touch-action:none}
+/* Narrow windows (phones) */
+@container (max-width:820px){
+ .mast .r{display:none}.mast h2{font-size:32px}.cards,.ranges,.fits,.bills,.site,.two,.half{grid-template-columns:1fr}.rc{min-height:0}.nav button{flex:1;width:auto!important;max-width:220px}
+ .chips .ol:first-of-type{margin-left:0}.basket{flex-wrap:wrap;gap:8px;padding:10px 14px}.basket .s{flex:1 0 100%}.basket button{flex:1;padding:0 8px;font-size:17px!important}.basket .cl{flex:0 0 auto}
+ .nm{flex-direction:column}.fo{width:auto;display:flex;align-items:center;gap:8px;padding:8px 12px;border:0;border-bottom:2px solid #c9d6eb}.fo h2{font-size:32px;margin:0 10px 0 0}.fo button{width:auto;padding:0 14px;margin:0}.li{flex:1;border:0}.nm.reading .li,.nm:not(.reading) .rd2{display:none}
+ .two>div:first-child{border-right:0;border-bottom:2px solid #d9e0d9;margin-bottom:16px;padding-bottom:6px}.pn .hi{width:auto;grid-column:2/span 2;grid-row:auto}.err{padding:18px 16px 4px;gap:12px}.err h4{font-size:23px}.pf{flex-wrap:wrap}.pf span{order:3;flex:1 0 100%}.pf button{margin-left:auto}.ie{padding:12px}}
+@container (min-width:821px) and (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.ranges{grid-template-columns:repeat(3,1fr)}.li{flex-basis:380px}.fo{width:170px}.fo h2{font-size:32px}.basket button{padding:0 12px}}
+@container (max-width:560px){.pn:not(.ap){grid-template-columns:1fr}.jobs{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr}}
+/* Phones: the screen is the PC's screen, and a window fills it */
+.small #icons{left:8px;right:8px;top:10px;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(auto-fill,124px);justify-content:space-evenly;gap:8px 0}
+.small #notes{left:12px;right:12px;top:auto;bottom:80px;grid-template-columns:repeat(3,1fr);gap:12px}.small .note{width:auto;height:150px;font-size:22px;padding:10px}.small .note i{left:10px;right:10px;bottom:10px}
+.small .mu .mast p{font-size:14px}.small .task{flex:0 0 39px;padding:0!important;justify-content:center}.small .task span{display:none}.small .task .dot{position:absolute;right:-4px;top:-6px;width:22px;height:22px;font-size:13px}.small #bar{gap:4px;padding:6px 5px 8px}.small #start{width:50px}.small #tray{font-size:15px!important;padding:0 7px!important}.small #tray b{margin-right:8px}.small #tray span{display:none}
+.small .win{inset:0 0 56px 0!important;width:auto!important;height:auto!important}.small .tb .mx{display:none}.small .tb{height:42px}.small .tb button{width:46px;height:34px}.small #toast{left:14px;width:auto;bottom:182px}.wide #toast{left:auto;width:420px;bottom:120px}
+.wide #menu{width:640px;display:grid;grid-template-columns:1fr 1fr;gap:0 6px}.wide .task{flex-basis:48px}.wide .nm.reading .li,.wide .nm:not(.reading) .rd2{display:none}.wide .nm:not(.reading) .li{flex:1}.wide .rd2 .top{padding:10px 26px 4px}.wide .rd2 .bt{padding:8px 26px}.wide .pf span{display:none}.wide .app:not(.nm):not(.pa){overflow:auto}.wide .app:not(.nm):not(.pa)>.sc{flex:none;overflow:visible}.wide .basket{position:sticky;bottom:0}.wide .pn .hi{width:130px;font-size:15px!important}.wide .jobs{grid-template-columns:100px 100px}.wide .ad{display:none}.wide .mast{height:50px!important}.wide .mast p{display:none}.wide .mast img{width:34px;height:34px}.wide .mast h2{font-size:26px!important}.wide .nm.nm{flex-direction:row}.wide #tray span{display:inline}.wide #notes{bottom:70px}.wide .basket{min-height:0;padding:7px 14px}.wide .basket button{height:40px}
+#cal{position:fixed;inset:0;z-index:2000;background:#000c;display:flex;flex-direction:column}#cal iframe{flex:1;border:0;width:100%}#cal button{align-self:flex-start;margin:8px 10px;font:600 16px Archivo,Arial,sans-serif;background:#e9dfcf;color:#1d1916;border:0;border-radius:6px;padding:10px 14px;cursor:pointer}
+@media(max-width:899px){body{padding:8px 0 24px}.back{margin-left:12px}.about{padding:0 16px}#bezel{padding:8px 8px 22px;margin-top:8px;border-radius:0}#bezel::after{bottom:8px}}
+@media(max-height:500px) and (orientation:landscape){body{padding:4px}.back{position:static;margin:0;padding:5px 10px;font-size:14px}#bezel{padding:4px;margin-top:4px}#bezel::after{display:none}}
+</style></head><body>
+<a class="back" href="../">&larr; Back</a>
+<div id="bezel"><div id="clip"><div id="stage">
+  <div id="icons"></div><div id="notes"></div><div id="wins"></div>
+  <button id="toast" class="up" hidden></button>
+  <div id="menu" class="up" hidden></div>
+  <div id="bar"></div>
+  <div id="boot"><b>PC</b><i><u></u></i><span>Starting up... click to skip</span></div>
+</div></div></div>
+<div class="about"><h1>The office PC</h1><p>This is the PC in the shop's office, with all seven of its programs: order stock, read your emails, hire someone, play cards. You're on Thursday of week 3 here, at level 10. The numbers are examples, and nothing is saved. Your mobile is the <a href="phone.html" style="color:#e9dfcf">Bramble B40</a>.</p></div>
+<script>
+(() => {
+  // Copied from the game's own PC (Scripts/Runtime/Office): same sizes, colours, prices and words.
+  const $ = s => document.querySelector(s), stage = $('#stage');
+  const gbp = p => '£' + (p / 100).toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+  // ---------- Pictures ----------
+  const MARKS = {
+    su: ['#622846', '#FFB84A', '+++++...+++++/............./+++++...+++++/.###.....###./.+++.....+++./.###.....###./.+++.....+++./.###.....###./.###.....###./.####...####./..#########../...#######.../.....###.....'],
+    sl: ['#155758', '#F3BE62', '#...........#/#..+++......#/#..+++..++..#/#############/#...........#/#.++..+++++.#/#.++..+++++.#/#############/#...........#/#.+++++.+++.#/#.+++++.+++.#/#############/#...........#'],
+    mu: ['#223450', '#E9C281', '......+....../....+++++..../..+++++++++../+++++++++++++/............./.##..##..##../.##..##..##../.##..##..##../.##..##..##../.##..##..##../............./.++++++++++../+++++++++++++'],
+    lo: ['#21543D', '#FAAE55', '########...../#......#...../#..++..#...../#..++..#..+../#.........++./#.++++.++++++/#.++++.++++++/#.++++....++./#.++++.#..+../#..++..#...../#..++..#...../#..++..#...../########.....'],
+    nm: ['#35386C', '#FFAC38', '..........+../.........+++/..........+../.###########./.##.......##./.#.##...##.#./.#...###...#./.#..+...+..#./.#.+.....+.#./.###########./............./++++++......./..++++.......'],
+    ie: ['#253669', '#62E4E5', '.....+++...../...++.+.++.../..+..+.+..+../.+..+...+..+./.+++++++++++./+...+...+...+/++++++######+/+...+.####.../.+++++.###.../.+..+.##.##../..+..##...##./...++......##/.....+++....#'],
+    pa: ['#195345', '#FF806F', '..##########../..#++++++++#../#..+######+#../##########+#../#........#+#../#..++..++#+#../#.+++++++#+#../#.+++++++#+#../#..+++++.#.#../#...+++..###../#....+...#..../#........#..../##########....']
+  };
+  function draw(w, h, at) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const f = at(x, y); if (f) { g.fillStyle = f; g.fillRect(x, y, 1, 1); } }
+    return c;
+  }
+  const MARK = {};
+  for (const k in MARKS) { const [paper, print, art] = MARKS[k], rows = art.split('/'); MARK[k] = draw(18, 18, (x, y) => { const p = (rows[y - 2] || '')[x - 2]; return p === '+' ? print : p === '#' ? '#FFF8E8' : paper; }).toDataURL(); }
+  const mark = k => `<img class="px" src="${MARK[k]}" alt="">`;
+
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
+  { // The desktop picture: two hills and a few clouds.
+    const w = 640, h = 350, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), d = g.createImageData(w, h), clouds = [[.23,.8,.13,.055],[.3,.83,.09,.05],[.7,.87,.16,.05],[.6,.68,.11,.035],[.88,.74,.07,.03]];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = x / (w - 1), v = 1 - y / (h - 1);
+      let q = v > .55 ? mix([.36,.61,.88], [.18,.44,.78], (v - .55) / .45) : mix([.66,.83,.96], [.36,.61,.88], v / .55);
+      for (const [cx, cy, rx, ry] of clouds) { const e = ((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2; if (e < 1) q = mix(q, [1,1,1], (1 - e) * .9); }
+      const far = .3 + .08 * Math.sin(u * 4.1 + .6) + .03 * Math.sin(u * 9.3), near = .2 + .11 * Math.sin(u * 3.2 + 2.4) + .02 * Math.sin(u * 11 + 1);
+      if (v < far) q = mix([.15,.4,.1], [.35,.66,.2], v / far);
+      if (v < near) q = mix([.18,.49,.12], [.44,.75,.25], v / near);
+      const i = (y * w + x) * 4; d.data[i] = q[0] * 255; d.data[i + 1] = q[1] * 255; d.data[i + 2] = q[2] * 255; d.data[i + 3] = 255;
+    }
+    g.putImageData(d, 0, 0); stage.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+    const arrow = 'X...........|XX..........|XoX.........|XooX........|XoooX.......|XooooX......|XoooooX.....|XooooooX....|XoooooooX...|XooooooooX..|XoooooooooX.|XooooooXXXXX|XoooXooX....|XooXXooX....|XoX..XooX...|XX...XooX...|X.....XooX..|.......XX...'.split('|');
+    stage.style.cursor = `url(${draw(18, 27, (x, y) => ({X: '#000', o: '#fff'})[arrow[Math.floor(y / 1.5)][Math.floor(x / 1.5)]]).toDataURL()}) 0 0,default`;
+  }
+
+  // ---------- The shop (examples) ----------
+  // code, name, price, in a box, [in stock, to put away], words on the pack, maker
+  const T = 'Tapworth', J = 'ProperJob', G = 'Gloopworks', E = 'Elbow Grease Co.';
+  const P = (sku, name, price, pack, have, words, maker, long) => ({sku, name, price, pack, have, more: 0, coming: 0, qty: 0, words, maker, long, cost: Math.round(price * .6) * pack});
+  const RANGES = [
+    {n: 'Plumbing', level: 1, price: 0, own: 1, about: 'Fittings, wastes and valves for plumbers.', p: [
+      P('100145','15mm Copper Elbows (bag of 10)',799,12,14), P('100162','15mm Copper Couplers (bag of 10)',599,12,9), P('100230','22mm Compression Elbows (bag of 5)',1499,10,2,['COMPRESSION','ELBOWS'],T), P('100502','Basin Waste (slotted)',650,10,6,['BASIN','WASTE'],T),
+      P('100611','PTFE Tape (pack of 5)',399,20,4), P('200345','Toilet Fill Valve',1299,4,3), P('100801','15mm Copper Pipe (2m)',1099,10,11,0,T,1), P('100802','22mm Copper Pipe (2m)',1699,10,7,0,T,1)]},
+    {n: 'Heating', level: 3, price: 18000, own: 1, about: 'Radiator bits and boiler protection. Brings in heating engineers.', p: [
+      P('100418','15mm Radiator Valves (pair)',999,10,8,['RADIATOR','VALVES'],T), P('100701','Central Heating Inhibitor 1L',1499,12,1,['HEATING','INHIBITOR'],T), P('100702','Radiator Bleed Keys (2 pack)',199,20,17,['BLEED','KEYS'],J), P('100703','Thermostatic Radiator Valve Head',1299,10,5,['THERMOSTATIC','HEAD'],T),
+      P('100704','22mm Magnetic System Filter',6999,6,4,['MAGNETIC','FILTER'],T), P('100805','Pipe Lagging 15mm (1m)',149,10,12,0,'lag',1), P('100811','Boiler Pressure Gauge',899,10,6,['PRESSURE','GAUGE'],T)]},
+    {n: 'Sealants & Adhesives', level: 6, price: 36000, own: 1, about: 'Silicone, glue, caulk and foam. Builders and carpenters buy these.', p: [
+      P('200120','Silicone Sealant White 310ml',475,12,10), P('200121','Silicone Sealant Clear 310ml',475,12,3), P('200130','Grab Adhesive 290ml',599,12,8), P('200131','Decorators Caulk 380ml',299,12,15), P('200140','Expanding Foam 750ml',899,12,-1,['EXPANDING','FOAM'],G)]},
+    {n: 'Bathroom', level: 13, price: 60000, about: 'Showers, hoses, seats and connectors.', p: [P('200410','Thermostatic Mixer Shower',8900,2), P('200411','Shower Hose 1.5m',1199,10), P('200420','110mm Pan Connector',899,6), P('200430','Soft-Close Toilet Seat',3499,2), P('200440','Shower Screen Seal (2m)',699,10)]},
+    {n: 'Building Materials', level: 11, price: 90000, unit3: 1, about: 'Plaster and concrete by the sack. Brings in builders and bricklayers.', p: [P('300050','Multi-Purpose Plaster 25kg',1150,5), P('300120','Post Mix Concrete 20kg',795,5), P('300210','Timber Batten 25x50mm (2.4m)',349,10), P('300220','Plaster Corner Bead (2.4m)',249,10)]},
+    {n: 'Fixings', level: 5, price: 24000, own: 1, about: 'Screws, plugs, bolts, nails and cable ties. Everyone needs a few.', p: [
+      P('400101','Wood Screws 4x40mm (box of 200)',649,12,13,['WOOD','SCREWS'],J), P('400102','Wall Plugs Brown (bag of 100)',299,12,2,['WALL','PLUGS'],J), P('400103','M10 Coach Bolts (bag of 10)',549,10,9,['COACH','BOLTS'],J), P('400104','Round Wire Nails 50mm (1kg)',499,10,7,['WIRE','NAILS'],J), P('400105','Cable Ties 200mm (bag of 100)',249,12,10,['CABLE','TIES'],J)]},
+    {n: 'Hand Tools', level: 7, price: 42000, about: 'Hammers, tape measures, saws, spanners and pipe cutters.', p: [
+      P('500101','Claw Hammer 16oz',1299,6,-1,['CLAW','HAMMER'],E), P('500102','Tape Measure 5m',899,10,-1,['TAPE','MEASURE'],E), P('500103','Junior Hacksaw',599,10,-1,['JUNIOR','HACKSAW'],J), P('500104','Adjustable Spanner 10in',1199,8,-1,['ADJUSTABLE','SPANNER'],E), P('500105','Pipe Cutter 15-22mm',1499,8,-1,['PIPE','CUTTER'],E), P('500106','Spirit Level 600mm',1299,8,-1,['SPIRIT','LEVEL'],E)]},
+    {n: 'Electrical', level: 15, price: 48000, about: 'Cable, sockets, switches and fuses. Brings in the electricians.', p: [P('600101','Twin and Earth Cable 2.5mm (10m)',1499,4), P('600102','Single Socket (white)',349,12), P('600103','Light Switch (1-gang)',299,12), P('600104','Plug Fuses 13A (box of 10)',249,12), P('600105','Cable Trunking 25x16mm (2m)',449,10)]},
+    {n: 'Garden & Outdoor', level: 16, price: 84000, about: 'Hoses, outdoor taps, compost and weed membrane. Big in summer.', p: [P('700101','Garden Hose Reel 25m',2499,2), P('700102','Outdoor Tap Kit',1599,6), P('700103','Potting Compost 10L',349,4), P('700104','Weed Membrane (1 x 10m roll)',999,4), P('700105','Fence Post 75mm (1.8m)',899,4)]},
+    {n: 'Paint & Decorating', level: 19, price: 108000, about: 'Emulsion, brushes, rollers, tape and dust sheets. Brings in decorators.', p: [P('800101','White Emulsion 5L',1999,4), P('800102','Paint Brush Set (5 pack)',799,8), P('800103','Roller and Tray Kit 9in',899,4), P('800104','Masking Tape 25mm (3 rolls)',449,10), P('800105','Dust Sheet 3.6 x 2.7m',499,6)]},
+    {n: 'Power Tools', level: 20, price: 132000, about: 'Cordless drills, jigsaws, multi-tools and batteries. Big tickets.', p: [P('900101','Cordless Drill 18V',5999,2), P('900102','Cordless Jigsaw 18V',6999,2), P('900103','Multi-Tool 300W',3999,2), P('900104','Spare Battery 18V 4Ah',3499,6), P('900105','Drill Bit Set (15 piece)',999,8)]},
+    {n: 'Safety Gear', level: 22, price: 120000, about: 'Hi-vis, glasses, gloves, masks and ear defenders.', p: [P('950101','Hi-Vis Vest (yellow)',399,10), P('950102','Safety Glasses',299,12), P('950103','Work Gloves (pair)',349,12), P('950104','Dust Masks FFP2 (box of 10)',799,8), P('950105','Ear Defenders',899,6)]}
+  ];
+  const range = n => RANGES.find(r => r.n === n);
+  RANGES.forEach(r => r.p.forEach(p => { p.stocked = p.have >= 0; p.have = Math.max(0, p.have || 0); }));
+  const PHOTOS = ['100145','100162','100611','200120','200121','200130','200131','200345'];
+  const TINT = {[T]: ['#1d4d50','#123539','#2d6a6c'], [J]: ['#1f4a80','#143359','#356aa8'], [G]: ['#7a2f63','#541f44','#9a4a82'], [E]: ['#6a4526','#472d17','#8b6340']};
+  function packArt(p) {
+    if (PHOTOS.includes(p.sku)) return `<img src="../img/packs/${p.sku}.webp" alt="" loading="lazy" draggable="false">`;
+    if (p.long) {
+      const [a, b, c] = p.maker === 'lag' ? ['#5c6066','#2f3236','#7c8188'] : ['#b8683a','#7e4022','#ecaa7a'], w = p.sku === '100802' ? 11 : 8;
+      return `<svg viewBox="0 0 112 112">${[[8,86],[22,92],[36,98],[15,74],[29,80]].map(([x, y]) => `<g stroke-linecap="butt"><path d="M${x} ${y} L${x + 66} ${y - 62}" stroke="${b}" stroke-width="${w + 2}"/><path d="M${x} ${y} L${x + 66} ${y - 62}" stroke="${a}" stroke-width="${w}"/><path d="M${x - 2} ${y - 2} L${x + 64} ${y - 64}" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${w / 2 + 1}" fill="${b}"/></g>`).join('')}</svg>`;
+    }
+    const [a, b, c] = TINT[p.maker], s = w => Math.min(17, 78 / (w.length * .66));
+    return `<svg viewBox="0 0 112 112"><path d="M6 42 L46 20 L106 32 L70 57Z" fill="${c}"/><path d="M6 42 L70 57 L70 100 L6 82Z" fill="${a}"/><path d="M70 57 L106 32 L106 72 L70 100Z" fill="${b}"/><path d="M6 73 L70 90 L70 94 L6 76.500Z" fill="#f0a92b"/><g transform="matrix(1 .24 0 1 38 53)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#fff3da"><text y="8" font-size="${Math.min(13, s(p.words[0]) * .78)}" fill="#f0a92b">${p.words[0]}</text><text y="22" font-size="${s(p.words[1]) * .78}">${p.words[1]}</text></g><g transform="matrix(1 -.72 0 1 88 66)" font-family="Arial,sans-serif" font-weight="700" font-size="7.500" text-anchor="middle" fill="#fff3da"><text y="6">${p.sku}</text></g></svg>`;
+  }
+
+  const S = {
+    money: 186050, minutes: 10 * 60 + 5, level: 10, shop: 'Your Shop',
+    ordered: 0, paid: 0, leftOff: 0,
+    bays: 5, back: 3, waiting: 0, room: {display: 6, wall: 5, promo: 4},
+    staff: [], ad: true, unseen: 2,
+    people: [{n: 'Tariq', speed: 4, friendly: 2, look: ['#a87148','#241812','#3a6ea5',1]}, {n: 'Donna', speed: 2, friendly: 4, look: ['#eebf9d','#9a4a24','#8a3b5c',2]}]
+  };
+  const LIST = lines => lines.map(p => `${p.qty} x ${p.name} (${pack(p)})`).join('\n');
+  const pack = p => p.long ? `bundle of ${p.pack}` : `box of ${p.pack}`;
+  const OFFER = 'Worktop Wonders';
+  let mailId = 0;
+  const mail = (from, icon, subject, body, when, link, more) => ({id: ++mailId, from, icon, subject, body, when, link, ...more});
+  const MAIL = [ // Newest first.
+    mail(OFFER, '', 'Job sheet: A kitchen refit on Elm Road (11 items)', `Hi,\n\nWe've got a kitchen refit on Elm Road on and could do with your help. Can you put this lot together for us?\n\n  4 x 15mm Copper Elbows (bag of 10)\n  3 x Silicone Sealant White 310ml\n  2 x Basin Waste (slotted)\n  2 x PTFE Tape (pack of 5)\n\nThat's £67.19 at your prices. Leave it in your contract bag at goods-in and our van will pick it up overnight. Ready by the end of Monday, week 4 and there's an extra 20% for being quick. If not, no worries, we'll grab it when it's done.\n\nAccept it below if you're up for it.\n\nCheers,\n${OFFER}`, 'Thu, wk 3, 9:40am', 0, {job: 'offer'}),
+    mail('LinkedOut', 'lo', "Your ad's getting replies", "Good news! People are applying for your job.\n\nSee who's applied in LinkedOut on your office PC. More may come in over the next day.", 'Thu, wk 3, 9:10am', 'lo'),
+    mail('ScrewU', 'su', 'Your delivery has arrived', 'Morning!\n\nYour pallet is at goods-in:\n\n1 x 15mm Copper Elbows (bag of 10) (box of 12)\n1 x Decorators Caulk 380ml (box of 12)\n\nHave a good day.\n\nSandra', 'Thu, wk 3, 7:30am', 0, {read: 1}),
+    mail('ScrewU', 'su', 'New for you: our Hand Tools range', "Hi,\n\nNow you're up and running, we can open up our <b>Hand Tools</b> range to you: 6 lines. Hammers, tape measures, saws, spanners and pipe cutters.\n\nIt's £420.00 to add it to your catalogue. You'll find it under <b>Ranges</b> on our website.\n\nCheers,\nScrewU", 'Tue, wk 3, 11:15am', 'ranges', {read: 1}),
+    mail('ScrewU', 'su', 'Welcome back! Your free instant delivery', "Hi there,\n\nGreat to hear the old place is opening its doors again. To get you started, your account has a <b>free instant delivery</b>: order on our website (<b>ScrewU</b> on your desktop) and press <b>Deliver now</b>, and your pallet will be at goods-in straight away. After that, deliveries are free overnight, or instant for a small fee.\n\nTip: you've only got so much money, so start with a box of each of the basics and see what sells.\n\nAll the best,\nSandra\nScrewU", 'Day 0', 'order', {read: 1})
+  ];
+  const time = () => { const h = Math.floor(S.minutes / 60), m = S.minutes % 60; return `${(h + 11) % 12 + 1}:${String(m).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`; };
+  const unread = () => MAIL.filter(m => !m.read && !m.gone).length;
+
+  // ---------- ScrewU ----------
+  const su = {page: 'order', range: ''};
+  const lines = () => RANGES.filter(r => r.own).flatMap(r => r.p);
+  const shown = () => su.range ? range(su.range).p : lines();
+  const basket = () => { const l = lines().filter(p => p.qty); return {l, boxes: l.reduce((a, p) => a + p.qty, 0), total: l.reduce((a, p) => a + p.qty * p.cost, 0)}; };
+  const low = p => p.have + p.more <= Math.max(1, Math.floor(p.pack / 4));
+  function screwU() {
+    const b = basket(), room = 24 - S.ordered;
+    let page;
+    if (su.page === 'order') {
+      const chip = (n, t) => `<button data-a="chip" data-v="${n}" class="${su.range === n ? 'on' : ''}">${t}</button>`;
+      const warn = b.total > S.money ? '<span class="w">Not enough money</span>' : S.leftOff ? `<span class="y">Pallet full: ${plural(S.leftOff, 'product')} left off</span>` : b.boxes > room ? `<span class="w">Tomorrow's pallet has room for ${room} more</span>` : b.boxes >= 24 ? '<span class="y">Pallet full</span>' : `<i>${gbp(S.money)} in the bank</i>`;
+      page = `<div class="sc" data-s="order"><div class="chips">${chip('', 'All')}${RANGES.filter(r => r.own).map(r => chip(r.n, r.n)).join('')}<button class="ol" data-a="low">Reorder what's low</button><button class="ol" data-a="each">+ A box of each</button></div>
+      ${S.ordered ? `<div class="said"><b>On tomorrow's pallet:</b> ${S.ordered} of 24 boxes, paid ${gbp(S.paid)}. It'll be at goods-in first thing.</div>` : ''}
+      <div class="cards">${shown().map(p => `<div class="card ${p.qty ? 'has' : ''}"><div class="pic">${packArt(p)}</div><div class="t"><b>${p.name}</b>${!p.stocked ? '<span class="soft">Not stocked yet</span>' : low(p) ? `<b class="rd">In stock: ${p.have} · low</b>` : `<b>In stock: ${p.have}</b>`}${p.more ? ` <span class="soft">+${p.more} to put away</span>` : ''}${p.coming ? `<div class="gr">+${plural(p.coming, 'box', 'boxes')} tomorrow</div>` : ''}</div>
+        <div class="buy"><span class="p">${gbp(p.cost)} <small class="soft">${pack(p)}</small></span><button data-a="less" data-v="${p.sku}" ${p.qty ? '' : 'disabled'} aria-label="One less">-</button><b>${p.qty}</b><button data-a="more" data-v="${p.sku}" ${b.boxes < 24 ? '' : 'disabled'} aria-label="One more">+</button></div></div>`).join('')}</div></div>
+      <div class="basket"><div class="s">${b.boxes ? `Pallet: <b>${b.boxes}</b>/24 boxes <big>${gbp(b.total)}</big> ${warn}` : 'Basket: <i>empty. Press + on a card. One pallet holds 24 boxes.</i>'}</div><button class="cl" data-a="clear" ${b.boxes ? '' : 'disabled'}>Clear</button><button class="go" data-a="order" data-v="0" ${b.boxes && b.total <= S.money && b.boxes <= room ? '' : 'disabled'}>Order for tomorrow (free)</button><button data-a="order" data-v="1999" ${b.boxes && b.total + 1999 <= S.money ? '' : 'disabled'}>Deliver now (+£19.99)</button></div>`;
+    } else page = `<div class="sc" data-s="ranges"><h3>New ranges for your counter <small class="soft">Unlock the range, then order stock separately. Delivery extra where applicable.</small></h3><div class="ranges">${RANGES.map(r => {
+      const can = !r.own && S.level >= r.level, broke = r.price > S.money, costs = r.p.map(p => p.cost);
+      return `<div class="rc ${r.own ? '' : can ? 'can' : 'shut'}"><div class="tag ${r.own ? 'gr' : can ? 'rd' : 'soft'}">${r.own ? 'IN YOUR CATALOGUE' : can ? broke ? 'INSUFFICIENT FUNDS' : 'AVAILABLE' : 'SHOP LEVEL ' + r.level}</div><h4>${r.n}</h4><span class="soft">${r.about}</span><ul>${r.p.map(p => `<li>· ${p.name}</li>`).join('')}</ul><div class="cost">Stock from <b>${gbp(Math.min(...costs))}</b><br>One box of each <b>${gbp(costs.reduce((a, c) => a + c))}</b>${r.own ? '' : `<br>Range unlock <b>${gbp(r.price)}</b>`}</div>${r.own ? '' : `<button data-a="range" data-v="${r.n}" ${can && !broke ? '' : 'disabled'}>${can ? 'Unlock ' + gbp(r.price) : 'Opens at shop level ' + r.level}</button>`}</div>`;
+    }).join('')}</div></div>`;
+    return `<div class="app su"><div class="mast">${mark('su')}<h2 style="font-size:40px;margin-right:24px">ScrewU</h2><p class="r" style="margin:0;text-align:left">Trade supplies since 1987<br>Next-day delivery to Mudford</p><p class="r">Trade account: <b>${S.shop}</b><br>Unit 4, Mudford Trade Park</p></div><div class="nav"><button data-a="su" data-v="order" class="${su.page === 'order' ? 'on' : ''}">Order stock</button><button data-a="su" data-v="ranges" class="${su.page === 'ranges' ? 'on' : ''}">Ranges</button></div>${page}</div>`;
+  }
+
+  // ---------- ShelfLife Direct ----------
+  const sl = {page: 'floor'};
+  const BAYS = [...[1,2,3,4,5,6].map(n => 'A-' + n), ...[1,2,3,4,5,6].map(n => 'B-' + n), ...[1,2,3,4].map(n => 'C-' + n)];
+  function shelfLife() {
+    const card = (kind, n, what, price, spots, why) => `<div class="fit"><div class="tag gr">IN STOCK</div><h4>${n}</h4><p>${what}<br><small class="soft">${spots}</small></p><button data-a="fit" data-v="${kind}" ${why || price > S.money ? 'disabled' : ''}>${why || (price > S.money ? `${gbp(price)} – short of funds` : `Buy ${gbp(price)}`)}</button></div>`;
+    const left = BAYS.length - S.bays, need = 'Needs Unit 3 (Mudford)';
+    const page = sl.page === 'floor' ? `<h3>Shop floor <small class="soft">Delivered flat-packed to goods-in. Carry it onto the shop floor and put it down where you like.</small></h3>${S.waiting ? `<div class="said"><b>Delivered:</b> ${plural(S.waiting, 'flat-pack is', 'flat-packs are')} waiting at goods-in.</div>` : ''}<div class="fits">
+      ${card('display', 'Display stand', 'Double-sided: four shelves, two spots a side (16 spots). Customers help themselves on the way to the till.', 12500, `Room for ${S.room.display} more`, S.room.display ? '' : 'No room')}${card('wall', 'Wall shelf', 'Slim and one-sided: four shelves, two spots each (8 spots). Stands against a wall.', 7500, `Room for ${S.room.wall} more`, S.room.wall ? '' : 'No room')}${card('promo', 'Promo stand', 'A small cardboard stand: two spots for one product. Cheap, for pushing one thing.', 5000, `Room for ${S.room.promo} more`, S.room.promo ? '' : 'No room')}</div>`
+      : `<h3>Warehouse <small class="soft">Goes up straight away on the next free outline: the rest of row A, then B, then C.</small></h3><div class="fits">
+      ${card('bay', 'Shelf bay', 'Four shelves, two box spots on each, in the warehouse aisles.', 7500, `${plural(left, 'outline')} left${left ? `: the next one is ${BAYS[S.bays]}` : ''}`, left ? '' : 'No room')}${card('back', 'Back-stock racking level', 'One more level on the pallet racking by goods-in: two more spots for spare boxes.', 5000, `${plural(S.back, 'outline')} left`, S.back ? '' : 'No room')}
+      ${card('', 'Pallet racking (Unit 3)', 'Orange pallet racking for Unit 3: four large spots for bulky boxes.', 15000, '', need)}${card('', 'Bulk pallet (Unit 3)', "A pallet spot on Unit 3's floor for sacks.", 6000, '', need)}${card('', 'Shelf bay (Unit 3)', 'A shelf bay for Unit 3, where the bulky ranges live (Building, Garden & Outdoor, Power Tools).', 7500, '', need)}</div>`;
+    return `<div class="app sl"><div class="mast">${mark('sl')}<h2>ShelfLife Direct</h2><p class="r">Shelving and racking for the trade<br>Delivered to Mudford Trade Park</p></div><div class="nav"><button data-a="sl" data-v="floor" class="${sl.page === 'floor' ? 'on' : ''}">Shop floor</button><button data-a="sl" data-v="ware" class="${sl.page === 'ware' ? 'on' : ''}">Warehouse</button></div><div class="sc" data-s="sl${sl.page}">${page}</div></div>`;
+  }
+
+  // ---------- Notmail ----------
+  const nm = {gone: false, at: 0};
+  const LINKS = {bills: 'See your bills', ranges: 'See the ranges', order: 'Go to ScrewU', lo: "See who's applied"};
+  function notmail() {
+    const list = MAIL.filter(m => !!m.gone === nm.gone), m = list.find(x => x.id === nm.at);
+    const n = unread();
+    const job = m && m.job && !m.gone ? {offer: '<button class="ok" data-a="job" data-v="yes">Accept the job</button><button data-a="job" data-v="no">No thanks</button>', yes: '<span><b>Accepted</b>: the contract bag is at goods-in (0 of 11 packed).</span>', no: "<span>This job isn't open any more.</span>"}[m.job] : '';
+    return `<div class="app nm ${m ? 'reading' : ''}"><div class="fo"><h2>Not<span>mail</span></h2><button data-a="folder" data-v="" class="${nm.gone ? '' : 'on'}">Inbox${n ? ` (${n})` : ''}</button><button data-a="folder" data-v="1" class="${nm.gone ? 'on' : ''}">Deleted</button></div>
+    <div class="li sc" data-s="mails">${list.map(e => `<button class="ml ${e.read ? '' : 'new'} ${e === m ? 'sel' : ''}" data-a="read" data-v="${e.id}"><span><b>${e.from}</b><small>${e.when}</small></span><em>${e.subject}</em></button>`).join('') || '<div class="no">Nothing here.</div>'}</div>
+    <div class="rd2">${m ? `<div class="top">${m.icon ? mark(m.icon) : ''}<div><h4>${m.subject}</h4><small>From ${m.from}  ·  ${m.when}</small></div></div><div class="sc tx" data-s="m${m.id}">${m.body}</div>${m.gone ? '' : `<div class="bt"><button data-a="bin" data-v="${m.id}">Delete this email</button>${job}${LINKS[m.link] ? `<button class="go" data-a="follow" data-v="${m.link}">${LINKS[m.link]}</button>` : ''}</div>`}` : `<div class="no">${list.length ? 'Pick an email to read it.' : ''}</div>`}</div></div>`;
+  }
+
+  // ---------- Mudford Trade Park ----------
+  const mu = {plan: false, at: ''};
+  function mudford() {
+    let page;
+    if (!mu.plan) page = `<div class="bills"><div class="bx"><h4>Next bills: Friday, week 3 (tomorrow night)</h4>${[['Rent, Unit 4', '£285.00'], ['Electricity', '£70.00'], ['Rent still owed (with late charges)', '£0.00'], ['Electricity still owed', '£0.00'], ['<b>Total</b>', '£355.00']].map(r => `<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+      <div class="bx"><h4>How bills work</h4><p>Bills are taken from your money every Friday when you lock up. We email a reminder the day before.</p><p>If you're short, whatever's left is owed, with a flat <b>£25.00</b> late charge each bills day it's still owed. Pay it off any time on your phone. Electricity left unpaid for 3 days gets you cut off.</p><button class="wide" disabled>Buy the freehold: £10,000.00 (shop level 25)</button></div>
+      <div class="bx"><h4>Paid so far</h4><div><div class="strip" hidden></div><div class="strip"><span>Friday, week 2, Autumn: rent and electricity</span><b>£355.00</b></div><div class="strip"><span>Friday, week 1, Autumn: rent and electricity</span><b>£355.00</b></div></div></div></div>`;
+    else {
+      const bay = (id, i) => { const x = 322 + (+id[2] - 1) * 46, y = 74 + (id.charCodeAt(0) - 65) * 50, u = i < S.bays; return `<rect class="b ${u ? 'u' : ''} ${mu.at === id ? 's' : ''}" x="${x}" y="${y}" width="42" height="28" ${u ? '' : 'stroke-dasharray="5 3"'} data-a="spot" data-v="${id}"/><text x="${x + 21}" y="${y + 18}" style="font-size:11px">${id}</text>`; };
+      const put = {'A-1': ['15mm Copper Elbows (bag of 10)', '15mm Copper Couplers (bag of 10)', '22mm Compression Elbows (bag of 5)'], 'A-2': ['Basin Waste (slotted)', 'PTFE Tape (pack of 5)', 'Toilet Fill Valve'], 'A-3': ['15mm Radiator Valves (pair)', 'Central Heating Inhibitor 1L', 'Boiler Pressure Gauge', '22mm Magnetic System Filter'], 'A-4': ['Wood Screws 4x40mm (box of 200)', 'Wall Plugs Brown (bag of 100)', 'M10 Coach Bolts (bag of 10)'], 'A-5': ['Silicone Sealant White 310ml', 'Silicone Sealant Clear 310ml', 'Grab Adhesive 290ml', 'Decorators Caulk 380ml']};
+      let side;
+      if (mu.at === 'unit3') side = `<h4>Unit 3: to let</h4><div class="row"><span>Lease (builders, deposit, legal)</span><b>£5,000.00</b></div><div class="row"><span>Extra rent</span><b>+£180.00 / week</b></div><div class="row"><span>Extra electricity</span><b>+£35.00 / week</b></div><p style="margin-top:14px">Empty for years. Take it on and the builders knock a doorway through from aisle 1 overnight: room for the bulky ranges.</p><button class="wide" disabled>Take on Unit 3: £5,000.00</button>`;
+      else if (mu.at) {
+        const i = BAYS.indexOf(mu.at), has = put[mu.at];
+        side = `<h4>Bay ${mu.at}</h4>` + (i < S.bays ? `<p>${has ? has.map(n => `· ${n}: <b>${lines().find(p => p.name === n).have}</b>`).join('<br>') : 'Empty: nothing on its shelves yet.'}</p>` : `<p>A free outline: nothing's up here yet.</p><p>Buy a shelf bay on this PC: <b>ShelfLife Direct &gt; Warehouse</b>, £75.00. ${i === S.bays ? 'The next one you buy goes up here.' : `Bays go up in order: ${BAYS[S.bays]} is next, and this one's turn comes later.`}</p>`);
+      } else side = `<h4>Your unit and next door</h4><p>Solid boxes are bays you've put up. Dashed outlines are free spots for new bays (buy them on the ShelfLife Direct catalogue: they go up straight away).</p><p>Click a bay to see what's on it, or Unit 3 next door to see the lease.</p>`;
+      const box = (x, y, w, h, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#dbe8ff" stroke-width="2" ${extra}/>`;
+      page = `<div class="site"><div><div class="blue"><svg viewBox="0 0 660 356"><rect class="b ${mu.at === 'unit3' ? 's' : ''}" x="20" y="44" width="270" height="286" stroke-dasharray="9 5.400" style="stroke-width:3" data-a="spot" data-v="unit3"/><text x="155" y="33">UNIT 3 · TO LET</text><text x="155" y="192" style="font-size:13px;opacity:.75">Click for details</text>
+      ${box(310, 44, 330, 286, 'style="stroke-width:3"')}<text x="475" y="33">UNIT 4 · YOURS</text><text x="358" y="63" style="font-size:11px;opacity:.8">WAREHOUSE</text>${BAYS.map(bay).join('')}${box(606, 56, 24, 104)}<text transform="translate(621 108) rotate(90)" style="font-size:9px">BACK STOCK</text>${box(540, 170, 100, 62)}<text x="590" y="205" style="font-size:11px">OFFICE</text>
+      <path d="M310 233H640" stroke="#dbe8ff" stroke-width="2"/><path d="M330 264H620" stroke="#dbe8ff" stroke-width="5"/><text x="475" y="253" style="font-size:10px">COUNTER · TILL 1 · TILL 2</text><text x="475" y="295" style="font-size:11px;opacity:.8">SHOP FLOOR</text><text x="475" y="346" style="font-size:10px;opacity:.75">FRONT DOORS</text></svg></div><div class="keyl"><span>Bay in use</span><span>Free spot</span><span>Unit to let</span></div></div><div class="bx">${side}</div></div>`;
+    }
+    return `<div class="app mu"><div class="mast">${mark('mu')}<div><h2>Mudford Trade Park</h2><p>Dilapidations &amp; Co.  ·  Tenant portal  ·  Unit 4  ·  Tenant since Day 0</p></div></div><div class="nav"><button data-a="mu" data-v="" class="${mu.plan ? '' : 'on'}">Your bills</button><button data-a="mu" data-v="1" class="${mu.plan ? 'on' : ''}">Site plan</button></div><div class="sc" data-s="mu${mu.plan}">${page}</div></div>`;
+  }
+
+  // ---------- LinkedOut ----------
+  const wage = p => 3500 + (p.speed + p.friendly - 2) * 500;
+  const best = p => p.speed >= 4 && p.friendly >= 4 ? 'Old hand' : p.speed > p.friendly ? 'Speedy' : p.friendly > p.speed ? 'Chatty' : 'Steady';
+  const face = ([skin, hair, top, kind]) => `<svg class="f" viewBox="0 0 100 100"><path d="M12 100c2-24 18-30 38-30s36 6 38 30z" fill="${top}"/><path d="M41 58h18v16q-9 8-18 0z" fill="${skin}" style="filter:brightness(.88)"/>${kind === 2 ? `<path d="M24 74q-6-60 26-60t26 60q-10 4-14-4H38q-4 8-14 4z" fill="${hair}"/>` : ''}<path d="M31 42q0-22 19-22t19 22-19 28-19-28z" fill="${skin}"/><path d="${kind === 2 ? 'M30 44q-2-28 21-27 21 0 19 27-8-8-14-17-10 12-26 17z' : 'M29 42q-2-28 21-28 23 0 21 28-3-12-8-15-14 4-27 0-5 5-7 15z'}" fill="${hair}"/>${kind === 1 ? `<path d="M33 50q2 21 17 21t17-21q-4 9-9 9H42q-5 0-9-9z" fill="${hair}"/>` : ''}<circle cx="42" cy="43" r="2.300" fill="#241c18"/><circle cx="58" cy="43" r="2.300" fill="#241c18"/><path d="M43 56q7 5 14 0" stroke="#7a3b30" stroke-width="2.200" fill="none"/></svg>`;
+  const bars = (n, v) => `<div class="st"><span>${n}</span>${[1,2,3,4,5].map(i => `<i class="${i <= v ? 'y' : ''}"></i>`).join('')}</div>`;
+  function linkedOut() {
+    const full = S.staff.length >= 1, ad = full ? 'No room for more staff' : S.ad ? "Your ad's out: more replies coming" : 'Post a job ad: £20.00';
+    return `<div class="app lo"><div class="mast">${mark('lo')}<h2>LinkedOut</h2><p>Local people, local work</p><p class="r">Post an ad, hire someone who applies, then pick their job.<br>Wages come off at closing.</p></div><div class="sc" data-s="lo"><div class="two"><div><h4>Your staff (${S.staff.length} of 1)</h4>${S.staff.map(p => `<div class="pn"><div><div class="n">${p.n} <small>${best(p)}</small></div>${bars('Speed', p.speed)}${bars('Friendly', p.friendly)}<div style="margin-top:8px">Wage <b>${gbp(wage(p))}</b> a day<br><small class="soft">${p.doing}</small></div></div><div class="jobs">${['Tills','Auto','Shop floor','Warehouse'].map(j => `<button data-a="task" data-v="${j}" class="${p.job === j ? 'g' : ''}">${j}</button>`).join('')}<button class="x" data-a="letgo">Let go</button></div></div>`).join('') || '<p class="soft" style="font-size:20px">Nobody yet. Post an ad on the right.</p>'}</div>
+    <div><h4>Applicants</h4><button class="post" data-a="ad" ${full || S.ad || S.money < 2000 ? 'disabled' : ''}>${ad}</button>${S.people.map(p => `<div class="pn ap">${face(p.look)}<div class="n">${p.n} <small>${best(p)}</small></div><button class="g hi" data-a="hire" data-v="${p.n}" ${full ? 'disabled' : ''}>${full ? 'No room for more staff' : 'Hire'}</button><div style="grid-column:2">${bars('Speed', p.speed)}${bars('Friendly', p.friendly)}</div><div style="grid-column:2/span 2">Asking <b>${gbp(wage(p))}</b> a day</div></div>`).join('') || `<p class="soft" style="font-size:20px">${S.ad ? 'Nobody yet. Replies come in over the next shop day.' : 'Post an ad and people will apply.'}</p>`}</div></div></div></div>`;
+  }
+
+  // ---------- Patience 98 ----------
+  let pt;
+  const suit = c => Math.floor(c / 13), rank = c => c % 13, red = c => suit(c) === 1 || suit(c) === 2;
+  function deal() {
+    const d = [...Array(52).keys()];
+    for (let i = 51; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    pt = {cols: [], hidden: [0,1,2,3,4,5,6], waste: [], home: [[],[],[],[]], moves: 0};
+    for (let c = 0; c < 7; c++) pt.cols.push(d.splice(0, c + 1));
+    pt.stock = d;
+  }
+  const goHome = c => { const f = pt.home[suit(c)]; if (rank(c) !== f.length) return false; f.push(c); return true; };
+  function goColumn(cards, from, alone) {
+    const c = cards[0];
+    for (let i = 0; i < 7; i++) {
+      if (i === from) continue;
+      const t = pt.cols[i], top = t[t.length - 1];
+      if (t.length ? red(top) !== red(c) && rank(top) === rank(c) + 1 : rank(c) === 12 && !alone) { t.push(...cards); return true; }
+    }
+    return false;
+  }
+  function cardClick(where, i, j) {
+    if (where === 'stock') {
+      if (pt.stock.length) pt.waste.push(pt.stock.pop());
+      else if (pt.waste.length) { pt.stock = pt.waste.reverse(); pt.waste = []; }
+      else return;
+    } else if (where === 'waste') {
+      const c = pt.waste[pt.waste.length - 1];
+      if (!goHome(c) && !goColumn([c], -1)) return;
+      pt.waste.pop();
+    } else if (where === 'home') {
+      const f = pt.home[i];
+      if (!f.length || !goColumn([f[f.length - 1]], -1)) return;
+      f.pop();
+    } else {
+      const col = pt.cols[i], run = col.slice(j);
+      if (!(run.length === 1 && goHome(run[0])) && !goColumn(run, i, j === 0)) return;
+      col.length = j;
+      if (j && j === pt.hidden[i]) pt.hidden[i]--;
+    }
+    pt.moves++;
+  }
+  deal();
+  function patience() {
+    const SU = ['♠','♥','♦','♣'], RK = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+    const at = (x, y) => `style="left:${x}px;top:${y}px"`;
+    const up = (c, x, y, v) => `<button class="cd fc ${red(c) ? 'r' : 'k'}" ${at(x, y)} data-a="card" data-v="${v}"><b>${RK[rank(c)]}</b><i>${SU[suit(c)]}&#xFE0E;</i><u>${SU[suit(c)]}&#xFE0E;</u></button>`;
+    let h = pt.stock.length ? `<button class="cd bk" ${at(20, 20)} data-a="card" data-v="stock" aria-label="Turn one over"></button>` : `<button class="cd sl0" ${at(20, 20)} data-a="card" data-v="stock">Turn<br>over</button>`;
+    if (pt.waste.length) h += up(pt.waste[pt.waste.length - 1], 124, 20, 'waste');
+    pt.home.forEach((f, i) => { const x = 20 + 104 * (3 + i); h += f.length ? up(f[f.length - 1], x, 20, 'home,' + i) : `<div class="cd sl0 su0" ${at(x, 20)}>${SU[i]}&#xFE0E;</div>`; });
+    let tall = 0;
+    pt.cols.forEach((col, i) => {
+      const x = 20 + 104 * i; let y = 164;
+      if (!col.length) h += `<div class="cd sl0" ${at(x, y)}>K</div>`;
+      col.forEach((c, j) => { if (j < pt.hidden[i]) { h += `<div class="cd bk" ${at(x, y)}></div>`; y += 12; } else { h += up(c, x, y, `col,${i},${j}`); y += 26; } });
+      tall = Math.max(tall, y + 130);
+    });
+    const won = pt.home.every(f => f.length === 13);
+    return `<div class="app pa"><div class="sc" data-s="pa"><div class="tbl" style="height:${tall}px">${h}</div></div>${won ? `<div class="won up">You won!<small>${pt.moves} moves. Back to work?</small></div>` : ''}<div class="pf"><b>Moves: ${pt.moves}</b><span>Click a card and it goes where it fits. Click the deck to turn one over.<br>The shop clock keeps running!</span><button data-a="deal">New game</button></div></div>`;
+  }
+
+  // ---------- Infonet 2000 ----------
+  const ie = {tab: 'site', extra: false};
+  const REVIEWS = [['Pat', "Had what I needed and the kettle was on. Can't ask for more."], ['Gaz', 'Proper trade counter. In and out in five minutes.'], ['Anonymous', "Parking's a nightmare but they know their stuff."], ['Sue', 'Saved me a trip to the big shed. Friendly lot.'], ['Dev', 'Bit of banter, fair prices, will be back.']];
+  function infonet() {
+    const page = ie.tab === 'site' ? `<div class="sc ie" data-s="ie"><div class="ban"><b>${S.shop}</b>Unit 4, Mudford Trade Park  -  Trade counter, open to all</div><div class="half"><div><p><b>Welcome to our website!</b></p><p><b>Open:</b> Monday to Friday, 8am to 5pm\n<b>We stock:</b> ${RANGES.filter(r => r.own).map(r => r.n).join(', ')}\n<b>Trading for:</b> 14 days</p><p><a>Contact us</a>   <a>Find us</a>   <a>Sign our guestbook</a></p><small>You are visitor number 1518</small></div><div class="revs in"><p><b>What our customers say</b></p>${REVIEWS.map(r => `<p style="margin-bottom:12px">"${r[1]}"\n<small>  -  ${r[0]}</small></p>`).join('')}</div></div></div>`
+      : `<div class="sc" data-s="err"><div class="err">${mark('ie')}<div><h4>The page cannot be displayed</h4><p>The page you are looking for is currently unavailable. The Mudford Trade Park Wi-Fi may be down again, or the router may need a kick.\n\nPlease try the following:\n  -  Click the <a>Refresh</a> button, or try again later.\n  -  Turn the router off and on again.\n  -  Ask Dean (he won't know).</p></div></div><p class="bored">Bored while you wait? Space or a click plays. The shop clock keeps running!</p><canvas id="pig" class="in"></canvas></div>`;
+    return `<div class="app"><div class="bar7">${['Back','Forward','Stop','Refresh','Home','Search','Favourites'].map(b => `<span class="up ${b === 'Refresh' || b === 'Home' ? 'l' : ''}">${b}</span>`).join('')}${mark('ie')}</div><div class="tabs"><button class="up ${ie.tab === 'site' ? 'on' : ''}" data-a="tab" data-v="site">${S.shop}</button>${ie.extra ? `<button class="up ${ie.tab === 'err' ? 'on' : ''}" data-a="tab" data-v="err">Cannot find server</button>` : '<button class="up p" data-a="tab" data-v="err" aria-label="New tab">+</button><span>Your shop\'s website. + opens a new tab.</span>'}</div>${page}</div>`;
+  }
+  // Pigeon Dash: hop the cones.
+  const pigeon = {state: 'wait', y: 0, v: 0, speed: 360, dist: 0, next: 500, cones: [], best: 0, msg: ''};
+  const oval = (u, v, cx, cy, rx, ry) => ((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2 <= 1;
+  const PIGEON = draw(64, 64, (x, y) => {
+    const u = (x + .5) / 64, v = 1 - (y + .5) / 64;
+    if (oval(u, v, .77, .73, .025, .025)) return '#e67326';
+    if (u > .83 && u < .95 && Math.abs(v - .68) < .025 + (.95 - u) * .12) return '#40382e';
+    if (oval(u, v, .74, .7, .11, .1)) return '#8c929e';
+    if (oval(u, v, .68, .55, .1, .13)) return '#4a8070';
+    if (oval(u, v, .42, .42, .17, .11)) return '#666b78';
+    if (oval(u, v, .45, .38, .3, .22) || u < .2 && v > .32 && v < .48 && u > .06) return '#8c929e';
+    if ((Math.abs(u - .38) < .02 || Math.abs(u - .52) < .02) && v < .16) return '#d9734d';
+  });
+  const CONE = draw(34, 44, (x, y) => { const u = (x + .5) / 34, v = 1 - (y + .5) / 44; return v < .1 ? '#333' : Math.abs(u - .5) < .06 + (1 - v) * .36 && v < .95 ? v > .45 && v < .6 ? '#f2f2eb' : '#f2731a' : 0; });
+  function hop() {
+    const g = pigeon;
+    if (g.state === 'over') Object.assign(g, {state: 'wait', y: 0, v: 0, speed: 360, dist: 0, next: 500, cones: [], msg: ''});
+    else if (g.state === 'wait') { g.state = 'run'; g.v = 860; }
+    else if (g.y <= 0) g.v = 860;
+  }
+  let was = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.04, (now - was) / 1000); was = now;
+    const c = $('#pig'); if (!c || !c.offsetWidth) return;
+    const g = pigeon, w = c.offsetWidth, h = 204;
+    if (c.width !== w) { c.width = w; c.height = h; }
+    if (g.state === 'run') {
+      g.v -= 2600 * dt; g.y = Math.max(0, g.y + g.v * dt); if (g.y <= 0 && g.v < 0) g.v = 0;
+      g.speed += 10 * dt; const step = g.speed * dt; g.dist += step; g.next -= step;
+      if (g.next <= 0) { g.cones.push(w + 34); if (g.dist > 2000 && Math.random() < .3) g.cones.push(w + 64); g.next = g.speed * (.9 + Math.random()); }
+      g.cones = g.cones.map(x => x - step).filter(x => x > -34);
+      if (g.y < 33 && g.cones.some(x => Math.abs(x - 90) < 33)) { const n = Math.floor(g.dist / 40), top = n > g.best; g.best = Math.max(g.best, n); g.state = 'over'; g.msg = top ? `New best: ${n}!` : `Splat. ${n}`; }
+    }
+    const p = c.getContext('2d'); p.clearRect(0, 0, w, h);
+    p.fillStyle = '#9e9e99'; p.fillRect(0, h - 34, w, 34); p.fillStyle = '#edc733'; p.fillRect(0, h - 14, w, 6);
+    g.cones.forEach(x => p.drawImage(CONE, x - 17, h - 78));
+    p.drawImage(PIGEON, 58, h - 94 - g.y);
+    p.fillStyle = '#33291f'; p.font = '20px Arial'; p.textAlign = 'right';
+    p.fillText(`Score ${String(Math.floor(g.dist / 40)).padStart(4, '0')}    Best ${String(g.best).padStart(4, '0')}`, w - 14, 30);
+    if (g.state !== 'run') { p.textAlign = 'center'; p.font = 'bold 24px Arial'; p.fillText(g.msg || 'PIGEON DASH', w / 2, 76); p.font = '20px Arial'; p.fillText(g.msg ? 'Click to go again' : 'Press Space or click to play', w / 2, 104); }
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- Windows ----------
+  const APPS = [
+    {k: 'su', n: 'ScrewU', t: 'ScrewU: trade account', u: 'www.screwu.co.uk/account/unit-4', w: 1440, h: 850, x: 150, y: 22, draw: screwU},
+    {k: 'nm', n: 'Notmail', t: 'Notmail: inbox', u: 'www.notmail.com/inbox', w: 1320, h: 760, x: 230, y: 70, draw: notmail, dot: unread},
+    {k: 'mu', n: 'Mudford Trade Park', t: 'Mudford Trade Park: tenant portal', u: 'portal.mudfordtradepark.co.uk/unit-4', w: 1460, h: 850, x: 170, y: 34, draw: mudford},
+    {k: 'pa', n: 'Patience 98', t: 'Patience 98', u: 'C:/Games/Patience 98', w: 800, h: 840, x: 320, y: 40, draw: patience},
+    {k: 'ie', n: 'Infonet 2000', t: `${S.shop} - Infonet 2000`, u: 'http://www.yourshop.co.uk/', w: 1000, h: 740, x: 260, y: 100, draw: infonet},
+    {k: 'lo', n: 'LinkedOut', t: 'LinkedOut: your staff', u: 'www.linkedout.co.uk/employer', w: 1300, h: 800, x: 210, y: 56, draw: linkedOut, dot: () => S.unseen},
+    {k: 'sl', n: 'ShelfLife Direct', t: 'ShelfLife Direct: trade catalogue', u: 'www.shelflifedirect.co.uk/catalogue', w: 1300, h: 820, x: 190, y: 44, draw: shelfLife}
+  ];
+  const app = k => APPS.find(a => a.k === k);
+  let depth = 10, front = null, scale = 1;
+  APPS.forEach(a => {
+    const w = a.win = document.createElement('div');
+    w.className = 'win up'; w.hidden = true; w.dataset.k = a.k;
+    w.style.cssText = `left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px`;
+    w.innerHTML = `<div class="tb"><span>${a.t}</span><button class="up" data-a="close" data-v="${a.k}" aria-label="Minimise">_</button><button class="up mx" data-a="max" data-v="${a.k}" aria-label="Maximise"></button><button class="up" data-a="close" data-v="${a.k}" aria-label="Close">x</button></div><div class="ad">Address<div class="in">${a.u}</div></div><div class="pg in"></div>`;
+    $('#wins').append(w); a.page = w.querySelector('.pg');
+    w.addEventListener('pointerdown', () => { if (front !== a.k) focus(a.k); });
+    const bar = w.querySelector('.tb');
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || a.big || stage.classList.contains('small')) return;
+      const dx = e.clientX / scale - w.offsetLeft, dy = e.clientY / scale - w.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const go = m => { w.style.left = Math.max(120 - a.w, Math.min(1640, m.clientX / scale - dx)) + 'px'; w.style.top = Math.max(0, Math.min(860, m.clientY / scale - dy)) + 'px'; };
+      bar.addEventListener('pointermove', go);
+      bar.addEventListener('lostpointercapture', () => bar.removeEventListener('pointermove', go), {once: true});
+    });
+    bar.addEventListener('dblclick', e => { if (!e.target.closest('button')) A.max(a.k); });
+  });
+  function focus(k) { front = k; if (k) app(k).win.style.zIndex = ++depth; APPS.forEach(a => a.win.classList.toggle('front', a.k === k)); if (k === 'lo') S.unseen = 0; paint(); }
+  function open(k) { app(k).win.hidden = false; $('#menu').hidden = true; focus(k); }
+  function close(k) { app(k).win.hidden = true; const up = APPS.filter(a => !a.win.hidden).sort((a, b) => b.win.style.zIndex - a.win.style.zIndex)[0]; focus(up ? up.k : null); }
+
+  const put = (el, html) => { if (el.now === html) return false; el.now = html; el.innerHTML = html; return true; };
+  function paint() {
+    APPS.forEach(a => {
+      if (a.win.hidden) return;
+      const html = a.draw(); if (a.page.now === html) return;
+      const kept = {}; a.page.querySelectorAll('[data-s]').forEach(s => { kept[s.dataset.s] = s.scrollTop; });
+      put(a.page, html);
+      a.page.querySelectorAll('[data-s]').forEach(s => { s.scrollTop = kept[s.dataset.s] || 0; });
+    });
+    fitCards();
+    const dot = a => { const n = a.dot ? a.dot() : 0; return n ? `<div class="dot">${n}</div>` : ''; };
+    put($('#icons'), APPS.map(a => `<button class="icon" data-a="open" data-v="${a.k}">${mark(a.k)}${a.n}${dot(a)}</button>`).join(''));
+    const next = S.ordered ? `${plural(S.ordered, 'box', 'boxes')} coming` : 'Nothing ordered yet';
+    put($('#notes'), `<div class="note"><small>Bills</small>£355.00 due tomorrow night</div><div class="note"><small>Tomorrow's delivery</small>${next}</div><div class="note"><small>Next level (11)</small>A perk point + the Building Materials range<i></i></div>`);
+    put($('#menu'), APPS.map(a => `<button data-a="open" data-v="${a.k}">${a.n}</button>`).join('') + '<button data-a="leave">Leave the PC (Esc)</button>');
+    put($('#bar'), `<button id="start" class="up" data-a="start">PC</button>${APPS.map(a => `<button class="task up ${!a.win.hidden && front === a.k ? 'on' : ''}" data-a="task2" data-v="${a.k}" aria-label="${a.n}">${mark(a.k)}<span>${a.n}</span>${dot(a)}</button>`).join('')}<button id="tray" class="in" data-a="calendar" aria-label="Open the calendar"><b>${gbp(S.money)}</b><span>Thu, week 3, Autumn</span>${time()}</button>`);
+  }
+  // The card table is a fixed size, so it shrinks to fit a narrow window.
+  function fitCards() { const t = $('.tbl'); if (t) t.style.zoom = Math.min(1, app('pa').page.clientWidth / 766); }
+
+  let toastMail, toastTimer;
+  function arrive(m) {
+    MAIL.unshift(m); toastMail = m.id;
+    const t = $('#toast');
+    t.innerHTML = `<span><svg width="48" height="34" viewBox="0 0 48 34" style="flex:none"><path d="M1.500 1.500h45v31h-45z" fill="#fcf7eb" stroke="#7a2126" stroke-width="3"/><path d="M2 3l22 18L46 3" fill="none" stroke="#7a2126" stroke-width="3"/></svg><span><small>Notmail: new email</small><br><b>${m.from}</b><br>${m.subject}</span></span>`;
+    t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 7000);
+    paint();
+  }
+  const now = () => `Thu, wk 3, ${time()}`;
+  function readMail(id) { nm.at = id; const m = MAIL.find(x => x.id === id); if (m) { m.read = 1; nm.gone = !!m.gone; } }
+
+  const find = sku => lines().find(p => p.sku === sku);
+  function boxOfEach(list) { let b = basket().boxes; S.leftOff = 0; list.forEach(p => { if (b < 24) { p.qty++; b++; } else S.leftOff++; }); }
+  const A = {
+    open, close, start: () => { $('#menu').hidden = !$('#menu').hidden; }, leave: boot,
+    task2: k => !app(k).win.hidden && front === k ? close(k) : open(k),
+    max: k => { const a = app(k); a.big = !a.big; Object.assign(a.win.style, a.big ? {left: 0, top: 0, width: '1760px', height: '904px'} : {left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px'}); fitCards(); },
+    calendar: () => {
+      const c = document.createElement('div'); c.id = 'cal';
+      c.innerHTML = '<button>&larr; Put the calendar away</button><iframe src="calendar.html" title="The wall calendar"></iframe>';
+      c.firstChild.onclick = () => c.remove(); document.body.append(c); c.firstChild.focus();
+    },
+    su: v => { su.page = v; }, chip: v => { su.range = v; }, sl: v => { sl.page = v; },
+    more: v => { find(v).qty++; S.leftOff = 0; }, less: v => { find(v).qty--; S.leftOff = 0; },
+    clear: () => { lines().forEach(p => { p.qty = 0; }); S.leftOff = 0; },
+    each: () => boxOfEach(shown()),
+    low: () => boxOfEach(shown().filter(p => p.stocked && low(p) && !p.qty && !p.coming).sort((a, b) => a.have / a.pack - b.have / b.pack)),
+    order: fee => {
+      const b = basket(); S.money -= b.total + +fee; S.leftOff = 0;
+      if (+fee) b.l.forEach(p => { p.more += p.qty * p.pack; p.stocked = true; });
+      else {
+        b.l.forEach(p => { p.coming += p.qty; }); S.ordered += b.boxes; S.paid += b.total;
+        arrive(mail('ScrewU', 'su', 'Order confirmed: arriving tomorrow morning', `Thanks for your order.\n\n${LIST(b.l)}\n\nTotal: ${gbp(b.total)}\n\nIt'll be on the pallet at goods-in first thing tomorrow.\n\nSandra`, now(), 'order'));
+      }
+      b.l.forEach(p => { p.qty = 0; });
+    },
+    range: n => { const r = range(n); S.money -= r.price; r.own = 1; },
+    fit: k => {
+      S.money -= {display: 12500, wall: 7500, promo: 5000, bay: 7500, back: 5000}[k];
+      if (k === 'bay') S.bays++; else if (k === 'back') S.back--; else { S.room[k]--; S.waiting++; }
+    },
+    folder: v => { nm.gone = !!v; nm.at = 0; }, read: v => readMail(+v),
+    bin: v => {
+      const l = MAIL.filter(m => !m.gone), i = l.findIndex(m => m.id === +v), next = l[i + 1] || l[i - 1];
+      l[i].gone = 1; nm.at = 0; if (next && !stage.classList.contains('small')) readMail(next.id);
+    },
+    job: v => { MAIL.find(m => m.job).job = v; },
+    follow: v => { if (v === 'lo') return open('lo'); if (v === 'bills') { mu.plan = false; return open('mu'); } su.page = v; su.range = ''; open('su'); },
+    mu: v => { mu.plan = !!v; }, spot: v => { mu.at = v; },
+    ad: () => { S.money -= 2000; S.ad = true; setTimeout(applies, 9000); },
+    hire: n => {
+      const p = S.people.find(x => x.n === n); S.people = S.people.filter(x => x !== p); S.ad = false;
+      Object.assign(p, {job: 'Auto', doing: 'On their way in'}); S.staff.push(p);
+      setTimeout(() => { p.doing = 'Just got in'; paint(); }, 6000);
+    },
+    task: j => { S.staff[0].job = j; }, letgo: () => { S.staff = []; },
+    card: v => { const [w, i, j] = v.split(','); cardClick(w, +i, +j); }, deal,
+    tab: v => { ie.tab = v; if (v === 'err') ie.extra = true; }
+  };
+  const LATER = [{n: 'Raj', speed: 3, friendly: 3, look: ['#8d5a38','#17110e','#4d6b3a',3]}, {n: 'Megan', speed: 3, friendly: 5, look: ['#f3cdb2','#c98b3c','#2f7f86',2]}, {n: 'Lewis', speed: 4, friendly: 4, look: ['#6e4630','#15100d','#a5502b',3]}];
+  function applies() {
+    if (!S.ad || S.staff.length || !LATER.length) return;
+    S.people.push(LATER.shift()); S.ad = false; if (front !== 'lo') S.unseen++;
+    paint();
+  }
+
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (!e.target.closest('#menu,#start')) $('#menu').hidden = true;
+    if (!b || b.disabled) return;
+    A[b.dataset.a](b.dataset.v); paint();
+  });
+  stage.addEventListener('pointerdown', e => { if (e.target.id === 'pig') { e.preventDefault(); hop(); } });
+  $('#toast').addEventListener('click', () => { $('#toast').hidden = true; readMail(toastMail); open('nm'); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { const c = $('#cal'); if (c) c.remove(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (front) close(front); }
+    else if ((e.key === ' ' || e.key === 'ArrowUp') && front === 'ie' && $('#pig')) { e.preventDefault(); if (!e.repeat) hop(); }
+  });
+
+  // ---------- Starting up ----------
+  let booting = 0;
+  function boot() {
+    APPS.forEach(a => { a.win.hidden = true; }); front = null; $('#menu').hidden = true; $('#boot').hidden = false;
+    const t0 = performance.now(), id = ++booting;
+    const step = t => { if (id !== booting) return; const p = Math.min(1, (t - t0) / 2000); $('#boot u').style.width = p * 100 + '%'; if (p < 1) requestAnimationFrame(step); else $('#boot').hidden = true; };
+    requestAnimationFrame(step); paint();
+  }
+  $('#boot').addEventListener('click', e => { e.stopPropagation(); booting++; $('#boot').hidden = true; });
+
+  // ---------- Size: a monitor on a computer, the whole screen on a phone ----------
+  let lastW = 0;
+  function fit() {
+    const w = document.documentElement.clientWidth, h = innerHeight, sideways = h <= 500 && w > h, small = w < 900 || sideways;
+    if (small && w === lastW) return; // Phones: the address bar sliding away isn't a new size.
+    lastW = w;
+    stage.classList.toggle('small', small); stage.classList.toggle('wide', sideways);
+    let vw = 1760, vh = 960, room;
+    if (small) { scale = sideways ? .66 : w < 600 ? .72 : .85; room = w - (sideways ? 16 : 16); vw = room / scale; vh = Math.max(sideways ? 250 : 520, h - (sideways ? 46 : 92)) / scale; }
+    else { room = Math.min(w - 68, Math.max(760, (h - 130) * 1760 / 960)); scale = room / 1760; }
+    Object.assign(stage.style, {width: vw + 'px', height: vh + 'px', transform: `scale(${scale})`});
+    $('#clip').style.width = vw * scale + 'px'; $('#clip').style.height = vh * scale + 'px';
+    $('#bezel').style.width = small ? 'auto' : vw * scale + 36 + 'px';
+    fitCards();
+  }
+  addEventListener('resize', fit); fit(); boot();
+  setInterval(() => { S.minutes = Math.min(S.minutes + 1, 17 * 60); paint(); }, 1500);
+  setTimeout(() => arrive(mail('Dilapidations & Co.', 'mu', 'Reminder: bills tomorrow', 'Morning,\n\nJust a reminder that bills come out at the end of tomorrow, Friday:\n\nRent (Unit 4): <b>£285.00</b>\nElectricity: <b>£70.00</b>\nTotal: <b>£355.00</b>\n\nYou can see them any time on the tenant portal.\n\nDilapidations & Co., managing agents for Mudford Trade Park', now(), 'bills')), 12000);
+  setTimeout(applies, 30000);
+})();
+</script>
+</body></html>
