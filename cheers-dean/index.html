@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cheers, Dean</title><link rel="icon" href="../img/icon.png">
+<title>Cheers, Dean: A Cosy Trade Counter Sim</title><link rel="icon" href="img/icon.png">
+<meta name="description" content="Take over a run-down British trade counter, clean it up, serve customers and grow it. A cosy shop game, still being made.">
+<link rel="canonical" href="https://lxnatic00.github.io/cheers-dean/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cheers, Dean: A Cosy Trade Counter Sim"><meta property="og:description" content="Take over a run-down British trade counter, clean it up, serve customers and grow it. A cosy shop game, still being made.">
+<meta property="og:url" content="https://lxnatic00.github.io/cheers-dean/"><meta property="og:image" content="https://lxnatic00.github.io/cheers-dean/img/steam-main.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Patrick+Hand&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1c1d22;--band:#26272e;--paper:#f4ecd8;--ink:#f2ece0;--dim:#b4ad9f;--brick:#a34b33;--burg:#6b2230;--amber:#f0b53c;--green:#3f7a4a;--line:#3a3b44}
@@ -22,7 +26,7 @@ h1{font-size:clamp(44px,9vw,76px);line-height:1;margin:0;color:#fff;text-shadow:
 .tabs button{flex:none;background:#00000030;color:#f6dede;border:0;border-radius:20px;padding:9px 15px;font-size:17px;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--amber);color:#1c1d22}
 main{padding-bottom:40px}
-.page{display:none;padding-top:26px}.page.on{display:block}
+.page{display:none;padding-top:26px;scroll-margin-top:60px}.page.on{display:block}
 h2{font-size:clamp(30px,5vw,42px);margin:0 0 6px;line-height:1.1}
 h3{font-size:24px;margin:28px 0 6px;color:var(--amber)}
 .lead{color:var(--dim);margin:0 0 18px;max-width:68ch;font-size:17px}
@@ -40,10 +44,9 @@ ul{padding-left:20px}li{margin:4px 0}
 .facts div{background:var(--band);border-left:5px solid var(--brick);padding:10px 12px;border-radius:4px}
 .facts b{display:block;font:28px "Lilita One",sans-serif;color:var(--amber)}
 .facts span{font-size:14px;color:var(--dim)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 figure{margin:0}figcaption{color:var(--dim);font-size:14px;margin-top:6px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;margin-right:6px}
-.game{background:var(--green);color:#e6f5e8}.concept{background:#6a5326;color:#ffe9b8}
+.old{background:#4a4b55;color:#e4e0d8}.soon{background:#2f5d7c;color:#e2f1fb}.game{background:var(--green);color:#e6f5e8}.concept{background:#6a5326;color:#ffe9b8}
 .packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 table{border-collapse:collapse;width:100%;max-width:720px;margin:6px 0 18px;font-size:15px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}th{color:var(--amber);font-weight:600}
@@ -55,19 +58,21 @@ td:first-child{white-space:nowrap;color:var(--dim)}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:22px 0 50px}
 .shot{max-width:640px}
 .more .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000)}
-#pictures .two{display:block;columns:2;column-gap:18px}#pictures figure{break-inside:avoid;padding-bottom:18px}
-#pictures figure img{cursor:zoom-in}#pictures .wide{max-width:none}
-.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
-.logos img{aspect-ratio:1;object-fit:contain;padding:10px;background:#8a3d29}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#pictures h3{margin:38px 0 2px;font-size:28px;scroll-margin-top:76px}#pictures .lead{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;align-items:start}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:1/-1}
+#pictures figure img{cursor:zoom-in}.tall img,.art img{aspect-ratio:4/3;object-fit:contain}.art img{padding:12px;background:#8a3d29}
+#pictures figcaption b{font:20px/1.2 "Lilita One",sans-serif;color:var(--ink);margin-right:8px}#pictures figcaption>span:last-child:not(.tag){display:block}
 #big{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}#big::backdrop{background:#000d}
 #big img{width:auto;max-width:96vw;max-height:84vh;margin:auto;cursor:zoom-out;background:#8a3d29}
 #big button{display:block;margin:12px auto 0;background:var(--amber);color:#1c1d22;border:0;border-radius:22px;padding:10px 22px;min-height:44px;font:18px "Lilita One",sans-serif;cursor:pointer}
 @media(min-width:1000px){.tabs .wrap{gap:4px;justify-content:space-between}.tabs button{padding:9px 11px;font-size:16px}}
 @media(max-width:700px){
-.two{grid-template-columns:minmax(0,1fr)}#pictures .two{columns:1}
+.grid{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}
 header{padding:18px 0 14px}.page{padding-top:18px}
 .note{font-size:19px;padding:14px 16px}
-.links,.facts,.cork,.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.links,.facts,.cork{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{padding:9px}.card b{font-size:19px;line-height:1.15;margin-bottom:4px}.card span{display:block;line-height:1.4}
 .card img{aspect-ratio:4/3;object-fit:cover}
 .card::after{content:"Try it \25B6";right:14px;top:14px;font-size:14px;padding:6px 10px}
@@ -77,12 +82,13 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1 style="margin:0"><img src="img/cheers-dean-logo.png" alt="Cheers, Dean: A Cosy Trade Counter Sim" style="max-width:min(460px,90%);height:auto;display:block;background:none;filter:drop-shadow(0 4px 6px #0006)"></h1>
+  <h1 style="margin:0"><img src="img/cheers-dean-logo.png" width="900" height="629" alt="Cheers, Dean: A Cosy Trade Counter Sim" style="max-width:min(460px,90%);height:auto;display:block;background:none;filter:drop-shadow(0 4px 6px #0006)"></h1>
   <p class="sub">A cosy shop game set in a rainy British trade park. Still being made.</p>
 </div></header>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
   <button data-t="start">Start here</button>
+  <button data-t="pictures">Gallery</button>
   <button data-t="shop">The shop</button>
   <button data-t="day">A day</button>
   <button data-t="customers">Customers</button>
@@ -92,7 +98,6 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <button data-t="money">Money</button>
   <button data-t="seasons">Seasons</button>
   <button data-t="world">The world</button>
-  <button data-t="pictures">Gallery</button>
 </div></nav>
 
 <main class="wrap">
@@ -105,13 +110,13 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <h2 id="try" style="margin-top:28px">Have a go</h2>
   <p class="lead">Things from the game you can tap and play with.</p>
   <div class="links">
-    <a class="card" href="play/calendar.html"><img src="img/calendar-concept.jpg" alt="The wall calendar"><b>Seasons calendar</b><span>The calendar on the office wall: weather, bills days and events. Up to date.</span></a>
-    <a class="card" href="play/pc.html"><img src="img/pc.jpg" alt="The office PC desktop"><b>Office PC</b><span>All seven programs: order stock, read emails, hire someone, play Patience. Up to date.</span></a>
-    <a class="card" href="play/phone.html"><img src="img/phone.jpg" alt="The Bramble B40 mobile"><b>Bramble B40 phone</b><span>Your mobile: texts, the bank, bills and Snake. Up to date.</span></a>
-    <a class="card" href="play/corkboard.html"><img src="img/cork.jpg" alt="The perk corkboard"><b>Perk corkboard</b><span>Pin cards to upgrade the shop. An early version.</span></a>
-    <a class="card" href="play/designs.html"><img src="img/remake-goals.jpg" alt="Daily goals clipboard"><b>Daily goals</b><span>Three goals a day on a clipboard. A design idea.</span></a>
-    <a class="card" href="play/designs.html"><img src="img/remake-contract.jpg" alt="Big contract email"><b>Big contracts</b><span>A building firm emails a big order. A design idea.</span></a>
-    <a class="card" href="play/designs.html"><img src="img/remake-business.jpg" alt="Bills and loans on the phone"><b>Bills and loans</b><span>Paying bills on your mobile. A design idea.</span></a>
+    <a class="card" href="play/calendar.html"><img src="img/calendar.jpg" width="1060" height="579" alt="The wall calendar"><b>Seasons calendar</b><span>The calendar on the office wall: weather, bills days and events. Up to date.</span></a>
+    <a class="card" href="play/pc.html"><img src="img/pc.jpg" width="1280" height="698" alt="The office PC desktop"><b>Office PC</b><span>All seven programs: order stock, read emails, hire someone, play Patience. Up to date.</span></a>
+    <a class="card" href="play/phone.html"><img src="img/phone.jpg" width="1280" height="698" alt="The Bramble B40 mobile"><b>Bramble B40 phone</b><span>Your mobile: texts, the bank, bills and Snake. Up to date.</span></a>
+    <a class="card" href="play/corkboard.html"><img src="img/cork.jpg" width="1240" height="900" alt="The perk corkboard"><b>Perk corkboard</b><span>Pin cards to upgrade the shop. An early version.</span></a>
+    <a class="card" href="play/designs.html"><img src="img/remake-goals.jpg" width="868" height="355" alt="Daily goals clipboard"><b>Daily goals</b><span>Three goals a day on a clipboard. A design idea.</span></a>
+    <a class="card" href="play/designs.html"><img src="img/remake-contract.jpg" width="868" height="459" alt="Big contract email"><b>Big contracts</b><span>A building firm emails a big order. A design idea.</span></a>
+    <a class="card" href="play/designs.html"><img src="img/remake-business.jpg" width="868" height="373" alt="Bills and loans on the phone"><b>Bills and loans</b><span>Paying bills on your mobile. A design idea.</span></a>
   </div>
 
   <h3>The game in numbers</h3>
@@ -127,10 +132,94 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <p>Inspired by my real job at a trade counter, and by shop games like TCG Card Shop Simulator. It's cosy, but it's still a shop: keep customers waiting or forget your bills and you'll feel it.</p>
 </section>
 
+<section class="page" id="pictures">
+  <h2>Gallery</h2>
+  <p class="lead">All the art so far, with what each piece is for. Tap any picture to see it bigger.</p>
+  <p class="key"><span class="tag game">In the game</span><span class="tag concept">Design</span><span class="tag soon">Coming soon</span><span class="tag old">Earlier idea</span></p>
+  <h3 id="menu">On screen</h3>
+  <p class="lead">What you see while you play.</p>
+  <div class="grid">
+    <figure class="wide"><img src="img/main-menu.jpg" width="1920" height="1080" alt="The main menu: Dean's sign, Pat at the counter and the menu on hanging wooden plates" loading="lazy"><figcaption><b>Main menu</b><span class="tag game">In the game</span><span>The first thing you see when you start the game. Shop details are an example.</span></figcaption></figure>
+    <figure><img src="img/order-card.jpg" width="1200" height="920" alt="Order board" loading="lazy"><figcaption><b>Order board</b><span class="tag game">In the game</span><span>Shows what a customer wants and where to find it.</span></figcaption></figure>
+    <figure><img src="img/shop-hud.jpg" width="1600" height="900" alt="Serving a customer" loading="lazy"><figcaption><b>Serving a customer</b><span class="tag concept">Design</span><span>The mockup for everything around the edge of the screen: the day, your money, jobs and tips.</span></figcaption></figure>
+  </div>
+  <h3 id="front">The shop front</h3>
+  <p class="lead">The outside of your shop. You choose the name and the colours.</p>
+  <div class="grid">
+    <figure><img src="img/shop-front.jpg" width="1600" height="750" alt="New shop front" loading="lazy"><figcaption><b>New shop front</b><span class="tag concept">Design</span><span>How the shop will look from the car park.</span></figcaption></figure>
+    <figure><img src="img/shop-front-rename.jpg" width="1600" height="750" alt="Name and paint screen" loading="lazy"><figcaption><b>Name and paint screen</b><span class="tag concept">Design</span><span>Where you name the shop and pick its colours.</span></figcaption></figure>
+    <figure class="wide"><img src="img/shop-front-colours.jpg" width="1600" height="296" alt="Other names and colours" loading="lazy"><figcaption><b>Other names and colours</b><span class="tag concept">Design</span><span>Three examples of what you could make.</span></figcaption></figure>
+  </div>
+  <h3 id="pat">Pat</h3>
+  <p class="lead">A regular at the counter, and the face of the game.</p>
+  <div class="grid">
+    <figure><img src="img/pat-face.jpg" width="600" height="480" alt="Pat's normal face" loading="lazy"><figcaption><b>Pat's normal face</b><span class="tag concept">Design</span><span>How he looks most of the time.</span></figcaption></figure>
+    <figure><img src="img/pat-face-happy.jpg" width="590" height="480" alt="Pat's happy face" loading="lazy"><figcaption><b>Pat's happy face</b><span class="tag concept">Design</span><span>For when he's served quickly or having a joke.</span></figcaption></figure>
+  </div>
+  <h3 id="logo">The logo</h3>
+  <p class="lead">Dean's old shop sign, with a small addition.</p>
+  <div class="grid three">
+    <figure class="wide"><img src="img/logo-on-wall.jpg" width="1600" height="900" alt="Full logo" loading="lazy"><figcaption><b>Full logo</b><span>The sign lit up on the shop wall, with the subtitle.</span></figcaption></figure>
+    <figure class="art"><img src="img/logo-plain.png" width="900" height="523" alt="Logo without the subtitle" loading="lazy"><figcaption><b>Logo without the subtitle</b><span>For small spaces, and the sign on the main menu.</span></figcaption></figure>
+    <figure class="art"><img src="img/logo-d.png" width="512" height="512" alt="Game icon" loading="lazy"><figcaption><b>Game icon</b><span>The picture you click to open the game.</span></figcaption></figure>
+    <figure class="art"><img src="img/logo-d-lamp.png" width="512" height="512" alt="Icon with its lamp" loading="lazy"><figcaption><b>Icon with its lamp</b><span>Another version of the icon.</span></figcaption></figure>
+  </div>
+  <h3 id="store">Store and channel art</h3>
+  <p class="lead">Made for the Steam page and YouTube.</p>
+  <div class="grid">
+    <figure class="wide"><img src="img/steam-hero.jpg" width="1920" height="620" alt="Steam library banner" loading="lazy"><figcaption><b>Steam library banner</b><span>The wide picture across the top of the game's page in your library.</span></figcaption></figure>
+    <figure><img src="img/steam-main.jpg" width="1232" height="706" alt="Steam store picture" loading="lazy"><figcaption><b>Steam store picture</b><span>The main picture for the shop page.</span></figcaption></figure>
+    <figure><img src="img/youtube-banner.jpg" width="1920" height="1080" alt="YouTube banner" loading="lazy"><figcaption><b>YouTube banner</b><span>The background across the top of the channel.</span></figcaption></figure>
+    <figure class="tall"><img src="img/steam-library.jpg" width="600" height="900" alt="Steam library cover" loading="lazy"><figcaption><b>Steam library cover</b><span>The tall cover in your list of games.</span></figcaption></figure>
+  </div>
+  <h3 id="screens">Screens and paper</h3>
+  <p class="lead">The things you use to run the shop. You can play with these on the <a href="#try">Start here</a> tab.</p>
+  <div class="grid">
+    <figure><img src="img/pc.jpg" width="1280" height="698" alt="Office PC" loading="lazy"><figcaption><b>Office PC</b><span class="tag game">In the game</span><span>For ordering stock, emails and hiring.</span></figcaption></figure>
+    <figure><img src="img/phone.jpg" width="1280" height="698" alt="Bramble B40 mobile" loading="lazy"><figcaption><b>Bramble B40 mobile</b><span class="tag game">In the game</span><span>For texts, bills, the bank and Snake.</span></figcaption></figure>
+    <figure><img src="img/calendar.jpg" width="1060" height="579" alt="Office calendar" loading="lazy"><figcaption><b>Office calendar</b><span class="tag concept">Design</span><span>Shows the weather, bills days and events.</span></figcaption></figure>
+    <figure><img src="img/cork.jpg" width="1240" height="900" alt="Perk corkboard" loading="lazy"><figcaption><b>Perk corkboard</b><span class="tag concept">Design</span><span>Where you pin cards to upgrade the shop. An early version.</span></figcaption></figure>
+    <figure><img src="img/remake-goals.jpg" width="868" height="355" alt="Daily goals clipboard" loading="lazy"><figcaption><b>Daily goals clipboard</b><span class="tag concept">Design</span><span>Three small goals a day.</span></figcaption></figure>
+    <figure><img src="img/remake-contract.jpg" width="868" height="459" alt="Big contract email" loading="lazy"><figcaption><b>Big contract email</b><span class="tag concept">Design</span><span>A building firm sends a big order.</span></figcaption></figure>
+    <figure><img src="img/remake-business.jpg" width="868" height="373" alt="Bills and loans" loading="lazy"><figcaption><b>Bills and loans</b><span class="tag concept">Design</span><span>Paying what you owe on your mobile.</span></figcaption></figure>
+  </div>
+  <h3 id="brands">Brands and bags</h3>
+  <p class="lead">Every company in the game is made up.</p>
+  <div class="grid">
+    <figure><img src="img/maker-proofs.jpg" width="1440" height="1600" alt="The seven makers" loading="lazy"><figcaption><b>The seven makers</b><span class="tag concept">Design</span><span>Logos and packaging for every company whose products you sell.</span></figcaption></figure>
+    <figure><img src="img/kraft-carrier-preview.jpg" width="700" height="460" alt="Carrier bag" loading="lazy"><figcaption><b>Carrier bag</b><span class="tag game">In the game</span><span>What you fill with a customer's order.</span></figcaption></figure>
+  </div>
+  <h3 id="packs">Product packs</h3>
+  <p class="lead">What goes on the shelves.</p>
+  <div class="packs">
+    <figure><img src="img/product-100145.jpg" width="600" height="600" alt="15mm copper elbows" loading="lazy"><figcaption><b>15mm copper elbows</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-100162.jpg" width="600" height="600" alt="15mm copper couplers" loading="lazy"><figcaption><b>15mm copper couplers</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-100611.jpg" width="600" height="600" alt="PTFE tape" loading="lazy"><figcaption><b>PTFE tape</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-200120.jpg" width="600" height="600" alt="White silicone" loading="lazy"><figcaption><b>White silicone</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-200121.jpg" width="600" height="600" alt="Clear silicone" loading="lazy"><figcaption><b>Clear silicone</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-200130.jpg" width="600" height="600" alt="Grab adhesive" loading="lazy"><figcaption><b>Grab adhesive</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-200131.jpg" width="600" height="600" alt="Decorators caulk" loading="lazy"><figcaption><b>Decorators caulk</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-200345.jpg" width="600" height="600" alt="Toilet fill valve" loading="lazy"><figcaption><b>Toilet fill valve</b><span class="tag game">In the game</span></figcaption></figure>
+    <figure><img src="img/product-100163.jpg" width="600" height="600" alt="22mm copper tees" loading="lazy"><figcaption><b>22mm copper tees</b><span class="tag soon">Coming soon</span></figcaption></figure>
+    <figure><img src="img/product-100171.jpg" width="600" height="600" alt="15mm push-fit elbows" loading="lazy"><figcaption><b>15mm push-fit elbows</b><span class="tag soon">Coming soon</span></figcaption></figure>
+    <figure><img src="img/product-100231.jpg" width="600" height="600" alt="15mm compression tees" loading="lazy"><figcaption><b>15mm compression tees</b><span class="tag soon">Coming soon</span></figcaption></figure>
+    <figure><img src="img/product-100451.jpg" width="600" height="600" alt="15mm isolating valves" loading="lazy"><figcaption><b>15mm isolating valves</b><span class="tag soon">Coming soon</span></figcaption></figure>
+    <figure><img src="img/product-100503.jpg" width="600" height="600" alt="Washing machine valve" loading="lazy"><figcaption><b>Washing machine valve</b><span class="tag soon">Coming soon</span></figcaption></figure>
+  </div>
+  <h3 id="early">Earlier ideas</h3>
+  <p class="lead">Where the look started, before the logo changed everything.</p>
+  <div class="grid">
+    <figure><img src="img/c1-target-counter.jpg" width="1254" height="1254" alt="First look at the counter" loading="lazy"><figcaption><b>First look at the counter</b><span class="tag old">Earlier idea</span><span>The picture that set the style for the shop.</span></figcaption></figure>
+    <figure><img src="img/patience-options.jpg" width="1400" height="663" alt="Patience faces" loading="lazy"><figcaption><b>Patience faces</b><span class="tag old">Earlier idea</span><span>Two ideas for showing how fed up a queue is.</span></figcaption></figure>
+    <figure><img src="img/pat-counter.jpg" width="1140" height="930" alt="The first Pat" loading="lazy"><figcaption><b>The first Pat</b><span class="tag old">Earlier idea</span><span>The older customer model, at the counter.</span></figcaption></figure>
+    <figure class="tall"><img src="img/pat-workwear.jpg" width="690" height="1080" alt="The first Pat, full length" loading="lazy"><figcaption><b>The first Pat, full length</b><span class="tag old">Earlier idea</span><span>The same model, showing his work clothes.</span></figcaption></figure>
+  </div>
+</section>
+
 <section class="page" id="shop">
   <h2>The shop</h2>
   <p class="lead">Unit 4, Mudford Trade Park. It used to be Dean's Merchants, until Dean gave up on it.</p>
-  <figure class="shot" style="margin-bottom:18px"><img src="img/c1-target-counter.jpg" alt="Concept art of the counter"><figcaption><span class="tag concept">Concept</span>The look the game is going for.</figcaption></figure>
+  <figure class="shot" style="margin-bottom:18px"><img src="img/shop-front.jpg" width="1600" height="750" alt="Dean's Merchants: a brick shop front with a red sign and green lamps"><figcaption><span class="tag concept">Design</span>The new shop front, being built into the game next.</figcaption></figure>
   <h3>Day 0: getting it ready</h3>
   <p>The game starts with a phone call from Dean. The front doors are locked, so you go in the fire exit (a pigeon flies out), switch the power on, sweep up, bag the rubbish, pull the planks off the windows and mop a puddle. Then you order your first stock on the office PC, put it on the shelves, name your shop, paint the front and flip the sign to OPEN. It takes about 5 minutes.</p>
   <h3>Inside</h3>
@@ -171,19 +260,16 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 <section class="page" id="customers">
   <h2>Customers</h2>
   <p class="lead">Builders, plumbers, electricians, decorators, gardeners, landlords and DIYers.</p>
-  <div class="two" style="margin-bottom:18px">
-    <figure><img src="img/pat-counter.jpg" alt="A customer leaning on the counter"><figcaption><span class="tag game">Game model</span>A customer at the counter</figcaption></figure>
-    <figure><img src="img/pat-workwear.jpg" alt="A customer in workwear"><figcaption><span class="tag game">Game model</span>In work gear</figcaption></figure>
-  </div>
   <h3>100 regulars</h3>
   <p>Every customer is one of 100 people, the same in every game, each with a name, a trade and a look. About half work for one of 12 local firms, and each firm's crew wears matching work clothes. They only ask for things their trade would use.</p>
   <h3>Serving</h3>
   <ul>
     <li>Customers pick up what they can from the shop floor, then queue at the counter.</li>
-    <li>A strip of till roll shows what else they want and where it is ("Bay A-2, shelf 3").</li>
+    <li>A little red order board shows what they want and where it is ("Bay A-2, shelf 3").</li>
     <li>Grab a carrier bag, fetch the items, put the bag on the counter and it scans.</li>
     <li>They pay by card or cash (it's the 2000s, so most pay cash) and you count out the change.</li>
   </ul>
+  <figure style="max-width:460px;margin:18px 0"><img src="img/order-card.jpg" width="1200" height="920" alt="An order board that says Pat wants: copper elbows, PTFE tape and copper pipe"><figcaption><span class="tag game">In the game</span>Pat's order. Each line gets a tick once it's in the bag.</figcaption></figure>
   <h3>Patience</h3>
   <p>Each customer has a patience bar. Serve them quickly and you get bonus experience; five happy customers in a row starts a happy streak. If you're slow they get grumpy, but nobody storms out. Some leave star reviews, and good reviews bring more people in.</p>
   <h3>Special customers</h3>
@@ -192,7 +278,6 @@ header{padding:18px 0 14px}.page{padding-top:18px}
     <li><b>The puzzled DIYer:</b> stands at the side with a "?" and describes what they need instead of naming it. Work out what it is, or tell them you don't stock it.</li>
     <li><b>Phone orders</b> to collect, and <b>big contracts</b>: a firm emails a long list, you fill an orange bag, and their van picks it up overnight.</li>
   </ul>
-  <figure style="max-width:620px"><img src="img/patience-options.jpg" alt="Patience faces over a queue"><figcaption><span class="tag concept">Design mockup</span>An early idea for showing patience. It looks different now.</figcaption></figure>
 </section>
 
 <section class="page" id="stock">
@@ -221,16 +306,14 @@ header{padding:18px 0 14px}.page{padding-top:18px}
     <tr><td>20</td><td>Power Tools (in Unit 3)</td></tr>
     <tr><td>22</td><td>Safety Gear</td></tr>
   </table>
-  <h3>Some of the packs</h3>
-  <p class="lead">The "Coming soon" ones are made but not in the game yet.</p>
-  <div class="packs" data-packs></div>
-  <figure style="max-width:420px;margin-top:16px"><img src="img/kraft-carrier-preview.jpg" alt="Brown paper carrier bag"><figcaption><span class="tag game">Game model</span>The carrier bag you fill for customers</figcaption></figure>
+  <h3>What it all looks like</h3>
+  <p><a class="btn" href="#packs">See the packs in the gallery &#9654;</a></p>
 </section>
 
 <section class="page" id="office">
   <h2>The PC and the phone</h2>
   <p class="lead">A proper 2000s desktop, with a chunky mobile in your pocket.</p>
-  <figure style="margin-bottom:18px"><a href="play/pc.html"><img src="img/pc.jpg" alt="The office PC"></a><figcaption><span class="tag game">Playable copy</span>Tap it to have a go.</figcaption></figure>
+  <p><a class="btn" href="play/pc.html">Have a go on the office PC &#9654;</a></p>
   <h3>On the office PC</h3>
   <ul>
     <li><b>ScrewU:</b> the supplier. Order stock for tomorrow (free) or right now (for a fee), and buy new ranges.</li>
@@ -242,7 +325,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
     <li><b>Infonet 2000:</b> the internet is always down... but there's a hidden pigeon game.</li>
   </ul>
   <h3>The Bramble B40 mobile</h3>
-  <figure style="margin-bottom:18px"><a href="play/phone.html"><img src="img/phone.jpg" alt="The Bramble B40 mobile"></a><figcaption><span class="tag game">Playable copy</span>Tap it to have a go.</figcaption></figure>
+  <p><a class="btn" href="play/phone.html">Have a go on the phone &#9654;</a></p>
   <p>Yours from the start. You can walk around with it out while the shop keeps running. Get texts from staff and suppliers, pay bills, borrow from Floyds Bank, change what your staff are doing, and play Snake, where you're a copper pipe collecting brass fittings.</p>
   <h3>Staff</h3>
   <p>From level 8 you can hire help (two people from level 14). Each applicant has Speed and Friendliness scores and asks for a daily wage. Put them on the tills, the shop floor or the warehouse, or leave them on Auto to help wherever they're needed.</p>
@@ -295,7 +378,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 <section class="page" id="seasons">
   <h2>Seasons and events</h2>
   <p class="lead">Four seasons of four weeks, starting in autumn.</p>
-  <figure style="margin-bottom:18px"><a href="play/calendar.html"><img src="img/calendar-concept.jpg" alt="The wall calendar"></a><figcaption><span class="tag concept">Design</span>The office calendar. Tap it to have a go.</figcaption></figure>
+  <p><a class="btn" href="play/calendar.html">Flip through the calendar &#9654;</a></p>
   <h3>Weather</h3>
   <p>Ten kinds, changing with the season: sunny, overcast, drizzle, heavy rain, thunderstorms, fog, frost and three kinds of snow. Rain makes the car park shiny with puddles; sunny days have sunbeams through the windows and birdsong.</p>
   <h3>Through the year</h3>
@@ -322,45 +405,10 @@ header{padding:18px 0 14px}.page{padding-top:18px}
     <li><b>Hydro-Man Plumbing</b>, <b>Dudley Construction &amp; Demo</b> and other local firms send big orders.</li>
   </ul>
   <h3>The makers</h3>
-  <p>Every product belongs to one of seven companies, each with its own look.</p>
-  <figure><img src="img/maker-proofs.jpg" alt="Seven made-up brand logos"><figcaption><span class="tag concept">Design sheet</span>ProperJob, Tapworth, Gloopworks, Switchley, Two Coats, GRUNT and Elbow Grease Co.</figcaption></figure>
+  <p>Every product belongs to one of seven companies, each with its own look: ProperJob, Tapworth, Gloopworks, Switchley, Two Coats, GRUNT and Elbow Grease Co.</p>
+  <p><a class="btn" href="#brands">See their logos &#9654;</a></p>
   <h3>Sound</h3>
   <p>Rain on the roof, the till's ka-ching, and our own music: "Open for Business" on the menu and "Tea Break Piano" on the shop radio.</p>
-</section>
-
-<section class="page" id="pictures">
-  <h2>Gallery</h2>
-  <p class="lead">The logo and art so far. Tap any picture to see it bigger. Green tags are in the game; amber tags are concepts and designs. Screenshots from the game to follow.</p>
-  <h3>The logo</h3>
-  <figure class="wide"><img src="img/logo-on-wall.jpg" alt="The Cheers, Dean sign lit up on a brick wall"><figcaption>Dean's old shop sign, with a small addition</figcaption></figure>
-  <div class="logos">
-    <figure><img src="img/cheers-dean-logo.png" alt="Cheers, Dean logo with the subtitle" loading="lazy"><figcaption>The full logo</figcaption></figure>
-    <figure><img src="img/logo-plain.png" alt="Cheers, Dean logo without the subtitle" loading="lazy"><figcaption>Without the subtitle</figcaption></figure>
-    <figure><img src="img/logo-d.png" alt="The letter D on a metal-framed sign" loading="lazy"><figcaption>The game's icon</figcaption></figure>
-    <figure><img src="img/logo-d-lamp.png" alt="The letter D sign with a lamp over it" loading="lazy"><figcaption>The icon with its lamp</figcaption></figure>
-  </div>
-  <h3>The shop and its customers</h3>
-  <figure class="wide" style="margin-bottom:18px"><img src="img/art-counter-wide.jpg" alt="Pat, a tradesperson, at the shop counter under a lamp" loading="lazy"><figcaption><span class="tag concept">Artwork</span>Pat at the counter, made with the game's own models</figcaption></figure>
-  <div class="two">
-    <figure><img src="img/art-counter-sign.jpg" alt="Pat at the counter beside Dean's sign" loading="lazy"><figcaption><span class="tag concept">Artwork</span>Draft store picture</figcaption></figure>
-    <figure><img src="img/c1-target-counter.jpg" alt="Concept art of the counter" loading="lazy"><figcaption><span class="tag concept">Concept</span>The look the game is aiming for</figcaption></figure>
-    <figure><img src="img/pat-counter.jpg" alt="A customer" loading="lazy"><figcaption><span class="tag game">Game model</span>A customer at the counter</figcaption></figure>
-    <figure><img src="img/pat-workwear.jpg" alt="A customer in workwear" loading="lazy"><figcaption><span class="tag game">Game model</span>A customer in workwear</figcaption></figure>
-    <figure><img src="img/patience-options.jpg" alt="Patience mockup" loading="lazy"><figcaption><span class="tag concept">Design mockup</span>Patience over the queue (an older idea)</figcaption></figure>
-  </div>
-  <h3>Screens and paper</h3>
-  <div class="two">
-    <figure><img src="img/pc.jpg" alt="PC" loading="lazy"><figcaption><span class="tag game">Playable copy</span>The office PC</figcaption></figure>
-    <figure><img src="img/phone.jpg" alt="Phone" loading="lazy"><figcaption><span class="tag game">Playable copy</span>The Bramble B40 mobile</figcaption></figure>
-    <figure><img src="img/calendar-concept.jpg" alt="Calendar" loading="lazy"><figcaption><span class="tag concept">Design</span>The office calendar</figcaption></figure>
-    <figure><img src="img/cork.jpg" alt="Corkboard" loading="lazy"><figcaption><span class="tag concept">Early mockup</span>The perk corkboard</figcaption></figure>
-  </div>
-  <h3>Brands and products</h3>
-  <div class="two">
-    <figure><img src="img/maker-proofs.jpg" alt="Brand sheet" loading="lazy"><figcaption><span class="tag concept">Design sheet</span>The seven makers</figcaption></figure>
-    <figure><img src="img/kraft-carrier-preview.jpg" alt="Brown paper carrier bag" loading="lazy"><figcaption><span class="tag game">Game model</span>The carrier bag</figcaption></figure>
-  </div>
-  <div class="packs" data-packs></div>
 </section>
 
 <section id="contact" style="margin-top:40px;border-top:1px solid var(--line);padding-top:26px">
@@ -376,9 +424,6 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 <dialog id="big"><img alt=""><button type="button">Close</button></dialog>
 <script>
 {
-  const packs=[['100145','15mm copper elbows'],['100162','15mm copper couplers'],['100611','PTFE tape'],['200120','White silicone'],['200121','Clear silicone'],['200130','Grab adhesive'],['200131','Decorators caulk'],['200345','Toilet fill valve'],['100163','22mm copper tees',1],['100171','15mm push-fit elbows',1],['100231','15mm compression tees',1],['100451','15mm isolating valves',1],['100503','Washing machine valve',1]];
-  const packHtml=packs.map(([id,n,s])=>`<figure><img src="img/product-${id}.jpg" alt="${n} pack" loading="lazy"><figcaption>${s?'<span class="tag concept">Coming soon</span>':''}${n}</figcaption></figure>`).join('');
-  document.querySelectorAll('[data-packs]').forEach(e=>e.innerHTML=packHtml);
   // Gallery: tap a picture to see it bigger; tap again, Close or Esc to go back
   const big=document.getElementById('big'),bigImg=big.querySelector('img');
   document.querySelectorAll('#pictures figure img').forEach(i=>{
@@ -402,8 +447,13 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   btns.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.t);show(b.dataset.t,true)}));
   const row=btns[0].parentNode,fade=()=>row.parentNode.classList.toggle('more',row.scrollLeft+row.clientWidth<row.scrollWidth-4);
   row.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);document.fonts?.ready.then(fade);fade();
-  const h=location.hash.slice(1);
-  if(h==='try'||h==='contact'){show('start');document.getElementById(h).scrollIntoView()}else show(h||'start');
+  // Links to a part of a page (#packs, #try...) open its tab first
+  function jump(scroll){
+    const h=location.hash.slice(1),el=h&&document.getElementById(h);
+    if(!el||el.classList.contains('page')){show(h||'start',scroll);return}
+    show(el.closest('.page')?.id||'start');const go=()=>el.scrollIntoView({behavior:'instant'});go();setTimeout(go,150);
+  }
+  addEventListener('hashchange',()=>jump(true));jump();
 }
 </script>
 </body>
