@@ -56,12 +56,18 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 .shot{max-width:640px}
 .more .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000)}
 #pictures .two{display:block;columns:2;column-gap:18px}#pictures figure{break-inside:avoid;padding-bottom:18px}
+#pictures figure img{cursor:zoom-in}#pictures .wide{max-width:none}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.logos img{aspect-ratio:1;object-fit:contain;padding:10px;background:#8a3d29}
+#big{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}#big::backdrop{background:#000d}
+#big img{width:auto;max-width:96vw;max-height:84vh;margin:auto;cursor:zoom-out;background:#8a3d29}
+#big button{display:block;margin:12px auto 0;background:var(--amber);color:#1c1d22;border:0;border-radius:22px;padding:10px 22px;min-height:44px;font:18px "Lilita One",sans-serif;cursor:pointer}
 @media(min-width:1000px){.tabs .wrap{gap:4px;justify-content:space-between}.tabs button{padding:9px 11px;font-size:16px}}
 @media(max-width:700px){
 .two{grid-template-columns:minmax(0,1fr)}#pictures .two{columns:1}
 header{padding:18px 0 14px}.page{padding-top:18px}
 .note{font-size:19px;padding:14px 16px}
-.links,.facts,.cork{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.links,.facts,.cork,.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{padding:9px}.card b{font-size:19px;line-height:1.15;margin-bottom:4px}.card span{display:block;line-height:1.4}
 .card img{aspect-ratio:4/3;object-fit:cover}
 .card::after{content:"Try it \25B6";right:14px;top:14px;font-size:14px;padding:6px 10px}
@@ -86,7 +92,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <button data-t="money">Money</button>
   <button data-t="seasons">Seasons</button>
   <button data-t="world">The world</button>
-  <button data-t="pictures">Pictures</button>
+  <button data-t="pictures">Gallery</button>
 </div></nav>
 
 <main class="wrap">
@@ -217,7 +223,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   </table>
   <h3>Some of the packs</h3>
   <p class="lead">The "Coming soon" ones are made but not in the game yet.</p>
-  <div class="packs" id="packs"></div>
+  <div class="packs" data-packs></div>
   <figure style="max-width:420px;margin-top:16px"><img src="img/kraft-carrier-preview.jpg" alt="Brown paper carrier bag"><figcaption><span class="tag game">Game model</span>The carrier bag you fill for customers</figcaption></figure>
 </section>
 
@@ -323,19 +329,36 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 </section>
 
 <section class="page" id="pictures">
-  <h2>All the pictures</h2>
-  <p class="lead">Green tags are models from the game; amber tags are concepts and designs. Screenshots from the game to follow.</p>
-  <div class="two">
-    <figure><img src="img/c1-target-counter.jpg" alt="Concept art of the counter"><figcaption><span class="tag concept">Concept</span>The look the game is aiming for</figcaption></figure>
-    <figure><img src="img/pat-counter.jpg" alt="A customer"><figcaption><span class="tag game">Game model</span>A customer at the counter</figcaption></figure>
-    <figure><img src="img/pat-workwear.jpg" alt="A customer in workwear"><figcaption><span class="tag game">Game model</span>A customer in workwear</figcaption></figure>
-    <figure><img src="img/patience-options.jpg" alt="Patience mockup"><figcaption><span class="tag concept">Design mockup</span>Patience over the queue (an older idea)</figcaption></figure>
-    <figure><img src="img/maker-proofs.jpg" alt="Brand sheet"><figcaption><span class="tag concept">Design sheet</span>The seven makers</figcaption></figure>
-    <figure><img src="img/calendar-concept.jpg" alt="Calendar"><figcaption><span class="tag concept">Design</span>The office calendar</figcaption></figure>
-    <figure><img src="img/pc.jpg" alt="PC"><figcaption><span class="tag game">Playable copy</span>The office PC</figcaption></figure>
-    <figure><img src="img/phone.jpg" alt="Phone"><figcaption><span class="tag game">Playable copy</span>The Bramble B40 mobile</figcaption></figure>
-    <figure><img src="img/cork.jpg" alt="Corkboard"><figcaption><span class="tag concept">Early mockup</span>The perk corkboard</figcaption></figure>
+  <h2>Gallery</h2>
+  <p class="lead">The logo and art so far. Tap any picture to see it bigger. Green tags are in the game; amber tags are concepts and designs. Screenshots from the game to follow.</p>
+  <h3>The logo</h3>
+  <figure class="wide"><img src="img/logo-on-wall.jpg" alt="The Cheers, Dean sign lit up on a brick wall"><figcaption>Dean's old shop sign, with a small addition</figcaption></figure>
+  <div class="logos">
+    <figure><img src="img/cheers-dean-logo.png" alt="Cheers, Dean logo with the subtitle" loading="lazy"><figcaption>The full logo</figcaption></figure>
+    <figure><img src="img/logo-plain.png" alt="Cheers, Dean logo without the subtitle" loading="lazy"><figcaption>Without the subtitle</figcaption></figure>
+    <figure><img src="img/logo-d.png" alt="The letter D on a metal-framed sign" loading="lazy"><figcaption>The game's icon</figcaption></figure>
+    <figure><img src="img/logo-d-lamp.png" alt="The letter D sign with a lamp over it" loading="lazy"><figcaption>The icon with its lamp</figcaption></figure>
   </div>
+  <h3>The shop and its customers</h3>
+  <div class="two">
+    <figure><img src="img/c1-target-counter.jpg" alt="Concept art of the counter" loading="lazy"><figcaption><span class="tag concept">Concept</span>The look the game is aiming for</figcaption></figure>
+    <figure><img src="img/pat-counter.jpg" alt="A customer" loading="lazy"><figcaption><span class="tag game">Game model</span>A customer at the counter</figcaption></figure>
+    <figure><img src="img/pat-workwear.jpg" alt="A customer in workwear" loading="lazy"><figcaption><span class="tag game">Game model</span>A customer in workwear</figcaption></figure>
+    <figure><img src="img/patience-options.jpg" alt="Patience mockup" loading="lazy"><figcaption><span class="tag concept">Design mockup</span>Patience over the queue (an older idea)</figcaption></figure>
+  </div>
+  <h3>Screens and paper</h3>
+  <div class="two">
+    <figure><img src="img/pc.jpg" alt="PC" loading="lazy"><figcaption><span class="tag game">Playable copy</span>The office PC</figcaption></figure>
+    <figure><img src="img/phone.jpg" alt="Phone" loading="lazy"><figcaption><span class="tag game">Playable copy</span>The Bramble B40 mobile</figcaption></figure>
+    <figure><img src="img/calendar-concept.jpg" alt="Calendar" loading="lazy"><figcaption><span class="tag concept">Design</span>The office calendar</figcaption></figure>
+    <figure><img src="img/cork.jpg" alt="Corkboard" loading="lazy"><figcaption><span class="tag concept">Early mockup</span>The perk corkboard</figcaption></figure>
+  </div>
+  <h3>Brands and products</h3>
+  <div class="two">
+    <figure><img src="img/maker-proofs.jpg" alt="Brand sheet" loading="lazy"><figcaption><span class="tag concept">Design sheet</span>The seven makers</figcaption></figure>
+    <figure><img src="img/kraft-carrier-preview.jpg" alt="Brown paper carrier bag" loading="lazy"><figcaption><span class="tag game">Game model</span>The carrier bag</figcaption></figure>
+  </div>
+  <div class="packs" data-packs></div>
 </section>
 
 <section id="contact" style="margin-top:40px;border-top:1px solid var(--line);padding-top:26px">
@@ -348,10 +371,21 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 <footer>Cheers, Dean is still being made, so details will change. All names and brands in the game are made up.</footer>
 </main>
 
+<dialog id="big"><img alt=""><button type="button">Close</button></dialog>
 <script>
 {
   const packs=[['100145','15mm copper elbows'],['100162','15mm copper couplers'],['100611','PTFE tape'],['200120','White silicone'],['200121','Clear silicone'],['200130','Grab adhesive'],['200131','Decorators caulk'],['200345','Toilet fill valve'],['100163','22mm copper tees',1],['100171','15mm push-fit elbows',1],['100231','15mm compression tees',1],['100451','15mm isolating valves',1],['100503','Washing machine valve',1]];
-  document.getElementById('packs').innerHTML=packs.map(([id,n,s])=>`<figure><img src="img/product-${id}.jpg" alt="${n} pack" loading="lazy"><figcaption>${s?'<span class="tag concept">Coming soon</span>':''}${n}</figcaption></figure>`).join('');
+  const packHtml=packs.map(([id,n,s])=>`<figure><img src="img/product-${id}.jpg" alt="${n} pack" loading="lazy"><figcaption>${s?'<span class="tag concept">Coming soon</span>':''}${n}</figcaption></figure>`).join('');
+  document.querySelectorAll('[data-packs]').forEach(e=>e.innerHTML=packHtml);
+  // Gallery: tap a picture to see it bigger; tap again, Close or Esc to go back
+  const big=document.getElementById('big'),bigImg=big.querySelector('img');
+  document.querySelectorAll('#pictures figure img').forEach(i=>{
+    i.tabIndex=0;i.setAttribute('role','button');
+    const open=()=>{bigImg.src=i.src;bigImg.alt=i.alt;big.showModal()};
+    i.addEventListener('click',open);
+    i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  });
+  big.addEventListener('click',()=>big.close());
   const btns=[...document.querySelectorAll('.tabs button')];
   function show(t,scroll){
     const el=document.getElementById(t);
