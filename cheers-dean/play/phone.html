@@ -41,7 +41,7 @@ canvas,.roll{touch-action:none}
     <div class="pad"><button data-do="up">&#9650; Up</button><button data-do="down">&#9660; Down</button><button data-do="pick">Pick</button><button data-do="back">Back</button></div>
     <p class="mouse"><kbd>Scroll</kbd> moves the highlight, <kbd>click</kbd> picks, <kbd>right-click</kbd> goes back. The arrow keys, <kbd>Enter</kbd> and <kbd>Esc</kbd> work too.</p>
     <p>Tap anything on the screen to pick it. In Snake, tap the left side of the screen to turn left and the right side to turn right.</p>
-    <p>The names and numbers are examples, and nothing is saved.</p>
+    <p>An early version: the phone in the game has a new look now. The names and numbers are examples, and nothing is saved.</p>
   </div>
 </div>
 <script>
@@ -151,7 +151,7 @@ canvas,.roll{touch-action:none}
     unseen: 3, best: 0,
     texts: [ // Newest first.
       {from: 'Kayleigh', day: 'Thu, wk 3', at: '10:02am', text: "Hiya! Bit awkward but I'm still owed £65.00 :( I'll be back in once it's sorted, promise x"},
-      {from: 'Dilapidations & Co.', day: 'Thu, wk 3', at: '9:15am', text: "Reminder: £30.00 of electricity is overdue. If it's not paid by tomorrow morning we'll have to cut you off. You can pay on your phone."},
+      {from: 'Dilapidations & Co.', day: 'Thu, wk 3', at: '9:15am', text: "Reminder: £30.00 of electricity is overdue. You can pay on your phone."},
       {from: 'Dennis (Tapworth)', day: 'Wed, wk 3', at: '2:40pm', text: "Dennis at Tapworth. Your sales are holding up better than my pipes did in the winter of '63. Keep on and I'll have a word about your prices. Yours aye"},
       {from: 'Chris (Gloopworks)', day: 'Tue, wk 3', at: '11:20am', read: true, text: "Hiya! Chris Stickley from Gloopworks! Saw you're selling our stuff and I just had to get in touch. I think we're going to BOND!"},
       {from: 'Gary (ProperJob)', day: 'Mon, wk 3', at: '3:05pm', read: true, text: "Hi, Gary Pellow here, Regional Partnerships Lead at ProperJob. Your sales of our products have appeared on my dashboard. Exciting synergies. Let's touch base going forward."}
@@ -293,8 +293,8 @@ canvas,.roll{touch-action:none}
       return;
     }
     softRight('Back');
-    let text = `<b>Fri, wk 3   ${gbp(S.rent + S.power + arrears())} total</b>\nRent   ${gbp(S.rent)}\nElectricity   ${gbp(S.power)}\n<b>Overdue   ${S.powerOwed ? 'Cut on Friday' : ''}</b>\nPower   ${gbp(S.powerOwed)}\nRent   ${gbp(S.rentOwed)}`;
-    if (limit <= 0) { softLeft('Menu'); info(text + (S.powerOwed ? '' : '\nPower grace period   3 days')); return; }
+    let text = `<b>Fri, wk 3   ${gbp(S.rent + S.power + arrears())} total</b>\nRent   ${gbp(S.rent)}\nElectricity   ${gbp(S.power)}\n<b>Overdue   ${S.powerOwed ? '' : ''}</b>\nPower   ${gbp(S.powerOwed)}\nRent   ${gbp(S.rentOwed)}`;
+    if (limit <= 0) { softLeft('Menu'); info(text); return; }
     softLeft('Pick');
     info(text, 96);
     choice(`${limit < arrears() ? 'Pay what I can' : 'Pay all'}   ${gbp(limit)}`, 0, fromBottom(1), 406, () => { P.pay = limit; draw(); });

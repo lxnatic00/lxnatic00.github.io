@@ -17,13 +17,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 img{display:block;width:100%;height:auto;border-radius:6px;background:#33343b}
 a{color:var(--amber)}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
-h1,h2,h3,.tabs button,.btn,.card b{font-family:"Lilita One",Archivo,sans-serif;font-weight:400;letter-spacing:.01em}
+h1,h2,h3,.tabs button,.tabs a,.btn,.card b{font-family:"Lilita One",Archivo,sans-serif;font-weight:400;letter-spacing:.01em}
 header{background:linear-gradient(#a34b33,#8a3d29);border-bottom:10px solid var(--burg);padding:28px 0 22px}
 h1{font-size:clamp(44px,9vw,76px);line-height:1;margin:0;color:#fff;text-shadow:0 3px 0 #5a1f17}
 .sub{font:22px/1.3 "Patrick Hand",cursive;color:#ffe6d6;margin:6px 0 0}
 .tabs{position:sticky;top:0;z-index:5;background:var(--burg);box-shadow:0 3px 10px #0008}
 .tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
-.tabs button{flex:none;background:#00000030;color:#f6dede;border:0;border-radius:20px;padding:9px 15px;font-size:17px;cursor:pointer;min-height:44px}
+.tabs button,.tabs a{flex:none;text-decoration:none;background:#00000030;color:#f6dede;border:0;border-radius:20px;padding:9px 15px;font-size:17px;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--amber);color:#1c1d22}
 main{padding-bottom:40px}
 .page{display:none;padding-top:26px;scroll-margin-top:60px}.page.on{display:block}
@@ -37,6 +37,7 @@ ul{padding-left:20px}li{margin:4px 0}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .card{display:block;position:relative;background:var(--band);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink)}
 .card img{margin-bottom:10px}
+.tabs a{display:flex;align-items:center}
 .card::after{content:"Tap me to try it \25B6";position:absolute;top:24px;right:24px;background:var(--amber);color:#1c1d22;font:16px "Lilita One",sans-serif;padding:9px 13px;border-radius:22px;box-shadow:0 3px 10px #000a}
 .card b{display:block;font-size:22px;color:var(--amber)}
 .card span{color:var(--dim);font-size:14px}
@@ -56,22 +57,14 @@ td:first-child{white-space:nowrap;color:var(--dim)}
 .cork h4{margin:0 0 6px;font:20px "Lilita One",sans-serif;color:#2b2016}
 .cork p{margin:4px 0;background:var(--paper);color:#2b2622;font:18px "Patrick Hand",cursive;padding:4px 8px;border-radius:2px}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:22px 0 50px}
-.shot{max-width:640px}
+.shot{max-width:640px;margin:18px 0}
+.peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}.peek img{aspect-ratio:16/9;object-fit:cover}
 .more .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),#0000)}
-.key{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-#pictures h3{margin:38px 0 2px;font-size:28px;scroll-margin-top:76px}#pictures .lead{margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;align-items:start}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:1/-1}
-#pictures figure img{cursor:zoom-in}.tall img,.art img{aspect-ratio:4/3;object-fit:contain}.art img{padding:12px;background:#8a3d29}
-#pictures figcaption b{font:20px/1.2 "Lilita One",sans-serif;color:var(--ink);margin-right:8px}#pictures figcaption>span:last-child:not(.tag){display:block}
-#big{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}#big::backdrop{background:#000d}
-#big img{width:auto;max-width:96vw;max-height:84vh;margin:auto;cursor:zoom-out;background:#8a3d29}
-#big button{display:block;margin:12px auto 0;background:var(--amber);color:#1c1d22;border:0;border-radius:22px;padding:10px 22px;min-height:44px;font:18px "Lilita One",sans-serif;cursor:pointer}
-@media(min-width:1000px){.tabs .wrap{gap:4px;justify-content:space-between}.tabs button{padding:9px 11px;font-size:16px}}
+@media(min-width:1000px){.tabs .wrap{gap:4px;justify-content:space-between}.tabs button,.tabs a{padding:9px 11px;font-size:16px}}
 @media(max-width:700px){
-.grid{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}
 header{padding:18px 0 14px}.page{padding-top:18px}
 .note{font-size:19px;padding:14px 16px}
+.peek{grid-template-columns:repeat(2,minmax(0,1fr))}
 .links,.facts,.cork{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{padding:9px}.card b{font-size:19px;line-height:1.15;margin-bottom:4px}.card span{display:block;line-height:1.4}
 .card img{aspect-ratio:4/3;object-fit:cover}
@@ -88,7 +81,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
   <button data-t="start">Start here</button>
-  <button data-t="pictures">Gallery</button>
+  <a href="gallery/">Gallery</a>
   <button data-t="shop">The shop</button>
   <button data-t="day">A day</button>
   <button data-t="customers">Customers</button>
@@ -104,16 +97,28 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 
 <section class="page" id="start">
   <div class="note"><b>Hello!</b> Cheers, Dean is a computer game I'm making. You take over a run-down shop that sells plumbing and building supplies, clean it up, open it, serve customers and slowly grow it into a proper business.<br><br>
-  <b>How to use this page:</b> the pictures below you can play with: tap one, then tap "&larr; Back" in the top left to come back. The buttons along the top (swipe them sideways on a phone) each tell you about one part of the game.</div>
+  <b>How to use this page:</b> under "Have a go" are bits of the game you can play with: tap one, then tap "&larr; Back" in the top left to come back. The buttons along the top (swipe them sideways on a phone) each tell you about one part of the game.</div>
   <p><a class="btn" href="https://tally.so/r/rDErP5" target="_blank" rel="noopener">Tell me what you think &#9654;</a> <span style="color:var(--dim);font-size:14px;display:inline-block;margin:6px 0 0 6px">1 minute, no sign-up</span></p>
 
+  <h2 style="margin-top:28px">Take a look</h2>
+  <p class="lead">The shop, all 100 customers, costumes, stands, posters, and how it used to look.</p>
+  <div class="peek">
+    <a href="gallery/#now"><img src="gallery/small/1%20The%20game%20now/The%20shop%2002%20-%20A%20queue%20at%20the%20till,%20staff%20on%20hand.jpg" width="640" height="360" alt="A queue at the till"></a>
+    <a href="gallery/#stuff"><img src="gallery/small/3%20Stands,%20posters%20and%20decor/All%20seven%20brands%2001%20-%20All%20seven%20stands.jpg" width="640" height="360" alt="Seven brand stands"></a>
+    <a href="gallery/#people"><img src="gallery/small/2%20People%20and%20outfits/Costumes%20and%20seasonal%20clothes%2002%20-%20Santa,%20elf,%20reindeer,%20Christmas%20jumper,%20and%20a%20traffic%20cone%20for%20Halloween.jpg" width="640" height="360" alt="Customers in costume"></a>
+    <a href="gallery/#now"><img src="gallery/small/1%20The%20game%20now/Outside%2001%20-%20Mudford%20Trade%20Park%20in%20the%20sun.jpg" width="640" height="360" alt="The trade park in the sun"></a>
+    <a href="gallery/#now"><img src="gallery/small/1%20The%20game%20now/The%20shop%2005%20-%20Double%20island,%20fully%20stocked.jpg" width="640" height="360" alt="Shelves full of stock"></a>
+    <a href="gallery/#now"><img src="gallery/small/1%20The%20game%20now/Through%20the%20year%2005%20-%20Christmas%20Eve%20outside.jpg" width="640" height="360" alt="The shop in the snow"></a>
+  </div>
+  <p><a class="btn" href="gallery/">See the whole gallery &#9654;</a></p>
+
   <h2 id="try" style="margin-top:28px">Have a go</h2>
-  <p class="lead">Things from the game you can tap and play with.</p>
+  <p class="lead">Bits of the game you can tap and play with. They were made a little while ago, so the game itself looks newer now.</p>
   <div class="links">
-    <a class="card" href="play/calendar.html"><img src="img/calendar.jpg" width="1060" height="579" alt="The wall calendar"><b>Seasons calendar</b><span>The calendar on the office wall: weather, bills days and events. Works like the game. The look in these is from before the new style.</span></a>
-    <a class="card" href="play/pc.html"><img src="img/pc.jpg" width="1280" height="698" alt="The office PC desktop"><b>Office PC</b><span>All seven programs: order stock, read emails, hire someone, play Patience. Works like the game. The look in these is from before the new style.</span></a>
-    <a class="card" href="play/phone.html"><img src="img/phone.jpg" width="1280" height="698" alt="The Bramble B40 mobile"><b>Bramble B40 phone</b><span>Your mobile: texts, the bank, bills and Snake. Works like the game.</span></a>
-    <a class="card" href="play/corkboard.html"><img src="img/cork.jpg" width="1240" height="900" alt="The perk corkboard"><b>Perk corkboard</b><span>Pin cards to upgrade the shop. Works like the game. The look in these is from before the new style.</span></a>
+    <a class="card" href="play/calendar.html"><img src="img/calendar.jpg" width="1060" height="579" alt="The wall calendar"><b>Seasons calendar</b><span>The calendar on the office wall: weather, bills days and events.</span></a>
+    <a class="card" href="play/pc.html"><img src="img/pc.jpg" width="1280" height="698" alt="The office PC desktop"><b>Office PC</b><span>Order stock, read emails, hire someone, play Patience.</span></a>
+    <a class="card" href="play/phone.html"><img src="img/phone.jpg" width="1280" height="698" alt="The Bramble B40 mobile"><b>Bramble B40 phone</b><span>Your mobile: texts, the bank, bills and Snake.</span></a>
+    <a class="card" href="play/corkboard.html"><img src="img/cork.jpg" width="1240" height="900" alt="The perk corkboard"><b>Perk corkboard</b><span>Pin cards to upgrade the shop.</span></a>
   </div>
 
   <h3>The game in numbers</h3>
@@ -129,110 +134,27 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <p>Inspired by my real job at a trade counter, and by shop games like TCG Card Shop Simulator. It's cosy, but it's still a shop: keep customers waiting or forget your bills and you'll feel it.</p>
 </section>
 
-<section class="page" id="pictures">
-  <h2>Gallery</h2>
-  <p class="lead">Pictures from the game as it is now, one of each, with what they show. Tap any picture to see it bigger.</p>
-  <p class="key"><span class="tag game">In the game</span><span class="tag old">Earlier idea</span></p>
-  <h3 id="menu">On screen</h3>
-  <p class="lead">What you see while you play.</p>
-  <div class="grid">
-    <figure class="wide"><img src="img/main-menu.jpg" width="1600" height="900" alt="The main menu: Dean's sign, Pat at the counter, and the menu on hanging wooden plates" loading="lazy"><figcaption><b>Main menu</b><span class="tag game">In the game</span><span>The first thing you see. Pat breathes, blinks and glances at whichever plate you point at.</span></figcaption></figure>
-    <figure><img src="img/order-card.jpg" width="1200" height="920" alt="Order board" loading="lazy"><figcaption><b>Order board</b><span class="tag game">In the game</span><span>What a customer wants and where to find it. Each line gets a tick once it's in the bag.</span></figcaption></figure>
-    <figure><img src="img/office-end.jpg" width="1600" height="890" alt="End of the day" loading="lazy"><figcaption><b>End of the day</b><span class="tag game">In the game</span><span>Your profit, takings and level when you lock up.</span></figcaption></figure>
-    <figure><img src="img/office-pc.jpg" width="960" height="540" alt="Office PC" loading="lazy"><figcaption><b>Office PC</b><span class="tag game">In the game</span><span>ScrewU, where you order stock. Every site on the PC has its own look.</span></figcaption></figure>
-    <figure><img src="img/phone.jpg" width="1280" height="698" alt="Bramble B40 mobile" loading="lazy"><figcaption><b>Bramble B40 mobile</b><span class="tag game">In the game</span><span>Texts, bills, the bank and Snake. Its new look is still to come.</span></figcaption></figure>
-  </div>
-  <h3 id="outside">Outside</h3>
-  <p class="lead">Mudford Trade Park, on Westchester Way.</p>
-  <div class="grid">
-    <figure class="wide"><img src="img/shop-front.jpg" width="1600" height="900" alt="Your shop front" loading="lazy"><figcaption><b>Your shop front</b><span class="tag game">In the game</span><span>Name it and pick its colours on your first day.</span></figcaption></figure>
-    <figure><img src="img/van-intro.jpg" width="800" height="450" alt="The drive in" loading="lazy"><figcaption><b>The drive in</b><span class="tag game">In the game</span><span>The game starts in your van. Day 0 begins when you park.</span></figcaption></figure>
-    <figure><img src="img/trade-park.jpg" width="800" height="450" alt="The way in" loading="lazy"><figcaption><b>The way in</b><span class="tag game">In the game</span><span>The sign at the entrance to the trade park.</span></figcaption></figure>
-    <figure><img src="img/town.jpg" width="800" height="450" alt="Mudford" loading="lazy"><figcaption><b>Mudford</b><span class="tag game">In the game</span><span>The town, up beyond the trade park.</span></figcaption></figure>
-  </div>
-  <h3 id="inside">Inside the shop</h3>
-  <p class="lead">The shop floor and the counter.</p>
-  <div class="grid">
-    <figure class="wide"><img src="img/shop-floor.jpg" width="1600" height="900" alt="Shop floor" loading="lazy"><figcaption><b>Shop floor</b><span class="tag game">In the game</span><span>Customers help themselves, then queue for the till.</span></figcaption></figure>
-    <figure><img src="img/counter.jpg" width="1600" height="900" alt="The counter" loading="lazy"><figcaption><b>The counter</b><span class="tag game">In the game</span><span>Till 1, the bag pile and the mat where orders are scanned.</span></figcaption></figure>
-    <figure><img src="img/serving.jpg" width="1600" height="900" alt="Serving" loading="lazy"><figcaption><b>Serving</b><span class="tag game">In the game</span><span>A customer waiting while their bag is rung up.</span></figcaption></figure>
-    <figure><img src="img/wall-shelf.jpg" width="1600" height="900" alt="Wall shelf" loading="lazy"><figcaption><b>Wall shelf</b><span class="tag game">In the game</span><span>You start with one. Packs hop on from the box.</span></figcaption></figure>
-    <figure><img src="img/maker-stands.jpg" width="1600" height="900" alt="Makers' stands" loading="lazy"><figcaption><b>Makers' stands</b><span class="tag game">In the game</span><span>Sell enough of a maker's packs and they send you a stand of your own.</span></figcaption></figure>
-    <figure><img src="img/catalogue-stand.jpg" width="960" height="540" alt="Catalogue stand" loading="lazy"><figcaption><b>Catalogue stand</b><span class="tag game">In the game</span><span>People in the queue flick through it while they wait.</span></figcaption></figure>
-    <figure><img src="img/memory-board.jpg" width="1200" height="675" alt="Memory board" loading="lazy"><figcaption><b>Memory board</b><span class="tag game">In the game</span><span>Fills itself: your first receipt, opening day, your best day and badges to earn.</span></figcaption></figure>
-  </div>
-  <h3 id="back">Behind the counter</h3>
-  <p class="lead">The warehouse, goods-in and the office.</p>
-  <div class="grid">
-    <figure><img src="img/warehouse.jpg" width="960" height="476" alt="Warehouse" loading="lazy"><figcaption><b>Warehouse</b><span class="tag game">In the game</span><span>Rows of shelves for spare stock, with staff to help once you hire them.</span></figcaption></figure>
-    <figure><img src="img/goods-in.jpg" width="960" height="476" alt="Goods-in" loading="lazy"><figcaption><b>Goods-in</b><span class="tag game">In the game</span><span>Deliveries arrive here, through the roller door.</span></figcaption></figure>
-    <figure><img src="img/office.jpg" width="960" height="476" alt="Office" loading="lazy"><figcaption><b>Office</b><span class="tag game">In the game</span><span>The PC, the calendar, the perks board and the goals clipboard.</span></figcaption></figure>
-    <figure><img src="img/office-cork.jpg" width="1600" height="890" alt="Perks board" loading="lazy"><figcaption><b>Perks board</b><span class="tag game">In the game</span><span>Spend a point every level on a card that upgrades the shop.</span></figcaption></figure>
-    <figure><img src="img/office-goals.jpg" width="1600" height="890" alt="Daily goals" loading="lazy"><figcaption><b>Daily goals</b><span class="tag game">In the game</span><span>Three small goals a day, for experience and a bonus.</span></figcaption></figure>
-    <figure><img src="img/office-cal.jpg" width="1600" height="890" alt="Calendar" loading="lazy"><figcaption><b>Calendar</b><span class="tag game">In the game</span><span>Weather, bills days and events for the season.</span></figcaption></figure>
-  </div>
-  <h3 id="unit3">Unit 3</h3>
-  <p class="lead">Next door, for the big, bulky ranges.</p>
-  <div class="grid">
-    <figure class="wide"><img src="img/unit3.jpg" width="1280" height="636" alt="Unit 3, all set up" loading="lazy"><figcaption><b>Unit 3, all set up</b><span class="tag game">In the game</span><span>Shelves, racking for long lengths and the loading bay.</span></figcaption></figure>
-    <figure><img src="img/van-orders.jpg" width="960" height="540" alt="Van orders" loading="lazy"><figcaption><b>Van orders</b><span class="tag game">In the game</span><span>A firm's van comes to collect a big order you've loaded.</span></figcaption></figure>
-    <figure><img src="img/unit3-garden.jpg" width="1280" height="636" alt="Garden corner" loading="lazy"><figcaption><b>Garden corner</b><span class="tag game">In the game</span><span>Where the garden range goes.</span></figcaption></figure>
-  </div>
-  <h3 id="people">People</h3>
-  <p class="lead">100 regulars, plus your staff.</p>
-  <div class="grid">
-    <figure><img src="img/pat-face.jpg" width="1000" height="900" alt="Pat" loading="lazy"><figcaption><b>Pat</b><span class="tag game">In the game</span><span>A regular at the counter, and the face of the game.</span></figcaption></figure>
-    <figure><img src="img/pat-face-happy.jpg" width="1000" height="900" alt="Pat, happy" loading="lazy"><figcaption><b>Pat, happy</b><span class="tag game">In the game</span><span>Everyone grins when they leave happy.</span></figcaption></figure>
-    <figure><img src="img/customers.jpg" width="1200" height="675" alt="The queue" loading="lazy"><figcaption><b>The queue</b><span class="tag game">In the game</span><span>Customers wait their turn for the till.</span></figcaption></figure>
-    <figure><img src="img/puzzled-diyer.jpg" width="1200" height="675" alt="The puzzled DIYer" loading="lazy"><figcaption><b>The puzzled DIYer</b><span class="tag game">In the game</span><span>The "?" means they'll describe what they want instead of naming it.</span></figcaption></figure>
-    <figure class="wide"><img src="img/costumes.jpg" width="1200" height="675" alt="Costumes" loading="lazy"><figcaption><b>Costumes</b><span class="tag game">In the game</span><span>Some customers dress up for Halloween and Christmas.</span></figcaption></figure>
-  </div>
-  <h3 id="products">Products</h3>
-  <p class="lead">Every pack you can sell. Each maker has its own look.</p>
-  <div class="grid">
-    <figure class="wide"><img src="img/products.jpg" width="1600" height="1120" alt="All 67 products" loading="lazy"><figcaption><b>All 67 products</b><span class="tag game">In the game</span><span>From copper elbows to power tools, across 12 ranges.</span></figcaption></figure>
-  </div>
-  <h3 id="logo">The logo</h3>
-  <p class="lead">Dean's old shop sign, with a small addition.</p>
-  <div class="grid three">
-    <figure class="wide"><img src="img/logo-on-wall.jpg" width="1600" height="900" alt="Full logo" loading="lazy"><figcaption><b>Full logo</b><span>The sign lit up on the shop wall, with the subtitle.</span></figcaption></figure>
-    <figure class="art"><img src="img/logo-plain.png" width="900" height="523" alt="Logo without the subtitle" loading="lazy"><figcaption><b>Logo without the subtitle</b><span>For small spaces.</span></figcaption></figure>
-    <figure class="art"><img src="img/logo-d.png" width="512" height="512" alt="Game icon" loading="lazy"><figcaption><b>Game icon</b><span>The picture you click to open the game.</span></figcaption></figure>
-    <figure class="art"><img src="img/logo-d-lamp.png" width="512" height="512" alt="Icon with its lamp" loading="lazy"><figcaption><b>Icon with its lamp</b><span>Another version of the icon.</span></figcaption></figure>
-  </div>
-  <h3 id="store">Store and channel art</h3>
-  <p class="lead">Made for the Steam page and YouTube, before the new look, so Pat and the counter are the old ones. These get redone before the Steam page goes up.</p>
-  <div class="grid">
-    <figure class="wide"><img src="img/steam-hero.jpg" width="1920" height="620" alt="Steam library banner" loading="lazy"><figcaption><b>Steam library banner</b><span>The wide picture across the top of the game's page in your library.</span></figcaption></figure>
-    <figure><img src="img/steam-main.jpg" width="1232" height="706" alt="Steam store picture" loading="lazy"><figcaption><b>Steam store picture</b><span>The main picture for the shop page.</span></figcaption></figure>
-    <figure><img src="img/youtube-banner.jpg" width="1920" height="1080" alt="YouTube banner" loading="lazy"><figcaption><b>YouTube banner</b><span>The background across the top of the channel.</span></figcaption></figure>
-    <figure class="tall"><img src="img/steam-library.jpg" width="600" height="900" alt="Steam library cover" loading="lazy"><figcaption><b>Steam library cover</b><span>The tall cover in your list of games.</span></figcaption></figure>
-  </div>
-  <h3 id="early">Earlier ideas</h3>
-  <p class="lead">How it looked before the new style.</p>
-  <div class="grid">
-    <figure><img src="img/old-shop-floor.jpg" width="960" height="476" alt="The old shop floor" loading="lazy"><figcaption><b>The old shop floor</b><span class="tag old">Earlier idea</span><span>The same shop, a few days before the new look.</span></figcaption></figure>
-    <figure><img src="img/c1-target-counter.jpg" width="1254" height="1254" alt="First look at the counter" loading="lazy"><figcaption><b>First look at the counter</b><span class="tag old">Earlier idea</span><span>The picture that set the first style.</span></figcaption></figure>
-    <figure><img src="img/pat-counter.jpg" width="1140" height="930" alt="The first Pat" loading="lazy"><figcaption><b>The first Pat</b><span class="tag old">Earlier idea</span><span>The older customer model, at the counter.</span></figcaption></figure>
-  </div>
-</section>
-
 <section class="page" id="shop">
   <h2>The shop</h2>
   <p class="lead">Unit 4, Mudford Trade Park. It used to be Dean's Merchants, until Dean gave up on it.</p>
-  <figure class="shot" style="margin-bottom:18px"><img src="img/shop-front.jpg" width="1600" height="900" alt="Dean's Merchants: a red brick shop front with green lamps, and the screen where you name and paint it"><figcaption><span class="tag game">In the game</span>The shop front, and the screen where you name it and pick its colours.</figcaption></figure>
+  <figure class="shot" style="margin-bottom:18px"><img src="img/shop-front.jpg" width="1600" height="900" alt="Dean's Merchants: a red brick shop front with green lamps, and the screen where you name and paint it"><figcaption>The shop front, and the screen where you name it and pick its colours.</figcaption></figure>
   <h3>Day 0: getting it ready</h3>
-  <p>It starts early on a sunny morning, driving your old van into Mudford Trade Park while Dean rings to hand the shop over. The front doors are locked, so you go in the fire exit (a pigeon flies out), switch the power on at the fuse box, sweep up, bag the rubbish, pull the planks off the windows, wipe the filthy glass and mop a puddle. The sun comes up as you clear the windows. Then you order your first stock on the office PC, fill the wall shelf, name your shop, paint the front and flip the sign to OPEN. It takes about 5 minutes.</p>
+  <p>It starts at six on a rainy morning, driving your old van into Mudford Trade Park while Dean rings to hand the shop over. The front doors are locked, so you go in the fire exit (a pigeon flies out), switch the power on at the fuse box, sweep up, bag the rubbish, pull the planks off the windows, wipe the filthy glass and mop a puddle. The rain eases and the sun comes out as you tidy. Then you put up your first shelf, order your first stock on the office PC, fill the shelf, name your shop, paint the front and flip the sign to OPEN. It takes about 5 minutes.</p>
   <h3>Inside</h3>
   <ul>
-    <li><b>The shop floor:</b> starts with one wall shelf. You buy display stands, more wall shelves and promo stands and put them wherever you like. There's a catalogue stand by the window, and a memory board by the counter that fills itself as you go: your first receipt, a photo of your shop on opening day, your best day and badges to earn.</li>
+    <li><b>The shop floor:</b> starts with one free shelf. You buy more, in four sizes, and put them wherever you like, along with a catalogue stand, posters and brand stands. A memory board by the counter fills itself as you go: your first receipt, a photo of your shop on opening day, your best day and badges to earn.</li>
     <li><b>The counter:</b> where you serve. A second till opens once you hire staff.</li>
     <li><b>The warehouse:</b> rows of shelves behind the counter, plus racking for spare boxes and pallets for heavy sacks. You buy more shelves as you grow.</li>
     <li><b>The office:</b> the PC, the perk corkboard, the daily goals clipboard and the calendar.</li>
     <li><b>Goods-in:</b> the roller door at the back where deliveries arrive.</li>
   </ul>
+  <h3>Keeping it clean</h3>
+  <p>Customers tread mud in, dust settles and the windows get grubby, so now and then it needs a sweep. Let it get filthy and people will mention it.</p>
+  <h3>Making it yours</h3>
+  <p>Name the shop and pick from 12 colours for the front whenever you like. From level 9, Homely Direct on the office PC sells paint for the brick inside, in 8 colours.</p>
+  <figure class="shot"><a href="gallery/#stuff"><img src="gallery/small/3%20Stands,%20posters%20and%20decor/Wall%20paint%2004%20-%20Pastel%20pink.jpg" width="640" height="360" alt="The shop floor with its brick painted pastel pink" loading="lazy"></a><figcaption>Pastel pink walls. The bricks still show through.</figcaption></figure>
   <h3>Unit 3 next door</h3>
-  <p>Empty and TO LET from day one: you can peek through its grimy window. At level 10 you can take it on for £5,000. Builders knock a doorway through overnight. You clear it out (planks off the window, wonky shelves knocked straight, cobwebs, rubbish) and it brightens with every job. It becomes the hall for big, bulky things: building materials, a garden corner and power tools in a mesh cage, with a loading bay where firms' vans collect their orders.</p>
+  <p>Empty and TO LET from day one: you can peek through its grimy window. At level 12 you can take it on for £5,000. Builders knock a doorway through overnight. You clear it out (planks off the window, wonky shelves knocked straight, cobwebs, rubbish) and it brightens with every job. It becomes the hall for big, bulky things: building materials, a garden corner and power tools in a mesh cage, with a loading bay where firms' vans collect their orders.</p>
   <h3>The look</h3>
   <p>Bright, rounded and cartoony, never realistic, and matt rather than shiny. It all takes its look from the logo: red enamel, steel frames with screws, cream plates and taped cardboard with marker writing. A cosy British trade counter in the 2000s, with sun, rain and snow outside.</p>
 </section>
@@ -245,15 +167,14 @@ header{padding:18px 0 14px}.page{padding-top:18px}
     <tr><td>7:30</td><td>You arrive at the back door, go in and switch the power on at the fuse box.</td></tr>
     <tr><td>Morning</td><td>Yesterday's order is waiting at goods-in. Put it on the shelves.</td></tr>
     <tr><td>8:00</td><td>Flip the sign to OPEN. Customers start coming in.</td></tr>
-    <tr><td>8 to 9:30</td><td>Morning rush. Busy!</td></tr>
-    <tr><td>12 to 1:30</td><td>Lunch rush.</td></tr>
+    <tr><td>9 to 2</td><td>Some days there's a rush, at any time. Nobody warns you: you just see them at the door.</td></tr>
     <tr><td>4:00</td><td>The sign flips to CLOSED. Serve whoever's left.</td></tr>
     <tr><td>Evening</td><td>Order tomorrow's stock, power off, out the back door. A board shows your profit for the day.</td></tr>
     <tr><td>Friday</td><td>Bills are paid when you lock up.</td></tr>
   </table>
   <p>The game saves whenever you like, and everything carries over to the next day.</p>
   <h3>Daily goals</h3>
-  <p>From day 2, a clipboard in the office has 3 goals each day, like "serve 12 customers" or "5 happy customers in a row". Each gives experience; finish all three for a cash bonus. Nothing happens if you miss them.</p>
+  <p>From day 3, a clipboard in the office has 3 goals each day, like "serve 12 customers" or "5 happy customers in a row". Each gives experience; finish all three for a cash bonus. Nothing happens if you miss them.</p>
   <h3>Controls</h3>
   <p>Kept simple. Left click picks things up and puts them down, right click puts them back, and <b>E</b> uses things (doors, the till, the PC) and talks to customers. A box in the corner of the screen only ever shows the keys that do something right now.</p>
 </section>
@@ -263,16 +184,17 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <p class="lead">Builders, plumbers, electricians, decorators, gardeners, landlords and DIYers.</p>
   <h3>100 regulars</h3>
   <p>Every customer is one of 100 people, the same in every game, each with a name, a trade and a look. About half work for one of 12 local firms, and each firm's crew wears matching work clothes. They only ask for things their trade would use.</p>
+  <figure class="shot"><a href="gallery/#people"><img src="gallery/small/2%20People%20and%20outfits/All%20100%20customers%2001%20-%20Jordan,%20Callum,%20Liam,%20Terry%20and%20Kev.jpg" width="640" height="360" alt="Five customers stood in the shop" loading="lazy"></a><figcaption>Jordan, Callum, Liam, Terry and Kev. The gallery has all 100.</figcaption></figure>
   <h3>Serving</h3>
   <ul>
     <li>Customers pick up what they want from the shop floor, then queue at the counter. While they wait, some flick through the catalogue stand.</li>
     <li>A little red order board shows what they want and where it is ("Bay A-2, shelf 3").</li>
-    <li>Grab a carrier bag, fetch the items, put the bag on the counter and it scans.</li>
+    <li>Grab a carrier bag, pack what they've brought, fetch the rest, and put the bag on the counter. Everything beeps through by itself.</li>
     <li>They pay by card or cash (it's the 2000s, so most pay cash) and you count out the change.</li>
   </ul>
-  <figure style="max-width:460px;margin:18px 0"><img src="img/order-card.jpg" width="1200" height="920" alt="An order board that says Pat wants: copper elbows, PTFE tape and copper pipe"><figcaption><span class="tag game">In the game</span>Pat's order. Each line gets a tick once it's in the bag.</figcaption></figure>
+  <figure style="max-width:460px;margin:18px 0"><img src="img/order-card.jpg" width="1200" height="920" alt="An order board that says Pat wants: copper elbows, PTFE tape and copper pipe"><figcaption>Pat's order. Each line gets a tick once it's in the bag.</figcaption></figure>
   <h3>Patience</h3>
-  <p>Each customer has a patience bar. Serve them quickly and you get bonus experience; five happy customers in a row starts a happy streak. If you're slow they get grumpy, but nobody storms out. Some leave star reviews, and good reviews bring more people in.</p>
+  <p>Each customer has a patience bar. Serve them quickly and you get bonus experience; five happy customers in a row starts a happy streak. If you're slow they get grumpy, but nobody storms out. Some leave star reviews on your shop's website, just for fun: they never change how many people come in.</p>
   <h3>Special customers</h3>
   <ul>
     <li><b>The big-job builder:</b> wants 6 to 10 things at once, but is patient and always tips.</li>
@@ -296,19 +218,19 @@ header{padding:18px 0 14px}.page{padding-top:18px}
     <tr><th>Level</th><th>Range</th></tr>
     <tr><td>Start</td><td>Plumbing</td></tr>
     <tr><td>3</td><td>Heating</td></tr>
-    <tr><td>5</td><td>Fixings</td></tr>
-    <tr><td>6</td><td>Sealants</td></tr>
-    <tr><td>7</td><td>Hand Tools</td></tr>
-    <tr><td>11</td><td>Building (in Unit 3)</td></tr>
-    <tr><td>13</td><td>Bathroom</td></tr>
-    <tr><td>15</td><td>Electrical</td></tr>
-    <tr><td>16</td><td>Garden &amp; Outdoor (in Unit 3)</td></tr>
-    <tr><td>19</td><td>Paint &amp; Decorating</td></tr>
-    <tr><td>20</td><td>Power Tools (in Unit 3)</td></tr>
-    <tr><td>22</td><td>Safety Gear</td></tr>
+    <tr><td>6</td><td>Fixings</td></tr>
+    <tr><td>10</td><td>Sealants &amp; Adhesives</td></tr>
+    <tr><td>13</td><td>Building Materials (in Unit 3)</td></tr>
+    <tr><td>15</td><td>Hand Tools</td></tr>
+    <tr><td>17</td><td>Bathroom</td></tr>
+    <tr><td>18</td><td>Electrical</td></tr>
+    <tr><td>20</td><td>Safety Gear</td></tr>
+    <tr><td>21</td><td>Garden &amp; Outdoor (in Unit 3)</td></tr>
+    <tr><td>23</td><td>Paint &amp; Decorating</td></tr>
+    <tr><td>24</td><td>Power Tools (in Unit 3)</td></tr>
   </table>
   <h3>What it all looks like</h3>
-  <p><a class="btn" href="#products">See all 67 products &#9654;</a></p>
+  <figure class="shot"><a href="gallery/#stuff"><img src="gallery/small/3%20Stands,%20posters%20and%20decor/Shelves%20and%20stock%2001%20-%20The%20products.jpg" width="640" height="431" alt="All the products lined up" loading="lazy"></a><figcaption>All 67 products, from copper elbows to power tools.</figcaption></figure>
 </section>
 
 <section class="page" id="office">
@@ -317,38 +239,40 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <p><a class="btn" href="play/pc.html">Have a go on the office PC &#9654;</a></p>
   <h3>On the office PC</h3>
   <ul>
-    <li><b>ScrewU:</b> the supplier. Order stock for tomorrow (free) or right now (for a fee), and buy new ranges.</li>
-    <li><b>ShelfLife Direct:</b> buy shelves and stands.</li>
+    <li><b>ScrewU:</b> the supplier. Order stock for tomorrow (free) or right now (for a fee), buy new ranges, and see what the brands will send you.</li>
+    <li><b>ShelfLife Direct:</b> buy shelves and racking.</li>
+    <li><b>Homely Direct:</b> paint for the walls (from level 9).</li>
     <li><b>Notmail:</b> your emails: bills, offers, news.</li>
     <li><b>Mudford Trade Park:</b> the landlord's site. Check your bills and see a plan of the building.</li>
     <li><b>LinkedOut:</b> hire staff (from level 8).</li>
     <li><b>Patience:</b> a card game for quiet moments.</li>
-    <li><b>Infonet 2000</b> (with the Dial-Up perk): the internet is always down... but there's a hidden pigeon game.</li>
+    <li><b>Infonet 2000</b> (with the Dial-Up perk): your shop's own website, with its reviews and figures. The rest of the internet is always down... but there's a hidden pigeon game.</li>
   </ul>
   <h3>The Bramble B40 mobile</h3>
   <p><a class="btn" href="play/phone.html">Have a go on the phone &#9654;</a></p>
-  <p>Yours from the start. You can walk around with it out while the shop keeps running. Get texts from staff and suppliers, pay bills, borrow from Floyds Bank, change what your staff are doing, and play Snake, where you're a copper pipe collecting brass fittings.</p>
+  <p>It comes out of your pocket in your first few days. You can walk around with it out while the shop keeps running. Get texts from staff and brands, pay bills, borrow from Floyds Bank, change what your staff are doing, and play Snake, where you're a copper pipe collecting brass fittings.</p>
   <h3>Staff</h3>
-  <p>From level 8 you can hire help (two people from level 14). Each applicant has Speed and Friendliness scores and asks for a daily wage. Put them on the tills, the shop floor or the warehouse, or leave them on Auto to help wherever they're needed.</p>
+  <p>From level 8 you can hire help (two people from level 16). Each applicant has Speed and Friendliness scores and asks for a daily wage. Put them on the tills, the shop floor or the warehouse, or leave them on Auto to help wherever they're needed.</p>
 </section>
 
 <section class="page" id="levels">
   <h2>Levels and perks</h2>
-  <p class="lead">Serve customers to earn experience. There are 25 levels, and each one unlocks something.</p>
+  <p class="lead">Serve customers to earn experience. There are 25 levels. Every one gives you a perk point, and most open something new.</p>
   <h3>Big unlocks</h3>
   <table>
     <tr><th>Level</th><th>Unlock</th></tr>
-    <tr><td>4</td><td>More warehouse shelves</td></tr>
-    <tr><td>5</td><td>The big-job builder starts coming in</td></tr>
+    <tr><td>5</td><td>More warehouse shelves, and the big-job builder starts coming in</td></tr>
     <tr><td>6</td><td>Big contracts</td></tr>
     <tr><td>8</td><td>Hire your first member of staff</td></tr>
-    <tr><td>10</td><td>Take on Unit 3 next door</td></tr>
-    <tr><td>14</td><td>A second member of staff</td></tr>
+    <tr><td>9</td><td>Homely Direct: paint for the walls</td></tr>
+    <tr><td>12</td><td>Take on Unit 3 next door</td></tr>
+    <tr><td>14</td><td>Van orders in Unit 3, and taller racking</td></tr>
+    <tr><td>16</td><td>A second member of staff</td></tr>
     <tr><td>25</td><td>Buy the building outright: no more rent</td></tr>
   </table>
   <p>Plus new ranges along the way (see the Stock tab).</p>
   <h3>The perk corkboard</h3>
-  <p>Every level gives a perk point. On the corkboard in the office, you pin cards to upgrade the shop: a pencil sketch is a card you can pin, and an index card with a red pin is one you've got. By level 25 you can have the lot.</p>
+  <p>Every level gives a perk point. On the corkboard in the office, you pin cards to upgrade the shop: the ones you can buy have a green price, and the ones you've got are in colour with a red pin. By level 25 you can have the lot.</p>
   <div class="cork">
     <div><h4>Counter</h4><p>Brew Time</p><p>Bags for Life</p><p>Beer Money</p><p>Clementine Card</p></div>
     <div><h4>Warehouse</h4><p>Lights On!</p><p>Flat Packed</p><p>Gym Lad</p><p>Pump Truck</p></div>
@@ -373,6 +297,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <p>Your money never goes below £0. If you're broke with nothing on the shelves, the supplier sends some stock to sell and takes a cut until it's paid back. There's always a way back.</p>
   <h3>Makers' reps</h3>
   <p>Sell lots of one company's products and their rep texts you with something free: first a poster, then a cardboard stand of their own (and 3% off their stock), then a light-up sign for a shelf (and 5% off).</p>
+  <figure class="shot"><a href="gallery/#stuff"><img src="gallery/small/3%20Stands,%20posters%20and%20decor/All%20seven%20brands%2001%20-%20All%20seven%20stands.jpg" width="640" height="360" alt="Seven cardboard brand stands in a row" loading="lazy"></a><figcaption>One stand from each of the seven brands.</figcaption></figure>
 </section>
 
 <section class="page" id="seasons">
@@ -381,6 +306,7 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <p><a class="btn" href="play/calendar.html">Flip through the calendar &#9654;</a></p>
   <h3>Weather</h3>
   <p>Ten kinds, changing with the season: sunny, overcast, drizzle, heavy rain, thunderstorms, fog, frost and three kinds of snow. Rain makes the car park shiny with puddles; sunny days have sunbeams through the windows and birdsong.</p>
+  <figure class="shot"><a href="gallery/#now"><img src="gallery/small/1%20The%20game%20now/Through%20the%20year%2006%20-%20Heavy%20snow.jpg" width="640" height="360" alt="The shop front in heavy snow" loading="lazy"></a><figcaption>Heavy snow on the trade park.</figcaption></figure>
   <h3>Through the year</h3>
   <ul>
     <li><b>The manager's visit:</b> keep the shop clean and stocked for a bonus.</li>
@@ -399,14 +325,14 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   <ul>
     <li><b>Mudford:</b> the town. <b>Mudford Trade Park</b> is run by <b>Dilapidations &amp; Co.</b>, your landlord.</li>
     <li><b>Dean:</b> the last owner, who left you his mess.</li>
-    <li><b>ScrewU:</b> your supplier. <b>ShelfLife Direct:</b> shop fittings.</li>
+    <li><b>ScrewU:</b> your supplier. <b>ShelfLife Direct:</b> shop fittings. <b>Homely Direct:</b> paint and decorating.</li>
     <li><b>Floyds Bank:</b> the bank with the donkey.</li>
     <li><b>The Weekly Bugle:</b> the local paper. <b>LinkedOut:</b> for hiring. <b>Notmail:</b> email.</li>
     <li><b>Hydro-Man Plumbing</b>, <b>Dudley Construction &amp; Demo</b> and other local firms send big orders.</li>
   </ul>
   <h3>The makers</h3>
   <p>Every product belongs to one of seven companies, each with its own look: ProperJob, Tapworth, Gloopworks, Switchley, Two Coats, GRUNT and Elbow Grease Co.</p>
-  <p><a class="btn" href="#inside">See their stands in the gallery &#9654;</a></p>
+  <p><a class="btn" href="gallery/#stuff">See their stands, posters and signs &#9654;</a></p>
   <h3>Sound</h3>
   <p>Rain on the roof, the till's ka-ching, and our own music: "Open for Business" on the menu and "Tea Break Piano" on the shop radio.</p>
 </section>
@@ -421,18 +347,8 @@ header{padding:18px 0 14px}.page{padding-top:18px}
 <footer>Cheers, Dean is still being made, so details will change. All names and brands in the game are made up.</footer>
 </main>
 
-<dialog id="big"><img alt=""><button type="button">Close</button></dialog>
 <script>
 {
-  // Gallery: tap a picture to see it bigger; tap again, Close or Esc to go back
-  const big=document.getElementById('big'),bigImg=big.querySelector('img');
-  document.querySelectorAll('#pictures figure img').forEach(i=>{
-    i.tabIndex=0;i.setAttribute('role','button');
-    const open=()=>{bigImg.src=i.src;bigImg.alt=i.alt;big.showModal()};
-    i.addEventListener('click',open);
-    i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-  });
-  big.addEventListener('click',()=>big.close());
   const btns=[...document.querySelectorAll('.tabs button')];
   function show(t,scroll){
     const el=document.getElementById(t);
@@ -447,13 +363,15 @@ header{padding:18px 0 14px}.page{padding-top:18px}
   btns.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.t);show(b.dataset.t,true)}));
   const row=btns[0].parentNode,fade=()=>row.parentNode.classList.toggle('more',row.scrollLeft+row.clientWidth<row.scrollWidth-4);
   row.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);document.fonts?.ready.then(fade);fade();
+  // The gallery used to be on this page: send old links to where it is now
+  const moved=()=>{if(/^#(pictures|menu|outside|inside|back|unit3|people|products|logo|store|early)$/.test(location.hash))location.replace('gallery/')};
   // Links to a part of a page (#packs, #try...) open its tab first
   function jump(scroll){
     const h=location.hash.slice(1),el=h&&document.getElementById(h);
     if(!el||el.classList.contains('page')){show(h||'start',scroll);return}
     show(el.closest('.page')?.id||'start');const go=()=>el.scrollIntoView({behavior:'instant'});go();setTimeout(go,150);
   }
-  addEventListener('hashchange',()=>jump(true));jump();
+  addEventListener('hashchange',()=>{moved();jump(true)});moved();jump();
 }
 </script>
 </body>

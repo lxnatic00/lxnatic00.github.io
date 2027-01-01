@@ -76,36 +76,36 @@ button:focus-visible{outline:3px solid #f0b23a;outline-offset:3px}
   </div>
   <div class="board"><div class="cols" id="cols"></div></div>
   <div class="note" id="note"><h2>Tap a card</h2><p>Pencil sketches are what you could pin. Tap a dark one to pin it.</p></div>
-  <p class="foot">An early version: the card names in the game have changed since. Staff is locked (it opens at level 8).</p>
+  <p class="foot">An early version: the board in the game looks newer now. Staff is locked (it opens at level 8).</p>
 </div>
 <script>
 {
 const B=[
  {n:"Counter",c:"#e2b93b",cards:[
-  ["Kettle on","Customers wait 15% longer before getting grumpy.","Kettle and mugs at the counter end"],
-  ["Bigger bags","Carrier bags hold 50% more.","Bigger bags on the pile"],
-  ["Tip jar","About 1 in 3 happy customers tip £1 to £2.","The jar by the till"],
-  ["Trade Club","About 1 in 4 customers become members: in more often, more patient.","Gold cards over members' heads"]]},
+  ["Brew Time","Customers wait 15% longer before getting grumpy.","Kettle and mugs at the counter end"],
+  ["Bags for Life","Carrier bags hold 50% more.","Bigger bags on the pile"],
+  ["Beer Money","About 1 in 3 happy customers tip £1 to £2.","The jar by the till"],
+  ["Clementine Card","About 1 in 4 customers become members: in more often, more patient.","Gold cards over members' heads"]]},
  {n:"Warehouse",c:"#5aa363",cards:[
-  ["Motion sensor","The power comes on by itself as you walk in the back door.","Lights flick on as you step in"],
-  ["Bin in the aisle","Bin empty boxes by the shelves.","A red bin at the end of aisle A"],
-  ["Gym membership","Carry 2 delivery boxes at once.","Two boxes in your hands"],
-  ["Pallet truck","The morning delivery waits by the shelves.","A yellow pallet truck"]]},
+  ["Lights On!","The power comes on by itself as you walk in the back door.","Lights flick on as you step in"],
+  ["Flat Packed","Empty boxes fold themselves away. No more trips to the bin.","Boxes folding flat as you empty them"],
+  ["Gym Lad","Carry double: packs, lengths, boxes and sacks.","Double everything in your hands"],
+  ["Pump Truck","Push the whole goods-in pallet to the shelves, boxes and all.","A yellow pallet truck"]]},
  {n:"Customers",c:"#d96a8a",cards:[
-  ["Gazette ad","+5% customers.","The Gazette on the counter"],
-  ["Get online","+5% customers.","Your website in Infonet"],
-  ["Bigger orders","Customers often want one more thing.","Longer orders"],
-  ["The phone","Builders ring in collection orders.","Phone, note and crate"]]},
+  ["Bugle Ad","+5% customers.","The Weekly Bugle on the counter"],
+  ["Dial-Up","About 5% more customers, and your shop gets a website.","Your website in Infonet 2000"],
+  ["Bulk Buyer","Customers often want one more thing.","Longer orders"],
+  ["Phone a Friend","Builders ring in collection orders.","Phone, note and crate"]]},
  {n:"Money",c:"#4f86c6",cards:[
-  ["Haggler","Stock 5% cheaper.","-5% on supplier prices"],
-  ["Supplier regular","A free box on the pallet once a week.","A FREE sticker"],
+  ["Everybody's Got a Price","Stock 5% cheaper.","-5% on supplier prices"],
+  ["Valued Customer","A free box on the pallet once a week.","A FREE sticker"],
   ["Free delivery","'Deliver now' costs nothing.","Deliver now: FREE"],
   ["Energy-saving tubes","Electricity half price.","New bright tubes"]]},
  {n:"Staff",c:"#8e6cc0",locked:true,cards:[
-  ["Coffee machine","Staff work 10% faster.","Coffee machine in the office"],
-  ["Matching polos","Till 2 customers wait 15% longer.","Matching polos"],
-  ["Overtime","Staff come in early and stock.","Staff stocking when you arrive"],
-  ["Extra hire","Room for one more on the team.","A third staffer"]]}
+  ["Bean There","Staff work 10% faster.","Coffee machine in the office"],
+  ["Team Polos","Customers served by your staff wait 15% longer.","Matching polos"],
+  ["Overtime","Staff come in half an hour early and get stocking.","Staff stocking when you arrive"],
+  ["Another Pair of Hands","Room for one more on the team.","Another staffer in the shop"]]}
 ];
 const START=25;let pinned=[],just=null;
 const cost=i=>i===3?2:1,key=(b,i)=>b+"-"+i,has=(b,i)=>pinned.includes(key(b,i));

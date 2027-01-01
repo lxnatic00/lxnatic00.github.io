@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Gallery: Cheers, Dean</title><link rel="icon" href="../img/icon.png">
+<meta name="description" content="Every picture of Cheers, Dean: the shop, the customers and their costumes, stands, posters and decor, before and after, and the archive.">
+<link rel="canonical" href="https://lxnatic00.github.io/cheers-dean/gallery/">
+<meta property="og:type" content="website"><meta property="og:title" content="Gallery: Cheers, Dean"><meta property="og:description" content="Every picture of the game so far."><meta property="og:url" content="https://lxnatic00.github.io/cheers-dean/gallery/"><meta property="og:image" content="https://lxnatic00.github.io/cheers-dean/img/main-menu.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff0cd,#2a1a1c);--ink:light-dark(#2a2024,#fff0cd);--card:light-dark(#fffaf0,#3a2528);--red:#9c2230;--teal:light-dark(#146660,#6fd0c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+header{background:var(--red) url("3 Stands, posters and decor/All seven brands 01 - All seven stands.jpg") center 58%/cover;min-height:min(56vh,540px);display:grid;place-items:center;padding:24px 16px}
+header img{width:min(440px,78vw);height:auto;filter:drop-shadow(0 10px 18px #0009)}
+nav{background:var(--red);position:sticky;top:0;z-index:2}
+nav div{display:flex;gap:6px;overflow-x:auto;max-width:1320px;margin:auto;padding:8px 16px}
+#nav{display:contents}nav .home{background:#7d1824}nav a{flex:none;color:#fff0cd;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600}
+nav a:hover{background:#7d1824}nav a[aria-current]{background:#ffc23a;color:#2a2024}
+main{max-width:1320px;margin:auto;padding:32px 16px 72px}
+h1{font-size:clamp(32px,5vw,48px)}main>p{margin:8px 0 0;max-width:62ch}
+h2{font-size:26px;margin:40px 0 14px;color:var(--teal)}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.g.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.g button{background:var(--card);border-radius:14px;padding:6px 6px 10px;text-align:left;display:flex;flex-direction:column}
+.g img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:9px;display:block;background:#0002}
+.tall img{aspect-ratio:4/5;object-position:center}
+.g span{padding:8px 6px 0;line-height:1.3}
+:focus-visible{outline:3px solid #ffc23a;outline-offset:2px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1c1214;color:#fff0cd}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.pic{overflow:auto;display:grid;place-items:center}
+.pic img{max-width:100%;max-height:100%;display:block}
+.pic.big{place-items:start center}.pic.big img{max-height:none;width:min(100%,1600px)}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--red)}
+.bar p{flex:1;margin:0}.bar button{background:#7d1824;border-radius:10px;min-height:44px;padding:0 16px}
+@media(max-width:600px){.bar{flex-wrap:wrap}.bar p{flex:1 0 100%}.bar button{flex:1;padding:0 8px}}
+</style>
+</head>
+<body>
+<header><a href="../"><img src="../img/cheers-dean-logo.png" width="900" height="629" alt="Cheers, Dean: back to the main site"></a></header>
+<nav aria-label="Sections"><div><a class="home" href="../">&larr; Main site</a><span id="nav"></span></div></nav>
+<main id="main"></main>
+<dialog id="view" aria-label="Picture">
+<div class="pic" id="frame"><img id="full" alt=""></div>
+<div class="bar"><p id="cap"></p><button id="prev">Previous</button><button id="next">Next</button><button id="zoom">Full width</button><button id="shut">Close</button></div>
+</dialog>
+<script>
+{
+// To add a picture: put a .jpg in its folder, a 640-wide copy in small/, and add a line: [section, group, folder/file name without .jpg, caption, width, height].
+const sections=[
+['now','The game now','Pictures taken in the game: the shop, out the back, next door, outside and through the year.'],
+['people','People and outfits','Every customer in the game, the costumes they turn up in, and the staff.'],
+['stuff','Stands, posters and decor','The makers\' displays, paint for the walls and the shop front, shelves and stock.'],
+['compare','Before and after','How it used to look next to how it looks now. In the older ones, "now" and "real game" mean the game on the day the picture was made.'],
+['archive','Archive','Mockups, logo art and the old look. Not what the game looks like today, even where a picture says "now".']];
+const pics=[
+['now','The shop','1 The game now/The shop 01 - Serving at the counter','Serving at the counter',1600,900],
+['now','The shop','1 The game now/The shop 02 - A queue at the till, staff on hand','A queue at the till, staff on hand',1600,900],
+['now','The shop','1 The game now/The shop 03 - Someone at the catalogue stand','Someone at the catalogue stand',1600,900],
+['now','The shop','1 The game now/The shop 04 - The shop floor and the trade counter','The shop floor and the trade counter',1600,900],
+['now','The shop','1 The game now/The shop 05 - Double island, fully stocked','Double island, fully stocked',1600,900],
+['now','The shop','1 The game now/The shop 06 - The same from the far side','The same from the far side',1600,900],
+['now','The shop','1 The game now/The shop 07 - Behind the counter','Behind the counter',1600,900],
+['now','The shop','1 The game now/The shop 08 - Down the aisle','Down the aisle',1600,900],
+['now','The shop','1 The game now/The shop 09 - The puzzled DIYer, at Halloween','The puzzled DIYer, at Halloween',1200,675],
+['now','Out the back','1 The game now/Out the back 01 - The warehouse','The warehouse',1600,900],
+['now','Out the back','1 The game now/Out the back 02 - The warehouse, racked out','The warehouse, racked out',1600,900],
+['now','Out the back','1 The game now/Out the back 03 - Goods-in, looking back to the shop','Goods-in, looking back to the shop',1600,900],
+['now','Out the back','1 The game now/Out the back 04 - The office','The office',1600,900],
+['now','Out the back','1 The game now/Out the back 05 - The office, with the shark','The office, with the shark',1600,900],
+['now','Unit 3, next door','1 The game now/Unit 3, next door 01 - Power tools cage and long lengths','Power tools cage and long lengths',1600,900],
+['now','Unit 3, next door','1 The game now/Unit 3, next door 02 - Loading bay and racking','Loading bay and racking',1600,900],
+['now','Unit 3, next door','1 The game now/Unit 3, next door 03 - Garden corner','Garden corner',1600,900],
+['now','Unit 3, next door','1 The game now/Unit 3, next door 04 - Van orders at the loading bay','Van orders at the loading bay',1600,900],
+['now','Outside','1 The game now/Outside 01 - Mudford Trade Park in the sun','Mudford Trade Park in the sun',1600,900],
+['now','Outside','1 The game now/Outside 02 - Across the car park','Across the car park',1600,900],
+['now','Outside','1 The game now/Outside 03 - Westchester Way in summer','Westchester Way in summer',1600,900],
+['now','Outside','1 The game now/Outside 04 - Westchester Way in autumn','Westchester Way in autumn',1600,900],
+['now','Outside','1 The game now/Outside 05 - The shop front, early morning','The shop front, early morning',1600,900],
+['now','Outside','1 The game now/Outside 06 - Day 0 from rain to sunshine as you tidy up','Day 0: from rain to sunshine as you tidy up',1600,601],
+['now','Outside','1 The game now/Outside 07 - Your van','Your van',800,450],
+['now','Outside','1 The game now/Outside 08 - The way in to the trade park','The way in to the trade park',800,450],
+['now','Outside','1 The game now/Outside 09 - Mudford from above','Mudford from above',800,450],
+['now','Through the year','1 The game now/Through the year 01 - Halloween at the till','Halloween at the till',1600,900],
+['now','Through the year','1 The game now/Through the year 02 - Halloween queue and pumpkin lights','Halloween queue and pumpkin lights',1600,900],
+['now','Through the year','1 The game now/Through the year 03 - Christmas Eve','Christmas Eve',1600,900],
+['now','Through the year','1 The game now/Through the year 04 - An elf reading the catalogue','An elf reading the catalogue',1600,900],
+['now','Through the year','1 The game now/Through the year 05 - Christmas Eve outside','Christmas Eve outside',1600,900],
+['now','Through the year','1 The game now/Through the year 06 - Heavy snow','Heavy snow',1600,900],
+['now','Through the year','1 The game now/Through the year 07 - Easter bunting and the egg hunt','Easter bunting and the egg hunt',1600,900],
+['now','Through the year','1 The game now/Through the year 08 - The burger van, barbecue lunch','The burger van, barbecue lunch',1600,900],
+['now','Through the year','1 The game now/Through the year 09 - Hot burgers','Hot burgers',1600,900],
+['now','Through the year','1 The game now/Through the year 10 - One year open','One year open',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 01 - The main menu','The main menu',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 02 - Your phone','Your phone',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 03 - Texts, bank, jobs and Snake','Texts, bank, jobs and Snake',1600,1067],
+['now','Screens and little things','1 The game now/Screens and little things 04 - The shop\'s website','The shop\'s website',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 05 - Takings on the website','Takings on the website',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 06 - Homely Direct on the office PC','Homely Direct on the office PC',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 07 - The till drawer','The till drawer',1204,646],
+['now','Screens and little things','1 The game now/Screens and little things 08 - Scanning and bagging','Scanning and bagging',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 09 - An order card','An order card',1470,1127],
+['now','Screens and little things','1 The game now/Screens and little things 10 - The memory board (concept picture)','The memory board (concept picture)',1600,900],
+['now','Screens and little things','1 The game now/Screens and little things 11 - The perks board','The perks board',1600,890],
+['now','Screens and little things','1 The game now/Screens and little things 12 - The calendar','The calendar',1600,890],
+['now','Screens and little things','1 The game now/Screens and little things 13 - Daily goals','Daily goals',1600,890],
+['people','All 100 customers','2 People and outfits/All 100 customers 01 - Jordan, Callum, Liam, Terry and Kev','Jordan, Callum, Liam, Terry and Kev',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 02 - Neil, Pete, Gaz, Dave and Rich','Neil, Pete, Gaz, Dave and Rich',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 03 - Andy, Shaun, Stuart, Trev and Sue','Andy, Shaun, Stuart, Trev and Sue',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 04 - Alison, Phil, Baz, Graham and Martin','Alison, Phil, Baz, Graham and Martin',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 05 - Tel, Gordon, Keith, Rob and Dean','Tel, Gordon, Keith, Rob and Dean',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 06 - Reg, Janet, Malcolm, Derek and Arthur','Reg, Janet, Malcolm, Derek and Arthur',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 07 - Paul, Simon, Ken, Maureen and Carol','Paul, Simon, Ken, Maureen and Carol',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 08 - Tina, Sandra, Emma, Claire and Ian','Tina, Sandra, Emma, Claire and Ian',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 09 - Shaz, Karen, Wendy, Gemma and Nicola','Shaz, Karen, Wendy, Gemma and Nicola',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 10 - Craig, Ryan, Kirsty, Wayne and Darren','Craig, Ryan, Kirsty, Wayne and Darren',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 11 - Carl, Nick, Tracy, Lee and Dan','Carl, Nick, Tracy, Lee and Dan',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 12 - Chris, Scott, Tony, Mick and Bob','Chris, Scott, Tony, Mick and Bob',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 13 - Vinny, Deano, Alan, Gavin and Barry','Vinny, Deano, Alan, Gavin and Barry',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 14 - Matt, Julie, Ray, Les and Jason','Matt, Julie, Ray, Les and Jason',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 15 - Luke, Brian, Joe, Ben and Colin','Luke, Brian, Joe, Ben and Colin',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 16 - Nathan, Hayley, Sharon, Harry and Kerry','Nathan, Hayley, Sharon, Harry and Kerry',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 17 - Tom, Mandy, Debbie, Steve and Jack','Tom, Mandy, Debbie, Steve and Jack',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 18 - Jake, Alistair, Charlie, Lisa and Nige','Jake, Alistair, Charlie, Lisa and Nige',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 19 - Pat, Mark, Bev, Jim and Sammy','Pat, Mark, Bev, Jim and Sammy',1600,900],
+['people','All 100 customers','2 People and outfits/All 100 customers 20 - Gary, Lenny, Alfie, Frankie and Eddie','Gary, Lenny, Alfie, Frankie and Eddie',1600,900],
+['people','Costumes and seasonal clothes','2 People and outfits/Costumes and seasonal clothes 01 - Monster, ghost, pumpkin head, cat and witch','Monster, ghost, pumpkin head, cat and witch',1600,900],
+['people','Costumes and seasonal clothes','2 People and outfits/Costumes and seasonal clothes 02 - Santa, elf, reindeer, Christmas jumper, and a traffic cone for Halloween','Santa, elf, reindeer, Christmas jumper, and a traffic cone for Halloween',1600,900],
+['people','Costumes and seasonal clothes','2 People and outfits/Costumes and seasonal clothes 03 - Bunny ears, sun hat, short sleeves, bobble hat and scarf','Bunny ears, sun hat, short sleeves, bobble hat and scarf',1600,900],
+['people','Costumes and seasonal clothes','2 People and outfits/Costumes and seasonal clothes 04 - The costumes as first drawn','The costumes as first drawn',1600,1436],
+['people','Staff and shoppers','2 People and outfits/Staff and shoppers 01 - The staff in their own clothes','The staff in their own clothes',1600,900],
+['people','Staff and shoppers','2 People and outfits/Staff and shoppers 02 - The staff in your shop\'s colour','The staff in your shop\'s colour',1600,900],
+['people','Staff and shoppers','2 People and outfits/Staff and shoppers 03 - Carrying it all to the till','Carrying it all to the till',1504,1336],
+['people','Staff and shoppers','2 People and outfits/Staff and shoppers 04 - All shapes and sizes','All shapes and sizes',1600,900],
+['people','Staff and shoppers','2 People and outfits/Staff and shoppers 05 - Hi-vis vests on the hooks','Hi-vis vests on the hooks',1600,451],
+['people','Meet Pat','2 People and outfits/Meet Pat 01 - Pat, the face everyone else was made from','Pat, the face everyone else was made from',1600,1440],
+['people','Meet Pat','2 People and outfits/Meet Pat 02 - Pat, head to toe','Pat, head to toe',690,1080],
+['people','Meet Pat','2 People and outfits/Meet Pat 03 - Pat, happy','Pat, happy',1000,900],
+['stuff','All seven brands','3 Stands, posters and decor/All seven brands 01 - All seven stands','All seven stands',1600,900],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 01 - ProperJob','ProperJob',776,970],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 02 - Tapworth','Tapworth',776,970],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 03 - Gloopworks','Gloopworks',776,970],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 04 - Switchley','Switchley',776,970],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 05 - Two Coats','Two Coats',776,970],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 06 - GRUNT','GRUNT',776,970],
+['stuff','Brand stands','3 Stands, posters and decor/Brand stands 07 - Elbow Grease Co','Elbow Grease Co.',776,970],
+['stuff','Posters','3 Stands, posters and decor/Posters 01 - ProperJob It\'ll do','ProperJob: It\'ll do.',700,875],
+['stuff','Posters','3 Stands, posters and decor/Posters 02 - Tapworth','Tapworth',700,875],
+['stuff','Posters','3 Stands, posters and decor/Posters 03 - Gloopworks','Gloopworks',700,875],
+['stuff','Posters','3 Stands, posters and decor/Posters 04 - Switchley','Switchley',700,875],
+['stuff','Posters','3 Stands, posters and decor/Posters 05 - Two Coats You\'ll need two','Two Coats: You\'ll need two.',700,875],
+['stuff','Posters','3 Stands, posters and decor/Posters 06 - GRUNT','GRUNT',700,875],
+['stuff','Posters','3 Stands, posters and decor/Posters 07 - Elbow Grease Co','Elbow Grease Co.',700,875],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 01 - ProperJob','ProperJob',1600,900],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 02 - Tapworth','Tapworth',1600,900],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 03 - Gloopworks','Gloopworks',1600,900],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 04 - Switchley','Switchley',1600,900],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 05 - Two Coats','Two Coats',1600,900],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 06 - GRUNT','GRUNT',1600,900],
+['stuff','Light-up signs','3 Stands, posters and decor/Light-up signs 07 - Elbow Grease Co','Elbow Grease Co.',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 01 - Cream','Cream',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 02 - Yellow','Yellow',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 03 - Peach','Peach',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 04 - Pastel pink','Pastel pink',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 05 - Lilac','Lilac',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 06 - Blue','Blue',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 07 - Green','Green',1600,900],
+['stuff','Wall paint','3 Stands, posters and decor/Wall paint 08 - Navy','Navy',1600,900],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 01 - Shop front 1 of 12','Shop front 1 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 02 - Shop front 2 of 12','Shop front 2 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 03 - Shop front 3 of 12','Shop front 3 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 04 - Shop front 4 of 12','Shop front 4 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 05 - Shop front 5 of 12','Shop front 5 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 06 - Shop front 6 of 12','Shop front 6 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 07 - Shop front 7 of 12','Shop front 7 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 08 - Shop front 8 of 12','Shop front 8 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 09 - Shop front 9 of 12','Shop front 9 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 10 - Shop front 10 of 12','Shop front 10 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 11 - Shop front 11 of 12','Shop front 11 of 12',1440,810],
+['stuff','Shop front colours','3 Stands, posters and decor/Shop front colours 12 - Shop front 12 of 12','Shop front 12 of 12',1440,810],
+['stuff','Shelves and stock','3 Stands, posters and decor/Shelves and stock 01 - The products','The products',1600,1077],
+['stuff','Shelves and stock','3 Stands, posters and decor/Shelves and stock 02 - The products as you see them on the PC','The products as you see them on the PC',1600,1120],
+['stuff','Shelves and stock','3 Stands, posters and decor/Shelves and stock 03 - The four shelves you can buy','The four shelves you can buy',1600,1494],
+['stuff','Shelves and stock','3 Stands, posters and decor/Shelves and stock 04 - A stocked shelf','A stocked shelf',1600,900],
+['stuff','Shelves and stock','3 Stands, posters and decor/Shelves and stock 05 - The catalogue stand','The catalogue stand',1600,900],
+['compare','The game','4 Before and after/The game 01 - Room by room','Room by room',1304,2200],
+['compare','The game','4 Before and after/The game 02 - The whole of Unit 4','The whole of Unit 4',1304,2200],
+['compare','The game','4 Before and after/The game 03 - Unit 3','Unit 3',1600,1800],
+['compare','The game','4 Before and after/The game 04 - The counter before, plan and now','The counter: before, plan and now',1600,658],
+['compare','The game','4 Before and after/The game 05 - The people','The people',1600,1350],
+['compare','The game','4 Before and after/The game 06 - The floor','The floor',1600,600],
+['compare','The game','4 Before and after/The game 07 - The office PC','The office PC',1564,2200],
+['compare','The game','4 Before and after/The game 08 - The main menu','The main menu',1600,1800],
+['compare','The game','4 Before and after/The game 09 - Lamp shadows','Lamp shadows',1600,1350],
+['compare','The game','4 Before and after/The game 10 - The cleaning corner','The cleaning corner',1600,451],
+['compare','The game','4 Before and after/The game 11 - The drive in, before','The drive in, before',1600,1206],
+['compare','The game','4 Before and after/The game 12 - The drive in, after','The drive in, after',1600,1507],
+['compare','The game','4 Before and after/The game 13 - Dirt, before','Dirt, before',1600,603],
+['compare','The game','4 Before and after/The game 14 - Dirt, after','Dirt, after',1600,603],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 01 - The shop front','The shop front',1100,2200],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 02 - Outside','Outside',813,2200],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 03 - The menu clipboard to sign','The menu: clipboard to sign',1600,1960],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 04 - On-screen cards','On-screen cards',1600,1900],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 05 - Speech and orders','Speech and orders',1600,1960],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 06 - Seasonal clothes','Seasonal clothes',1600,942],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 07 - Pat','Pat',1600,1733],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 08 - The calendar','The calendar',1600,1900],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 09 - The perks board','The perks board',1600,1900],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 10 - End of day','End of day',1600,1900],
+['compare','Old look against the plan','4 Before and after/Old look against the plan 11 - Daily goals','Daily goals',1600,1900],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 01 - The picture that set the bright look','The picture that set the bright look',1600,985],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 02 - Unit 3','Unit 3',1600,1350],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 03 - Stands, posters and signs','Stands, posters and signs',1600,1253],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 04 - Brighter people','Brighter people',1600,992],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 05 - Your van','Your van',1449,2200],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 06 - The drive in, storyboard','The drive in, storyboard',1600,938],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 07 - Coins and notes','Coins and notes',1600,900],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 08 - The phone','The phone',1600,900],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 09 - Holding the phone','Holding the phone',1600,900],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 10 - Choosing Pat\'s eyes','Choosing Pat\'s eyes',1600,997],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 11 - Choosing a marker','Choosing a marker',1600,931],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 12 - Painted brick two looks','Painted brick: two looks',1600,771],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 13 - Paint colours, with mint','Paint colours, with mint',1600,1108],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 14 - The stands, first pictures','The stands, first pictures',1600,1058],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 15 - Choosing the poster outline','Choosing the poster outline',1600,1183],
+['archive','Ideas and mockups','5 Archive/Ideas and mockups 16 - The website, first drawing','The website, first drawing',1400,900],
+['archive','Logo and store art','5 Archive/Logo and store art 01 - The sign on the wall','The sign on the wall',1600,900],
+['archive','Logo and store art','5 Archive/Logo and store art 02 - Wide store picture','Wide store picture',1600,517],
+['archive','Logo and store art','5 Archive/Logo and store art 03 - Tall store picture','Tall store picture',600,900],
+['archive','Logo and store art','5 Archive/Logo and store art 04 - Main store picture','Main store picture',1232,706],
+['archive','Logo and store art','5 Archive/Logo and store art 05 - The game icon','The game icon',512,512],
+['archive','Logo and store art','5 Archive/Logo and store art 06 - The logo on its own','The logo on its own',900,523],
+['archive','The old look','5 Archive/The old look 01 - The old counter','The old counter',1600,900],
+['archive','The old look','5 Archive/The old look 02 - The old shelves','The old shelves',1600,900],
+['archive','The old look','5 Archive/The old look 03 - The old shop','The old shop',1600,900],
+['archive','The old look','5 Archive/The old look 04 - The first menu','The first menu',1600,900],
+['archive','The old look','5 Archive/The old look 05 - The first cars','The first cars',1600,1800],
+['archive','The old look','5 Archive/The old look 06 - A customer, early on','A customer, early on',1600,900],
+['archive','The old look','5 Archive/The old look 07 - The worst bits, before the new look','The worst bits, before the new look',1600,1142],
+['archive','The old look','5 Archive/The old look 08 - The first Pat','The first Pat',1140,930]
+];
+const $=i=>document.getElementById(i);
+let shown=[],at=0;
+$('nav').innerHTML=sections.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('');
+const src=p=>encodeURI(p[2]+'.jpg'),small=p=>encodeURI('small/'+p[2]+'.jpg');
+function show(){
+  const s=sections.find(x=>'#'+x[0]===location.hash)||sections[0];
+  shown=pics.filter(p=>p[0]===s[0]);
+  const groups=[...new Set(shown.map(p=>p[1]))];
+  $('main').innerHTML=`<h1>${s[1]}</h1><p>${s[2]}</p>`+groups.map(g=>{
+    const mine=shown.filter(p=>p[1]===g),tall=mine.filter(p=>p[5]>p[4]).length>mine.length/2&&s[0]==='stuff';
+    return `<h2>${g}</h2><div class="g${tall?' tall':''}">`+mine.map(p=>`<button data-i="${shown.indexOf(p)}"><img loading="lazy" src="${small(p)}" width="${p[4]}" height="${p[5]}" alt=""><span>${p[3]}</span></button>`).join('')+'</div>'}).join('');
+  for(const a of $('nav').children)if(a.hash==='#'+s[0]){a.setAttribute('aria-current','page');const row=$('nav').parentNode;row.scrollLeft=a.offsetLeft-row.offsetLeft-60}else a.removeAttribute('aria-current');
+}
+function big(on){$('frame').classList.toggle('big',on);$('zoom').textContent=on?'Fit screen':'Full width';$('frame').scrollTop=0}
+function open(i){at=(i+shown.length)%shown.length;const p=shown[at];$('full').src=src(p);$('full').alt=p[3];$('cap').textContent=`${p[3]} (${at+1} of ${shown.length})`;big(p[5]>p[4]*1.3&&p[0]!=='stuff');if(!$('view').open)$('view').showModal()}
+$('main').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+$('prev').onclick=()=>open(at-1);$('next').onclick=()=>open(at+1);$('shut').onclick=()=>$('view').close();
+$('zoom').onclick=()=>big(!$('frame').classList.contains('big'));
+$('view').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(at-1);if(e.key==='ArrowRight')open(at+1)});
+addEventListener('hashchange',()=>{show();$('nav').scrollIntoView();});
+show();
+}
+</script>
+</body>
+</html>
