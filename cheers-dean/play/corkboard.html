@@ -1,141 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Perk corkboard: Cheers, Dean</title><link rel="icon" href="../img/icon.png">
+<meta name="description" content="Have a go on the perk corkboard from Cheers, Dean: pin cards to upgrade your trade counter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Special+Elite&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lilita+One&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#3a332d,#151311);--ink:#2b2622;--biro:#27407a;--pencil:rgba(40,28,18,.62);--card:#fbf8ef;--string:#a8191e}
+:root{color-scheme:light;--ink:#2a1c17;--red:#8f2d3b;--steel:#9aa4ad;--cream:#fbf3df;--green:#2e7d3a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,light-dark(#6b5a48,#2c2520),var(--bg) 70%);color:var(--ink);font:24px/1.15 "Caveat",cursive;overflow-x:clip;min-height:100vh}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px)}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:16px}
-.scrap{background:var(--card);padding:6px 16px 8px;box-shadow:0 2px 3px rgba(0,0,0,.4);transform:rotate(-1.5deg);clip-path:polygon(0 4%,8% 0,30% 3%,55% 0,80% 4%,100% 1%,98% 96%,70% 100%,40% 97%,12% 100%,1% 95%)}
-.scrap h1{font:400 clamp(28px,3.6vw,40px)/1 "Permanent Marker",cursive;margin:0;color:#6d1d1f}
-.pts{color:var(--biro);font-size:26px;white-space:nowrap}
-.pts b{font-size:34px}
-.spacer{flex:1}
-button{font:700 22px "Caveat",cursive;min-height:44px;padding:4px 16px;border:0;background:var(--card);color:var(--ink);box-shadow:0 2px 3px rgba(0,0,0,.45);cursor:pointer;transform:rotate(1deg)}
-button:disabled{opacity:.4;cursor:default}
-button:focus-visible{outline:3px solid #f0b23a;outline-offset:3px}
-.board{position:relative;border:clamp(12px,1.6vw,20px) solid #6b4628;border-image:linear-gradient(135deg,#8a5d36,#5b3a1f 40%,#7a5130 60%,#4f321b) 1;padding:clamp(16px,2vw,28px);overflow-x:auto;
- background-color:#b27a47;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .18 0 0 0 0 .06 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .75 0 0 0 0 .5 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
- box-shadow:inset 0 0 60px rgba(40,18,4,.6),inset 0 -40px 80px rgba(30,12,2,.35),0 14px 30px rgba(0,0,0,.5)}
-.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 10%,rgba(255,220,160,.22),transparent 60%)}
-.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);min-width:min(900px,100%);position:relative}
-.tape{display:block;margin:0 auto 18px;width:max-content;max-width:100%;padding:3px 14px 1px;font:400 22px "Permanent Marker",cursive;color:#222;background:rgba(236,222,180,.92);box-shadow:0 1px 2px rgba(0,0,0,.3);transform:rotate(var(--r));clip-path:polygon(2% 0,98% 3%,100% 50%,97% 100%,3% 97%,0 45%)}
-.locked .tape{opacity:.55}
-.slot{position:relative;padding-top:26px}
-.slot+.slot::before{content:"";position:absolute;left:50%;top:-6px;height:34px;border-left:1.5px dashed rgba(35,20,8,.45)}
-.slot.strung::before{border-left:2.5px solid var(--string);filter:drop-shadow(2px 2px 1px rgba(0,0,0,.35))}
-.card{position:relative;display:block;width:100%;min-height:108px;padding:10px 12px 22px;text-align:left;background:transparent;box-shadow:none;border:0;transform:rotate(var(--t));color:var(--pencil);font:500 23px/1.05 "Caveat",cursive;cursor:default}
-.card svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.card svg path{fill:none;stroke:var(--pencil);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
-.card .nm{display:block;font-weight:700;font-size:26px}
-.card .c{position:absolute;right:10px;bottom:4px;font-size:20px}
-.card.open{color:rgba(25,14,6,.92);cursor:pointer}
-.card.open svg path{stroke:rgba(25,14,6,.9);stroke-width:2.2}
-.card.open .go{display:block;font-size:20px;color:#6d1d1f}
-.go{display:none}
-.card.open:hover{background:rgba(255,240,215,.14)}
-.card.pinned{color:var(--ink);background:var(--card);background-image:linear-gradient(transparent 33px,rgba(196,56,56,.5) 33px 34.5px,transparent 34.5px),repeating-linear-gradient(transparent 0 21px,rgba(70,110,170,.28) 21px 22px);background-position:0 0,0 13px;
- box-shadow:0 1px 1px rgba(0,0,0,.25),3px 9px 12px -4px rgba(25,10,0,.6);font:15px/1.4 "Special Elite",monospace;padding:10px 12px 22px 12px;cursor:default}
-.card.pinned::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--tab)}
-.card.pinned svg{display:none}
-.card.pinned .nm{font:18px/1.2 "Special Elite",monospace;margin:0 0 6px 4px;color:#1d1a17}
-.card.pinned .see{display:block;margin-left:4px;font:500 21px/1.05 "Caveat",cursive;color:var(--biro)}
-.card.pinned .c{font:13px "Special Elite",monospace;color:#7a6a5a}
-.card.big.pinned{box-shadow:0 0 0 2px #c9a046 inset,0 1px 1px rgba(0,0,0,.25),3px 9px 12px -4px rgba(25,10,0,.6)}
-.big .c{font-weight:700}
-.pin{position:absolute;left:50%;top:-11px;width:20px;height:20px;margin-left:-10px;border-radius:50%;z-index:2;background:radial-gradient(circle at 35% 30%,#ffd1c7,#d32f2f 38%,#7d0d0d 80%);box-shadow:5px 7px 4px -1px rgba(20,8,0,.55)}
-.pin::after{content:"";position:absolute;left:5px;top:4px;width:5px;height:4px;border-radius:50%;background:rgba(255,255,255,.75)}
-.just{animation:stick .32s ease-out}
-@keyframes stick{0%{transform:scale(1.1) rotate(0);box-shadow:0 22px 28px rgba(0,0,0,.4)}100%{transform:scale(1) rotate(var(--t))}}
+body{margin:0;color:var(--ink);font:500 17px/1.3 Fredoka,"Arial Rounded MT Bold",sans-serif;min-height:100vh;
+ background:#6b3a2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='88'%3E%3Cg fill='%23b4553b'%3E%3Crect x='2' y='2' width='116' height='40' rx='3'/%3E%3Crect x='-58' y='46' width='116' height='40' rx='3'/%3E%3Crect x='62' y='46' width='116' height='40' rx='3'/%3E%3C/g%3E%3C/svg%3E")}
+.back{position:fixed;left:12px;top:12px;z-index:9;background:var(--cream);color:var(--ink);font:18px/1 "Lilita One",sans-serif;padding:10px 16px;border:3px solid var(--ink);border-radius:10px;text-decoration:none;box-shadow:0 4px 0 #0006}
+.wrap{max-width:1240px;margin:0 auto;padding:70px max(3vw,10px) 24px}
+.board{position:relative;background:var(--red);border:8px solid var(--steel);border-radius:6px;box-shadow:inset 0 0 0 3px #6f7880,0 14px 30px #0008;padding:70px clamp(10px,2vw,22px) clamp(10px,2vw,22px)}
+.title{position:absolute;left:50%;top:-22px;transform:translateX(-50%) rotate(-1deg);background:linear-gradient(#e2b57a,#cf9a5c);padding:8px 38px 10px;font:clamp(30px,4vw,46px)/1 "Patrick Hand",cursive;border-radius:3px;box-shadow:0 5px 8px #0006;white-space:nowrap}
+.title::before,.title::after{content:"";position:absolute;top:-8px;width:34px;height:16px;background:#f1e4bfd9;box-shadow:0 1px 2px #0003}
+.title::before{left:-10px;transform:rotate(-38deg)}.title::after{right:-10px;transform:rotate(38deg)}
+.plate{font:clamp(15px,1.8vw,22px)/1 "Lilita One",sans-serif;text-transform:uppercase;padding:10px 18px;border-radius:4px;border:2px solid #0003;box-shadow:0 4px 0 #0004;letter-spacing:.02em}
+.pts{position:absolute;left:clamp(10px,2vw,22px);top:16px;background:#f6c544;color:var(--red)}
+.btns{position:absolute;right:clamp(10px,2vw,22px);top:16px;display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.btns button{background:var(--cream);color:var(--red)}.btns button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:4px solid #ffd84d;outline-offset:3px}
+.cork{border:10px solid #7a848c;border-image:url(../img/office/cork.jpg) 14 fill / 10px round;padding:16px clamp(8px,1.4vw,18px) 18px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.head{display:block;margin:0 auto 18px;width:max-content;max-width:100%;background:var(--cream);color:var(--red);font-size:clamp(14px,1.5vw,19px);padding:7px 16px}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;width:100%;min-height:96px;margin-bottom:clamp(14px,1.6vw,22px);padding:12px 10px;text-align:left;border-radius:4px;color:var(--ink)}
+.ic{width:clamp(40px,4vw,56px);aspect-ratio:1;background:url(../img/office/icons.png) 0 0/800% 800% no-repeat}
+.nm{font:clamp(15px,1.5vw,21px)/1.1 "Lilita One",sans-serif}
+.sub{display:block;font:16px/1.1 "Patrick Hand",cursive;margin-top:6px}
+.card.got{background:linear-gradient(#fffaf0,#f2e7cf);border:0;box-shadow:0 5px 8px #0005}
+.card.got .ic{background-color:#fff;border-radius:8px;box-shadow:0 0 0 2px #0002}
+.card.got::after{content:"";position:absolute;right:6px;bottom:6px;width:28px;height:28px;background:url(../img/office/icons.png) 28.571% 100%/800% 800%}
+.pin{position:absolute;left:50%;top:-14px;width:26px;height:26px;margin-left:-13px;background:url(../img/office/icons.png) 57.143% 100%/800% 800%;filter:drop-shadow(3px 4px 2px #0006)}
+.card.next{background:linear-gradient(#e0b47c,#c99359);border:0;box-shadow:0 5px 8px #0005}
+.card.next::before,.card.next::after{content:"";position:absolute;top:-7px;width:30px;height:14px;background:#f1e4bfd9}
+.card.next::before{left:-8px;transform:rotate(-38deg)}.card.next::after{right:-8px;transform:rotate(38deg)}
+.card.next:hover:not(.poor),.card.next:focus-visible{filter:brightness(1.07);box-shadow:0 0 0 4px #ffd84d,0 5px 8px #0005}
+.price{display:inline-block;margin-top:6px;background:var(--green);color:#fff;font:14px/1 "Lilita One",sans-serif;padding:6px 12px;border-radius:5px;border:2px solid #1b4f23}
+.card.poor .price{background:#8a7a68;border-color:#5a4d40}
+.card.later{background:#4b3322d9;border:3px dashed #a27f5c;color:#f3e3c6;box-shadow:none;cursor:default}
+.card.later .ic{opacity:.55}
+.info{position:sticky;bottom:10px;z-index:5;margin:6px auto 0;max-width:900px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:linear-gradient(#e2b57a,#cf9a5c);padding:14px 22px;border-radius:3px;box-shadow:0 6px 10px #0007}
+.info .ic{width:60px}
+.info h2{margin:0;font:clamp(20px,2.4vw,28px)/1 "Lilita One",sans-serif;color:var(--red)}
+.info p{margin:4px 0 0;font:clamp(17px,1.8vw,21px)/1.2 "Patrick Hand",cursive}
+.info .st{text-align:center;font:19px/1.2 "Patrick Hand",cursive;max-width:230px}.info .st b{display:block;font:22px/1 "Lilita One",sans-serif;color:var(--green)}
+.foot{color:#fff3de;text-align:center;margin:16px 0 0;text-shadow:0 2px 3px #000a}
+.just{animation:stick .3s ease-out}
+@keyframes stick{0%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.just{animation:none}}
-.locked .card{opacity:.45}
-.note{position:relative;margin:-4px auto 0;max-width:720px;background:var(--card);padding:16px 22px 18px;transform:rotate(-.7deg);box-shadow:0 2px 3px rgba(0,0,0,.4),4px 12px 18px -6px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,86% 94%,74% 100%,62% 95%,50% 100%,37% 94%,24% 100%,12% 95%,0 100%);min-height:96px}
-.note{position:sticky;bottom:10px;z-index:5}
-@media(max-width:700px){.note{padding:10px 16px 14px;transform:none}.note p{font-size:21px}.board{padding:12px}.cols{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card .nm{font-size:23px}.tape{font-size:19px}}
-@media(max-height:520px){body>a{position:absolute!important}.cols{min-width:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.card{padding:8px 8px 20px}.card .nm{font-size:20px;line-height:1}.card.pinned .nm{font-size:15px}.card.pinned .see{font-size:17px}.tape{font-size:16px}.note{padding:6px 14px 12px;transform:none}.note h2{font-size:16px}.note p{font-size:18px;line-height:1.05}}
-.note h2{font:400 21px "Special Elite",monospace;margin:0 0 2px}
-.note p{margin:0;color:var(--biro);font-size:25px}
-.foot{font-size:20px;color:light-dark(#e8dccb,#a79a88);text-align:center;margin:16px 0 0}
+@media (max-width:860px){
+ .board{padding-top:118px}.pts{left:50%;transform:translateX(-50%);top:52px;white-space:nowrap}.btns{top:auto;bottom:-58px;right:0;left:0;justify-content:center}.wrap{padding-bottom:70px}
+ .cols{grid-template-columns:1fr}.col{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.head{grid-column:1/-1;margin-top:6px}
+ .card{min-height:80px;margin-bottom:16px}.info{grid-template-columns:auto 1fr;padding:10px 14px}.info .st{grid-column:1/-1;text-align:left;max-width:none}.info .st b{display:inline;margin-right:8px}}
+@media (max-width:420px){.card{grid-template-columns:1fr;justify-items:start;gap:6px}.sub{font-size:15px}}
 </style>
 </head>
 <body>
-<a href="../" style="position:fixed;left:12px;top:12px;z-index:99;background:#fbf8ef;color:#2b2622;font:700 20px Caveat,cursive;padding:8px 14px;text-decoration:none;box-shadow:0 2px 4px rgba(0,0,0,.5)">&larr; Back</a>
-<div class="wrap" style="padding-top:64px">
-  <div class="top">
-    <div class="scrap"><h1>Perks</h1></div>
-    <div class="scrap pts">points left: <b id="pts">25</b></div>
-    <div class="spacer"></div>
-    <button id="undo" disabled>Undo last pin</button>
-    <button id="reset">Start again</button>
-  </div>
-  <div class="board"><div class="cols" id="cols"></div></div>
-  <div class="note" id="note"><h2>Tap a card</h2><p>Pencil sketches are what you could pin. Tap a dark one to pin it.</p></div>
-  <p class="foot">An early version: the board in the game looks newer now. Staff is locked (it opens at level 8).</p>
+<a class="back" href="../">&larr; Back</a>
+<div class="wrap">
+ <div class="board">
+  <div class="title">Perks</div>
+  <div class="plate pts" id="pts"></div>
+  <div class="btns"><button class="plate" id="undo" disabled>Undo last pin</button><button class="plate" id="reset">Start again</button></div>
+  <div class="cork"><div class="cols" id="cols"></div>
+   <div class="info" id="info"></div></div>
+ </div>
+ <p class="foot">Pin from the top down. You've got every point here, so try them all. In the game you earn one a level, and Staff opens at level 8.</p>
 </div>
 <script>
 {
 const B=[
- {n:"Counter",c:"#e2b93b",cards:[
+ {n:"Counter",cards:[
   ["Brew Time","Customers wait 15% longer before getting grumpy.","Kettle and mugs at the counter end"],
   ["Bags for Life","Carrier bags hold 50% more.","Bigger bags on the pile"],
   ["Beer Money","About 1 in 3 happy customers tip £1 to £2.","The jar by the till"],
   ["Clementine Card","About 1 in 4 customers become members: in more often, more patient.","Gold cards over members' heads"]]},
- {n:"Warehouse",c:"#5aa363",cards:[
+ {n:"Warehouse",cards:[
   ["Lights On!","The power comes on by itself as you walk in the back door.","Lights flick on as you step in"],
   ["Flat Packed","Empty boxes fold themselves away. No more trips to the bin.","Boxes folding flat as you empty them"],
   ["Gym Lad","Carry double: packs, lengths, boxes and sacks.","Double everything in your hands"],
   ["Pump Truck","Push the whole goods-in pallet to the shelves, boxes and all.","A yellow pallet truck"]]},
- {n:"Customers",c:"#d96a8a",cards:[
+ {n:"Customers",cards:[
   ["Bugle Ad","+5% customers.","The Weekly Bugle on the counter"],
   ["Dial-Up","About 5% more customers, and your shop gets a website.","Your website in Infonet 2000"],
   ["Bulk Buyer","Customers often want one more thing.","Longer orders"],
   ["Phone a Friend","Builders ring in collection orders.","Phone, note and crate"]]},
- {n:"Money",c:"#4f86c6",cards:[
+ {n:"Money",cards:[
   ["Everybody's Got a Price","Stock 5% cheaper.","-5% on supplier prices"],
   ["Valued Customer","A free box on the pallet once a week.","A FREE sticker"],
   ["Free delivery","'Deliver now' costs nothing.","Deliver now: FREE"],
   ["Energy-saving tubes","Electricity half price.","New bright tubes"]]},
- {n:"Staff",c:"#8e6cc0",locked:true,cards:[
+ {n:"Staff",cards:[
   ["Bean There","Staff work 10% faster.","Coffee machine in the office"],
   ["Team Polos","Customers served by your staff wait 15% longer.","Matching polos"],
   ["Overtime","Staff come in half an hour early and get stocking.","Staff stocking when you arrive"],
   ["Another Pair of Hands","Room for one more on the team.","Another staffer in the shop"]]}
 ];
-const START=25;let pinned=[],just=null;
+const START=25;let pinned=[],just=null,shown="1-2";
 const cost=i=>i===3?2:1,key=(b,i)=>b+"-"+i,has=(b,i)=>pinned.includes(key(b,i));
-const spent=()=>pinned.reduce((s,k)=>s+cost(+k.split("-")[1]),0);
-const can=(b,i)=>!B[b].locked&&!has(b,i)&&(i===0||has(b,i-1))&&START-spent()>=cost(i);
-let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-function wobble(){
- const side=(x1,y1,x2,y2)=>{let d="";for(let k=1;k<=4;k++){const t=k/4;d+=` L${(x1+(x2-x1)*t+(rnd()-.5)*1.6).toFixed(1)} ${(y1+(y2-y1)*t+(rnd()-.5)*2.4).toFixed(1)}`}return d};
- const pass=o=>`M${o} ${o}`+side(o,o,100-o,o)+side(100-o,o,100-o,100-o)+side(100-o,100-o,o,100-o)+side(o,100-o,o+1.5,o+2);
- return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${pass(1)}"/><path d="${pass(2.2)}" opacity=".5"/></svg>`;
-}
-const tilts=[-2.2,1.6,-1,2.3,-.6,1.2,-1.7];
-const shapes=B.map(br=>br.cards.map(()=>wobble()));
-const cols=document.getElementById("cols"),note=document.getElementById("note");
+const left=()=>START-pinned.reduce((s,k)=>s+cost(+k.split("-")[1]),0);
+const next=(b,i)=>!has(b,i)&&(i===0||has(b,i-1));
+const ic=(b,i,col)=>{const p=b*4+i+(col?0:20);return `<i class="ic" style="background-position:${(p%8/7*100).toFixed(3)}% ${(Math.floor(p/8)/7*100).toFixed(3)}%"></i>`};
+const pts=n=>`${n} point${n===1?"":"s"}`;
+const cols=document.getElementById("cols"),info=document.getElementById("info");
 function render(){
- cols.innerHTML=B.map((br,b)=>`<div class="${br.locked?"locked":""}"><span class="tape" style="--r:${b%2?1.5:-1.8}deg">${br.n}</span>${br.cards.map((c,i)=>{
-  const p=has(b,i),o=can(b,i),big=i===3,cl=`card${p?" pinned":o?" open":""}${big?" big":""}${just===key(b,i)?" just":""}`;
-  return `<div class="slot${i&&has(b,i-1)?" strung":""}"><button class="${cl}" style="--t:${tilts[(b*4+i)%7]}deg;--tab:${br.c}" data-k="${key(b,i)}">${p?'<span class="pin"></span>':""}${shapes[b][i]}<span class="nm">${c[0]}</span>${p?`<span class="see">${c[2]}</span>`:'<span class="go">tap to pin</span>'}<span class="c">${big?"2 pts":"1 pt"}</span></button></div>`}).join("")}</div>`).join("");
- document.getElementById("pts").textContent=START-spent();
- document.getElementById("undo").disabled=!pinned.length;just=null;
+ cols.innerHTML=B.map((br,b)=>`<div class="col"><span class="plate head">${br.n}</span>${br.cards.map((c,i)=>{
+  const k=key(b,i),g=has(b,i),n=next(b,i),poor=n&&left()<cost(i);
+  const cl=g?"got":n?"next"+(poor?" poor":""):"later";
+  const sub=g?"":n?`<span class="price">${pts(cost(i)).toUpperCase()}</span>`:`<span class="sub">${next(b,i-1)?"after "+br.cards[i-1][0]:"further down"}</span>`;
+  return `<button class="card ${cl}${just===k?" just":""}" data-k="${k}">${g?'<span class="pin"></span>':""}${ic(b,i,g)}<span><span class="nm">${c[0]}</span>${sub}</span></button>`}).join("")}</div>`).join("");
+ const l=left();document.getElementById("pts").textContent=l?`${pts(l)} to spend`:"No points left";
+ document.getElementById("undo").disabled=!pinned.length;just=null;show(shown);
 }
-function show(k){const[b,i]=k.split("-").map(Number),c=B[b].cards[i];
- const why=has(b,i)?"Pinned.":B[b].locked?"Comes with staff (level 8).":can(b,i)?"Tap to pin it.":i&&!has(b,i-1)?`Pin "${B[b].cards[i-1][0]}" first.`:"Needs more points.";
- note.innerHTML=`<h2>${c[0]} (${cost(i)} pt${cost(i)>1?"s":""})</h2><p>${c[1]} You'll see: ${c[2].toLowerCase()}. <b>${why}</b></p>`}
-cols.addEventListener("click",e=>{const el=e.target.closest(".card");if(!el)return;const[b,i]=el.dataset.k.split("-").map(Number);if(can(b,i)){pinned.push(key(b,i));just=key(b,i);render()}show(el.dataset.k)});
+function show(k){shown=k;const[b,i]=k.split("-").map(Number),c=B[b].cards[i],g=has(b,i),n=next(b,i);
+ const st=g?`<b>Pinned</b>You'll see: ${c[2].toLowerCase()}`:n?(left()>=cost(i)?`<b>${pts(cost(i)).toUpperCase()}</b>Click it to pin it`:`<b>${pts(cost(i)).toUpperCase()}</b>Not enough points`):`<b>${pts(cost(i)).toUpperCase()}</b>Pin ${B[b].cards[i-1][0]} first`;
+ info.innerHTML=`${ic(b,i,g)}<div><h2>${c[0]}</h2><p>${c[1]}</p></div><div class="st">${st}</div>`}
+cols.addEventListener("click",e=>{const el=e.target.closest(".card");if(!el)return;const k=el.dataset.k,[b,i]=k.split("-").map(Number);if(next(b,i)&&left()>=cost(i)){pinned.push(k);just=k}shown=k;render();const f=cols.querySelector(`[data-k="${k}"]`);if(f&&e.detail===0)f.focus()});
 cols.addEventListener("mouseover",e=>{const el=e.target.closest(".card");if(el)show(el.dataset.k)});
 cols.addEventListener("focusin",e=>{const el=e.target.closest(".card");if(el)show(el.dataset.k)});
-document.getElementById("undo").onclick=()=>{const k=pinned.pop();render();if(k)show(k)};
+document.getElementById("undo").onclick=()=>{const k=pinned.pop();if(k)shown=k;render()};
 document.getElementById("reset").onclick=()=>{pinned=[];render()};
-render();
+pinned=["0-0","0-1","0-2","1-0","1-1","2-0","2-1","3-0","3-1"];render();
 }
 </script>
 </body>
